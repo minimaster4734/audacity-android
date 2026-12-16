@@ -1,0 +1,86 @@
+Direct touch	Директан додир
+Virtual mouse (trackpad)	Виртуелни миш (тачпед)
+Slow	Спора
+Normal	Нормална
+Fast	Брза
+Landscape	Положено
+Rotate with the phone	Окрећи са телефоном
+Portrait	Усправно
+Smaller	Мање
+Larger	Веће
+Largest	Највеће
+Follow the phone	Према телефону
+Stay on	Увек укључен
+Off	Искључено
+On	Укључено
+Hidden	Скривена
+Shown	Приказана
+None	Ништа
+Volume up	Гласније
+Volume down	Тише
+Touch	Додир
+Pointer speed	Брзина показивача
+Pinch to zoom	Зумирање штипањем
+Key bar	Трака са тастерима
+Button for the key bar	Дугме за траку са тастерима
+Orientation	Оријентација
+Interface size	Величина интерфејса
+Screen	Екран
+Language	Језик
+Automatic	Аутоматски
+Automatic (the phone's language)	Аутоматски (језик телефона)
+Automatic (Android decides)	Аутоматски (одлучује Android)
+Sound output	Излаз звука
+Microphone	Микрофон
+Share…	Подели…
+Share	Подели
+Temporary files	Привремене датотеке
+File access…	Приступ датотекама…
+How the virtual mouse works	Како ради виртуелни миш
+Exit Audacity	Изађи из Audacity-ја
+Android options	Опције за Android
+Close	Затвори
+Back	Назад
+Cancel	Откажи
+Last export: %s	Последњи извоз: %s
+Choose a file…	Изабери датотеку…
+Exit Audacity and open it again to see the new size.	Изађите из Audacity-ја и поново га отворите да бисте видели нову величину.
+Exit Audacity and open it again to see the new language.	Изађите из Audacity-ја и поново га отворите да бисте видели нови језик.
+Exit now	Изађи сада
+Later	Касније
+Press the button that should show and hide the key bar, such as a volume key.	Притисните дугме које треба да приказује и скрива траку са тастерима, на пример тастер за јачину звука.
+No button	Без дугмета
+While Audacity is open, %s now shows and hides the key bar and no longer does its usual job.	Док је Audacity отворен, %s сада приказује и скрива траку са тастерима и више не обавља свој уобичајени посао.
+How do you want to use the touchscreen?	Како желите да користите екран осетљив на додир?
+Virtual mouse: your finger moves a pointer, like a laptop trackpad.\nDirect touch: you tap things themselves.\n\nYou can change this with the Android button at the top.	Виртуелни миш: прст помера показивач, као на тачпеду лаптопа.\nДиректан додир: додирујете саме ставке.\n\nОво можете променити дугметом Android на врху.
+Virtual mouse	Виртуелни миш
+Delete all temporary files?	Избрисати све привремене датотеке?
+%s will be deleted: caches, logs, copies of files imported from cloud apps, and UNSAVED PROJECTS.\n\nWork you have not saved will be lost for good, including the project that is open now. Save it first if you want to keep it.\n\nAudacity will restart with an empty start screen.	Биће избрисано %s: кеш, евиденције, копије датотека увезених из апликација у облаку и НЕСАЧУВАНИ ПРОЈЕКТИ.\n\nНесачувани рад биће заувек изгубљен, укључујући тренутно отворен пројекат. Прво га сачувајте ако желите да га задржите.\n\nAudacity ће се поново покренути са празним почетним екраном.
+Delete and restart	Избриши и покрени поново
+Move one finger to move the pointer.\nTap to click.\nHold still until it buzzes, then move, to drag or select.\nTap with two fingers to right-click.\nMove two fingers to scroll.\nPinch with two fingers to zoom.\n\nThe Android button always reacts to a direct tap.	Померајте један прст да бисте померали показивач.\nДодирните за клик.\nДржите мирно док не завибрира, затим померите, за превлачење или избор.\nДодирните са два прста за десни клик.\nПомерајте два прста за клизање.\nШтипајте са два прста за зумирање.\n\nДугме Android увек реагује на директан додир.
+Phone speaker	Звучник телефона
+Phone microphone	Микрофон телефона
+Wired headphones	Жичане слушалице
+Wired headset	Жичане слушалице са микрофоном
+Headset microphone	Микрофон слушалица
+▶ Play	▶ Пусти
+■ Stop	■ Заустави
+● Record	● Сними
+Undo	Опозови
+Redo	Понови
+Delete	Избриши
+Cut	Исеци
+Copy	Копирај
+Paste	Налепи
+All	Све
+Home	Почетак
+End	Крај
+Could not open that file	Није могуће отворити ту датотеку
+Audacity can only save to this phone's storage or SD card	Audacity може да чува само у меморији телефона или на SD картици
+Use "Choose a file" to share that one	Да бисте поделили ту датотеку, употребите „Изабери датотеку“
+%d files could not be deleted	Није могуће избрисати %d датотека
+Output folder	Излазна фасцикла
+Where should Audacity save your files?	Где Audacity треба да чува ваше датотеке?
+Projects and exports will go into the folder you choose, where other apps can see them. Without one they stay in a private folder of Audacity.\n\nYou can change this later in the Android options.	Пројекти и извози ће ићи у фасциклу коју изаберете, коју виде и друге апликације. Без ње остају у приватној фасцикли Audacity-ја.\n\nМожете то касније променити у опцијама Андроида.
+Choose a folder…	Изабери фасциклу…
+Audacity will restart now to use the new folder.	Audacity ће се сада поново покренути да би користио нову фасциклу.

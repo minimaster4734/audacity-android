@@ -1,0 +1,86 @@
+Direct touch	Otsepuude
+Virtual mouse (trackpad)	Virtuaalhiir (puuteplaat)
+Slow	Aeglane
+Normal	Tavaline
+Fast	Kiire
+Landscape	Rõhtpaigutus
+Rotate with the phone	Pööra koos telefoniga
+Portrait	Püstpaigutus
+Smaller	Väiksem
+Larger	Suurem
+Largest	Suurim
+Follow the phone	Telefoni järgi
+Stay on	Alati sees
+Off	Väljas
+On	Sees
+Hidden	Peidetud
+Shown	Nähtav
+None	Puudub
+Volume up	Helitugevus üles
+Volume down	Helitugevus alla
+Touch	Puude
+Pointer speed	Kursori kiirus
+Pinch to zoom	Suumimine näpistades
+Key bar	Klahviriba
+Button for the key bar	Klahviriba nupp
+Orientation	Suund
+Interface size	Liidese suurus
+Screen	Ekraan
+Language	Keel
+Automatic	Automaatne
+Automatic (the phone's language)	Automaatne (telefoni keel)
+Automatic (Android decides)	Automaatne (otsustab Android)
+Sound output	Heliväljund
+Microphone	Mikrofon
+Share…	Jaga…
+Share	Jaga
+Temporary files	Ajutised failid
+File access…	Juurdepääs failidele…
+How the virtual mouse works	Kuidas virtuaalhiir töötab
+Exit Audacity	Välju Audacityst
+Android options	Androidi valikud
+Close	Sulge
+Back	Tagasi
+Cancel	Loobu
+Last export: %s	Viimane eksport: %s
+Choose a file…	Vali fail…
+Exit Audacity and open it again to see the new size.	Uue suuruse nägemiseks sulgege Audacity ja avage see uuesti.
+Exit Audacity and open it again to see the new language.	Uue keele nägemiseks sulgege Audacity ja avage see uuesti.
+Exit now	Välju kohe
+Later	Hiljem
+Press the button that should show and hide the key bar, such as a volume key.	Vajutage nuppu, mis peaks klahviriba näitama ja peitma, näiteks helitugevuse nuppu.
+No button	Nuppu pole
+While Audacity is open, %s now shows and hides the key bar and no longer does its usual job.	Kui Audacity on avatud, näitab ja peidab %s nüüd klahviriba ega tee enam oma tavalist tööd.
+How do you want to use the touchscreen?	Kuidas soovite puuteekraani kasutada?
+Virtual mouse: your finger moves a pointer, like a laptop trackpad.\nDirect touch: you tap things themselves.\n\nYou can change this with the Android button at the top.	Virtuaalhiir: sõrm liigutab kursorit nagu sülearvuti puuteplaadil.\nOtsepuude: puudutate asju endid.\n\nSeda saab muuta üleval asuva Androidi nupuga.
+Virtual mouse	Virtuaalhiir
+Delete all temporary files?	Kas kustutada kõik ajutised failid?
+%s will be deleted: caches, logs, copies of files imported from cloud apps, and UNSAVED PROJECTS.\n\nWork you have not saved will be lost for good, including the project that is open now. Save it first if you want to keep it.\n\nAudacity will restart with an empty start screen.	Kustutatakse %s: vahemälud, logid, pilverakendustest imporditud failide koopiad ja SALVESTAMATA PROJEKTID.\n\nSalvestamata töö läheb jäädavalt kaotsi, ka praegu avatud projekt. Kui soovite selle alles hoida, salvestage see enne.\n\nAudacity taaskäivitub tühja avakuvaga.
+Delete and restart	Kustuta ja taaskäivita
+Move one finger to move the pointer.\nTap to click.\nHold still until it buzzes, then move, to drag or select.\nTap with two fingers to right-click.\nMove two fingers to scroll.\nPinch with two fingers to zoom.\n\nThe Android button always reacts to a direct tap.	Kursori liigutamiseks liigutage üht sõrme.\nKlõpsamiseks toksake.\nHoidke paigal, kuni väriseb, seejärel liigutage, et lohistada või valida.\nParemklõpsuks toksake kahe sõrmega.\nKerimiseks liigutage kaht sõrme.\nSuumimiseks näpistage kahe sõrmega.\n\nAndroidi nupp reageerib alati otsesele toksamisele.
+Phone speaker	Telefoni kõlar
+Phone microphone	Telefoni mikrofon
+Wired headphones	Juhtmega kõrvaklapid
+Wired headset	Juhtmega peakomplekt
+Headset microphone	Peakomplekti mikrofon
+▶ Play	▶ Esita
+■ Stop	■ Peata
+● Record	● Salvesta
+Undo	Võta tagasi
+Redo	Tee uuesti
+Delete	Kustuta
+Cut	Lõika
+Copy	Kopeeri
+Paste	Kleebi
+All	Kõik
+Home	Algus
+End	Lõpp
+Could not open that file	Seda faili ei saanud avada
+Audacity can only save to this phone's storage or SD card	Audacity saab salvestada ainult telefoni mällu või SD-kaardile
+Use "Choose a file" to share that one	Selle jagamiseks kasutage valikut „Vali fail“
+%d files could not be deleted	%d faili ei õnnestunud kustutada
+Output folder	Väljundkaust
+Where should Audacity save your files?	Kuhu peaks Audacity teie faile salvestama?
+Projects and exports will go into the folder you choose, where other apps can see them. Without one they stay in a private folder of Audacity.\n\nYou can change this later in the Android options.	Projektid ja eksport lähevad valitud kausta, mida näevad ka teised rakendused. Ilma kaustata jäävad need Audacity privaatsesse kausta.\n\nSeda saate hiljem muuta Androidi suvandites.
+Choose a folder…	Vali kaust…
+Audacity will restart now to use the new folder.	Audacity taaskäivitub nüüd, et kasutada uut kausta.

@@ -1,0 +1,86 @@
+Direct touch	Közvetlen érintés
+Virtual mouse (trackpad)	Virtuális egér (érintőpad)
+Slow	Lassú
+Normal	Normál
+Fast	Gyors
+Landscape	Fekvő
+Rotate with the phone	Forgás a telefonnal
+Portrait	Álló
+Smaller	Kisebb
+Larger	Nagyobb
+Largest	Legnagyobb
+Follow the phone	A telefon szerint
+Stay on	Mindig bekapcsolva
+Off	Ki
+On	Be
+Hidden	Rejtett
+Shown	Látható
+None	Nincs
+Volume up	Hangerő fel
+Volume down	Hangerő le
+Touch	Érintés
+Pointer speed	Mutató sebessége
+Pinch to zoom	Csippentés a nagyításhoz
+Key bar	Billentyűsáv
+Button for the key bar	A billentyűsáv gombja
+Orientation	Tájolás
+Interface size	Felület mérete
+Screen	Képernyő
+Language	Nyelv
+Automatic	Automatikus
+Automatic (the phone's language)	Automatikus (a telefon nyelve)
+Automatic (Android decides)	Automatikus (az Android dönt)
+Sound output	Hangkimenet
+Microphone	Mikrofon
+Share…	Megosztás…
+Share	Megosztás
+Temporary files	Ideiglenes fájlok
+File access…	Fájlhozzáférés…
+How the virtual mouse works	Hogyan működik a virtuális egér
+Exit Audacity	Kilépés az Audacityből
+Android options	Android-beállítások
+Close	Bezárás
+Back	Vissza
+Cancel	Mégse
+Last export: %s	Utolsó exportálás: %s
+Choose a file…	Fájl kiválasztása…
+Exit Audacity and open it again to see the new size.	Lépjen ki az Audacityből, majd nyissa meg újra az új méret megjelenítéséhez.
+Exit Audacity and open it again to see the new language.	Lépjen ki az Audacityből, majd nyissa meg újra az új nyelv megjelenítéséhez.
+Exit now	Kilépés most
+Later	Később
+Press the button that should show and hide the key bar, such as a volume key.	Nyomja meg azt a gombot, amely megjeleníti és elrejti a billentyűsávot, például egy hangerőgombot.
+No button	Nincs gomb
+While Audacity is open, %s now shows and hides the key bar and no longer does its usual job.	Amíg az Audacity nyitva van, a(z) %s mostantól a billentyűsávot jeleníti meg és rejti el, és nem látja el a szokásos feladatát.
+How do you want to use the touchscreen?	Hogyan szeretné használni az érintőképernyőt?
+Virtual mouse: your finger moves a pointer, like a laptop trackpad.\nDirect touch: you tap things themselves.\n\nYou can change this with the Android button at the top.	Virtuális egér: az ujja egy mutatót mozgat, mint egy laptop érintőpadján.\nKözvetlen érintés: magukat az elemeket koppintja meg.\n\nEzt a fenti Android gombbal módosíthatja.
+Virtual mouse	Virtuális egér
+Delete all temporary files?	Törli az összes ideiglenes fájlt?
+%s will be deleted: caches, logs, copies of files imported from cloud apps, and UNSAVED PROJECTS.\n\nWork you have not saved will be lost for good, including the project that is open now. Save it first if you want to keep it.\n\nAudacity will restart with an empty start screen.	%s törlődik: gyorsítótárak, naplók, felhőalkalmazásokból importált fájlok másolatai és a NEM MENTETT PROJEKTEK.\n\nA nem mentett munka végleg elvész, a most megnyitott projekt is. Ha meg szeretné tartani, előbb mentse el.\n\nAz Audacity üres kezdőképernyővel indul újra.
+Delete and restart	Törlés és újraindítás
+Move one finger to move the pointer.\nTap to click.\nHold still until it buzzes, then move, to drag or select.\nTap with two fingers to right-click.\nMove two fingers to scroll.\nPinch with two fingers to zoom.\n\nThe Android button always reacts to a direct tap.	A mutató mozgatásához mozgasson egy ujjat.\nKattintáshoz koppintson.\nTartsa mozdulatlanul, amíg rezeg, majd mozgassa a húzáshoz vagy kijelöléshez.\nJobb kattintáshoz koppintson két ujjal.\nGörgetéshez mozgasson két ujjat.\nNagyításhoz csippentsen két ujjal.\n\nAz Android gomb mindig reagál a közvetlen koppintásra.
+Phone speaker	A telefon hangszórója
+Phone microphone	A telefon mikrofonja
+Wired headphones	Vezetékes fülhallgató
+Wired headset	Vezetékes headset
+Headset microphone	A headset mikrofonja
+▶ Play	▶ Lejátszás
+■ Stop	■ Leállítás
+● Record	● Felvétel
+Undo	Visszavonás
+Redo	Mégis
+Delete	Törlés
+Cut	Kivágás
+Copy	Másolás
+Paste	Beillesztés
+All	Mind
+Home	Eleje
+End	Vége
+Could not open that file	A fájlt nem sikerült megnyitni
+Audacity can only save to this phone's storage or SD card	Az Audacity csak a telefon tárhelyére vagy SD-kártyára tud menteni
+Use "Choose a file" to share that one	Ennek megosztásához használja a „Fájl kiválasztása” lehetőséget
+%d files could not be deleted	%d fájlt nem sikerült törölni
+Output folder	Kimeneti mappa
+Where should Audacity save your files?	Hová mentse az Audacity a fájlokat?
+Projects and exports will go into the folder you choose, where other apps can see them. Without one they stay in a private folder of Audacity.\n\nYou can change this later in the Android options.	A projektek és exportok a kiválasztott mappába kerülnek, amelyet más alkalmazások is látnak. Mappa nélkül az Audacity saját, privát mappájában maradnak.\n\nEzt később módosíthatja az Android-beállításokban.
+Choose a folder…	Mappa kiválasztása…
+Audacity will restart now to use the new folder.	Az Audacity most újraindul, hogy az új mappát használja.

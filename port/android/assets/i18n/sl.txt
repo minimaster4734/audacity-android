@@ -1,0 +1,86 @@
+Direct touch	Neposredni dotik
+Virtual mouse (trackpad)	Navidezna miška (sledilna ploščica)
+Slow	Počasna
+Normal	Običajna
+Fast	Hitra
+Landscape	Ležeče
+Rotate with the phone	Vrti se s telefonom
+Portrait	Pokončno
+Smaller	Manjše
+Larger	Večje
+Largest	Največje
+Follow the phone	Kot telefon
+Stay on	Vedno vklopljen
+Off	Izklopljeno
+On	Vklopljeno
+Hidden	Skrita
+Shown	Prikazana
+None	Brez
+Volume up	Glasneje
+Volume down	Tišje
+Touch	Dotik
+Pointer speed	Hitrost kazalca
+Pinch to zoom	Povečava s ščipom
+Key bar	Vrstica tipk
+Button for the key bar	Gumb za vrstico tipk
+Orientation	Usmerjenost
+Interface size	Velikost vmesnika
+Screen	Zaslon
+Language	Jezik
+Automatic	Samodejno
+Automatic (the phone's language)	Samodejno (jezik telefona)
+Automatic (Android decides)	Samodejno (odloči Android)
+Sound output	Izhod zvoka
+Microphone	Mikrofon
+Share…	Deli…
+Share	Deli
+Temporary files	Začasne datoteke
+File access…	Dostop do datotek…
+How the virtual mouse works	Kako deluje navidezna miška
+Exit Audacity	Zapri Audacity
+Android options	Možnosti Androida
+Close	Zapri
+Back	Nazaj
+Cancel	Prekliči
+Last export: %s	Zadnji izvoz: %s
+Choose a file…	Izberi datoteko…
+Exit Audacity and open it again to see the new size.	Zaprite Audacity in ga znova odprite, da vidite novo velikost.
+Exit Audacity and open it again to see the new language.	Zaprite Audacity in ga znova odprite, da vidite novi jezik.
+Exit now	Zapri zdaj
+Later	Pozneje
+Press the button that should show and hide the key bar, such as a volume key.	Pritisnite gumb, ki naj prikazuje in skriva vrstico tipk, na primer tipko za glasnost.
+No button	Brez gumba
+While Audacity is open, %s now shows and hides the key bar and no longer does its usual job.	Dokler je Audacity odprt, %s zdaj prikazuje in skriva vrstico tipk in ne opravlja več običajne naloge.
+How do you want to use the touchscreen?	Kako želite uporabljati zaslon na dotik?
+Virtual mouse: your finger moves a pointer, like a laptop trackpad.\nDirect touch: you tap things themselves.\n\nYou can change this with the Android button at the top.	Navidezna miška: prst premika kazalec, kot na sledilni ploščici prenosnika.\nNeposredni dotik: tapnete same predmete.\n\nTo lahko spremenite z gumbom Android na vrhu.
+Virtual mouse	Navidezna miška
+Delete all temporary files?	Izbrišem vse začasne datoteke?
+%s will be deleted: caches, logs, copies of files imported from cloud apps, and UNSAVED PROJECTS.\n\nWork you have not saved will be lost for good, including the project that is open now. Save it first if you want to keep it.\n\nAudacity will restart with an empty start screen.	Izbrisano bo %s: predpomnilniki, dnevniki, kopije datotek, uvoženih iz aplikacij v oblaku, in NESHRANJENI PROJEKTI.\n\nNeshranjeno delo bo za vedno izgubljeno, tudi trenutno odprti projekt. Če ga želite obdržati, ga najprej shranite.\n\nAudacity se bo znova zagnal s praznim začetnim zaslonom.
+Delete and restart	Izbriši in znova zaženi
+Move one finger to move the pointer.\nTap to click.\nHold still until it buzzes, then move, to drag or select.\nTap with two fingers to right-click.\nMove two fingers to scroll.\nPinch with two fingers to zoom.\n\nThe Android button always reacts to a direct tap.	Za premik kazalca premikajte en prst.\nZa klik tapnite.\nPridržite pri miru, dokler ne zavibrira, nato premaknite za vlečenje ali izbiro.\nZa desni klik tapnite z dvema prstoma.\nZa drsenje premikajte dva prsta.\nZa povečavo ščipajte z dvema prstoma.\n\nGumb Android se vedno odzove na neposreden tap.
+Phone speaker	Zvočnik telefona
+Phone microphone	Mikrofon telefona
+Wired headphones	Žične slušalke
+Wired headset	Žične slušalke z mikrofonom
+Headset microphone	Mikrofon slušalk
+▶ Play	▶ Predvajaj
+■ Stop	■ Ustavi
+● Record	● Snemaj
+Undo	Razveljavi
+Redo	Uveljavi
+Delete	Izbriši
+Cut	Izreži
+Copy	Kopiraj
+Paste	Prilepi
+All	Vse
+Home	Začetek
+End	Konec
+Could not open that file	Te datoteke ni bilo mogoče odpreti
+Audacity can only save to this phone's storage or SD card	Audacity lahko shranjuje le v pomnilnik telefona ali na kartico SD
+Use "Choose a file" to share that one	Za deljenje te datoteke uporabite »Izberi datoteko«
+%d files could not be deleted	Število datotek, ki jih ni bilo mogoče izbrisati: %d
+Output folder	Izhodna mapa
+Where should Audacity save your files?	Kam naj Audacity shranjuje vaše datoteke?
+Projects and exports will go into the folder you choose, where other apps can see them. Without one they stay in a private folder of Audacity.\n\nYou can change this later in the Android options.	Projekti in izvozi bodo v izbrani mapi, ki jo vidijo tudi druge aplikacije. Brez nje ostanejo v zasebni mapi Audacityja.\n\nTo lahko pozneje spremenite v možnostih Androida.
+Choose a folder…	Izberi mapo…
+Audacity will restart now to use the new folder.	Audacity se bo zdaj znova zagnal, da uporabi novo mapo.

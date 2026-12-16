@@ -1,0 +1,86 @@
+Direct touch	Toc directe
+Virtual mouse (trackpad)	Ratolí virtual (tauler tàctil)
+Slow	Lenta
+Normal	Normal
+Fast	Ràpida
+Landscape	Horitzontal
+Rotate with the phone	Gira amb el telèfon
+Portrait	Vertical
+Smaller	Més petit
+Larger	Més gran
+Largest	El més gran
+Follow the phone	Segons el telèfon
+Stay on	Sempre encesa
+Off	Desactivat
+On	Activat
+Hidden	Oculta
+Shown	Visible
+None	Cap
+Volume up	Apuja el volum
+Volume down	Abaixa el volum
+Touch	Toc
+Pointer speed	Velocitat del punter
+Pinch to zoom	Pessigueu per fer zoom
+Key bar	Barra de tecles
+Button for the key bar	Botó de la barra de tecles
+Orientation	Orientació
+Interface size	Mida de la interfície
+Screen	Pantalla
+Language	Llengua
+Automatic	Automàtic
+Automatic (the phone's language)	Automàtic (llengua del telèfon)
+Automatic (Android decides)	Automàtic (decideix Android)
+Sound output	Sortida de so
+Microphone	Micròfon
+Share…	Comparteix…
+Share	Comparteix
+Temporary files	Fitxers temporals
+File access…	Accés als fitxers…
+How the virtual mouse works	Com funciona el ratolí virtual
+Exit Audacity	Surt de l'Audacity
+Android options	Opcions d'Android
+Close	Tanca
+Back	Enrere
+Cancel	Cancel·la
+Last export: %s	Darrera exportació: %s
+Choose a file…	Trieu un fitxer…
+Exit Audacity and open it again to see the new size.	Sortiu de l'Audacity i torneu-lo a obrir per veure la mida nova.
+Exit Audacity and open it again to see the new language.	Sortiu de l'Audacity i torneu-lo a obrir per veure la llengua nova.
+Exit now	Surt ara
+Later	Més tard
+Press the button that should show and hide the key bar, such as a volume key.	Premeu el botó que ha de mostrar i amagar la barra de tecles, per exemple una tecla de volum.
+No button	Sense botó
+While Audacity is open, %s now shows and hides the key bar and no longer does its usual job.	Mentre l'Audacity està obert, %s ara mostra i amaga la barra de tecles i deixa de fer la funció habitual.
+How do you want to use the touchscreen?	Com voleu fer servir la pantalla tàctil?
+Virtual mouse: your finger moves a pointer, like a laptop trackpad.\nDirect touch: you tap things themselves.\n\nYou can change this with the Android button at the top.	Ratolí virtual: el dit mou un punter, com al tauler tàctil d'un portàtil.\nToc directe: toqueu les coses mateixes.\n\nHo podeu canviar amb el botó Android de dalt.
+Virtual mouse	Ratolí virtual
+Delete all temporary files?	Voleu suprimir tots els fitxers temporals?
+%s will be deleted: caches, logs, copies of files imported from cloud apps, and UNSAVED PROJECTS.\n\nWork you have not saved will be lost for good, including the project that is open now. Save it first if you want to keep it.\n\nAudacity will restart with an empty start screen.	Se suprimiran %s: memòries cau, registres, còpies de fitxers importats d'aplicacions al núvol i PROJECTES SENSE DESAR.\n\nLa feina que no hàgiu desat es perdrà per sempre, inclòs el projecte obert ara. Deseu-lo primer si el voleu conservar.\n\nL'Audacity es reiniciarà amb la pantalla d'inici buida.
+Delete and restart	Suprimeix i reinicia
+Move one finger to move the pointer.\nTap to click.\nHold still until it buzzes, then move, to drag or select.\nTap with two fingers to right-click.\nMove two fingers to scroll.\nPinch with two fingers to zoom.\n\nThe Android button always reacts to a direct tap.	Moveu un dit per moure el punter.\nToqueu per fer clic.\nMantingueu-lo quiet fins que vibri i després moveu-lo, per arrossegar o seleccionar.\nToqueu amb dos dits per al clic dret.\nMoveu dos dits per desplaçar-vos.\nPessigueu amb dos dits per fer zoom.\n\nEl botó Android sempre respon al toc directe.
+Phone speaker	Altaveu del telèfon
+Phone microphone	Micròfon del telèfon
+Wired headphones	Auriculars amb cable
+Wired headset	Auriculars amb micròfon
+Headset microphone	Micròfon dels auriculars
+▶ Play	▶ Reprodueix
+■ Stop	■ Atura
+● Record	● Enregistra
+Undo	Desfés
+Redo	Refés
+Delete	Suprimeix
+Cut	Retalla
+Copy	Copia
+Paste	Enganxa
+All	Tot
+Home	Inici
+End	Final
+Could not open that file	No s'ha pogut obrir el fitxer
+Audacity can only save to this phone's storage or SD card	L'Audacity només pot desar a l'emmagatzematge del telèfon o a la targeta SD
+Use "Choose a file" to share that one	Feu servir «Trieu un fitxer» per compartir aquest
+%d files could not be deleted	No s'han pogut suprimir %d fitxers
+Output folder	Carpeta de sortida
+Where should Audacity save your files?	On ha de desar Audacity els fitxers?
+Projects and exports will go into the folder you choose, where other apps can see them. Without one they stay in a private folder of Audacity.\n\nYou can change this later in the Android options.	Els projectes i les exportacions aniran a la carpeta que triïs, on altres aplicacions els poden veure. Sense carpeta, queden en una carpeta privada d’Audacity.\n\nQuan vulguis, ho pots canviar a les opcions d’Android.
+Choose a folder…	Tria una carpeta…
+Audacity will restart now to use the new folder.	Ara es reiniciarà Audacity per utilitzar la carpeta nova.

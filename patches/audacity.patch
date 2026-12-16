@@ -1,0 +1,783 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 9b11ebb..b47caa7 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -145,6 +145,12 @@ set(MUSE_MODULE_WORKSPACE ON)
+ set(MUSE_MODULE_VST ON)
+ set(MUSE_MODULE_VST_QML ON)
+ 
++# Android: no third-party plugin hosting or desktop UI test runner
++if (ANDROID)
++    set(MUSE_MODULE_VST OFF)
++    set(MUSE_MODULE_TESTFLOW OFF)
++endif()
++
+ # Skip TestFlow in release builds
+ if (AU4_BUILD_MODE STREQUAL "release")
+     set(MUSE_MODULE_TESTFLOW OFF)
+diff --git a/au3/libraries/au3-files/FileNames.cpp b/au3/libraries/au3-files/FileNames.cpp
+index f9e6145..3ac38cb 100644
+--- a/au3/libraries/au3-files/FileNames.cpp
++++ b/au3/libraries/au3-files/FileNames.cpp
+@@ -808,7 +808,7 @@ bool FileNames::IsOnFATFileSystem(const FilePath& path)
+ 
+ #elif defined(__linux__)
+ #include <sys/statfs.h>
+-#include "/usr/include/linux/magic.h"
++#include <linux/magic.h>
+ bool FileNames::IsOnFATFileSystem(const FilePath& path)
+ {
+     struct statfs fs;
+diff --git a/au3/libraries/au3-strings/Internat.cpp b/au3/libraries/au3-strings/Internat.cpp
+index b248af4..df2a941 100644
+--- a/au3/libraries/au3-strings/Internat.cpp
++++ b/au3/libraries/au3-strings/Internat.cpp
+@@ -63,7 +63,7 @@ void Internat::Init()
+     // Hey!  The default wxPATH_NATIVE does not do as it should.
+ #if defined(__WXMAC__)
+     wxPathFormat format = wxPATH_MAC;
+-#elif defined(__WXGTK__)
++#elif defined(__WXGTK__) || defined(__ANDROID__) || defined(Q_OS_ANDROID)
+     wxPathFormat format = wxPATH_UNIX;
+ #elif defined(__WXMSW__)
+     wxPathFormat format = wxPATH_WIN;
+diff --git a/au3/modules/import-export/mod-ffmpeg/lib-ffmpeg-support/FFmpegFunctions.cpp b/au3/modules/import-export/mod-ffmpeg/lib-ffmpeg-support/FFmpegFunctions.cpp
+index ba1d6bf..0250883 100644
+--- a/au3/modules/import-export/mod-ffmpeg/lib-ffmpeg-support/FFmpegFunctions.cpp
++++ b/au3/modules/import-export/mod-ffmpeg/lib-ffmpeg-support/FFmpegFunctions.cpp
+@@ -130,7 +130,8 @@ std::vector<wxString> BuildAVFormatPaths(int version)
+ #elif defined(__WXMAC__)
+         wxString::Format("libavformat.%d.dylib", version),
+         wxString::Format("ffmpeg.%d.64bit.dylib", version),
+-#elif defined(__OpenBSD__)
++#elif defined(__OpenBSD__) || defined(__ANDROID__) || defined(Q_OS_ANDROID)
++        // Android libraries have no version in their names; the app ships its own
+         wxString::Format("libavformat.so"),
+ #else
+         wxString::Format("libavformat.so.%d", version),
+@@ -156,6 +157,18 @@ struct FFmpegFunctions::Private final
+             return AVFormatLibrary;
+         }
+ 
++#if defined(__ANDROID__) || defined(Q_OS_ANDROID)
++        // Symbols of a library loaded at run time are not visible process wide
++        // here, so load the two companions of libavformat by name
++        const wxString companion(symbol);
++        if (companion == "avcodec_version") {
++            return LoadLibrary("libavcodec.so", fromUserPathOnly);
++        }
++        if (companion == "avutil_version") {
++            return LoadLibrary("libavutil.so", fromUserPathOnly);
++        }
++#endif
++
+         void* addr = GetSymbolFromProcess(symbol);
+ 
+         if (addr == nullptr) {
+diff --git a/au3/modules/import-export/mod-mp3/CMakeLists.txt b/au3/modules/import-export/mod-mp3/CMakeLists.txt
+index 03cb9d9..191965c 100644
+--- a/au3/modules/import-export/mod-mp3/CMakeLists.txt
++++ b/au3/modules/import-export/mod-mp3/CMakeLists.txt
+@@ -32,3 +32,9 @@ PRIVATE
+ audacity_library( ${TARGET} "${SOURCES}" "${LIBRARIES}"
+    "PRIVATE;-DUSE_LIBID3TAG" ""
+ )
++
++if (OS_IS_ANDROID)
++   # LAME is linked into the app. Without this the module looks for a separate
++   # libmp3lame.so at run time, and export fails: "could not open MP3 encoding library"
++   target_compile_definitions(${TARGET} PRIVATE DISABLE_DYNAMIC_LOADING_LAME)
++endif()
+diff --git a/src/app/CMakeLists.txt b/src/app/CMakeLists.txt
+index 5d1c494..b6d925c 100644
+--- a/src/app/CMakeLists.txt
++++ b/src/app/CMakeLists.txt
+@@ -209,6 +209,41 @@ qt_add_executable(${EXECUTABLE_NAME}
+     winleaktracker.h
+ )
+ 
++if (OS_IS_ANDROID)
++    if (NOT AU_ANDROID_VERSION_CODE)
++        set(AU_ANDROID_VERSION_CODE 1)
++    endif()
++    # AudioIO asks std::atomic about lock freedom, which the NDK keeps in libatomic
++    list(APPEND LINK_LIB atomic)
++
++    target_sources(${EXECUTABLE_NAME} PRIVATE androidbridge.cpp androidbridge.h)
++
++    # Smaller APK: compress the libraries (Android unpacks them on installing),
++    # and leave out code that nothing calls
++    set_target_properties(${EXECUTABLE_NAME} PROPERTIES QT_ANDROID_LEGACY_PACKAGING TRUE)
++    target_link_options(${EXECUTABLE_NAME} PRIVATE -Wl,--gc-sections -Wl,--icf=safe -Wl,--exclude-libs,ALL)
++
++    set_target_properties(${EXECUTABLE_NAME} PROPERTIES
++        QT_ANDROID_PACKAGE_SOURCE_DIR "${PROJECT_SOURCE_DIR}/android"
++        QT_ANDROID_PACKAGE_NAME "org.audacityport.android"
++        QT_ANDROID_MIN_SDK_VERSION 28
++        QT_ANDROID_TARGET_SDK_VERSION 35
++        QT_ANDROID_VERSION_CODE "${AU_ANDROID_VERSION_CODE}"
++        QT_QML_ROOT_PATH "${PROJECT_SOURCE_DIR}/src;${MUSE_FRAMEWORK_PATH}/framework"
++    )
++
++    # FFmpeg, built by scripts/build-ffmpeg.sh and loaded at run time
++    if (AU_FFMPEG_DIR)
++        foreach(name avutil swresample avcodec avformat)
++            set(library "${AU_FFMPEG_DIR}/lib/lib${name}.so")
++            if (NOT EXISTS "${library}")
++                message(FATAL_ERROR "FFmpeg library not found: ${library}")
++            endif()
++            set_property(TARGET ${EXECUTABLE_NAME} APPEND PROPERTY QT_ANDROID_EXTRA_LIBS "${library}")
++        endforeach()
++    endif()
++endif()
++
+ ###########################################
+ # Includes
+ ###########################################
+@@ -439,6 +474,9 @@ elseif(OS_IS_MAC)
+ ###########################################
+ elseif(OS_IS_WASM)
+ 
++elseif(OS_IS_ANDROID)
++    # packaged by androiddeployqt (the 'apk' target)
++
+ else()
+     message(FATAL_ERROR "Unsupported Platform: ${CMAKE_HOST_SYSTEM_NAME}")
+ endif()
+diff --git a/src/app/androidbridge.cpp b/src/app/androidbridge.cpp
+new file mode 100644
+index 0000000..4f2fefd
+--- /dev/null
++++ b/src/app/androidbridge.cpp
+@@ -0,0 +1,174 @@
++/*
++ * Audacity: A Digital Audio Editor
++ */
++#include "androidbridge.h"
++
++#include <QCoreApplication>
++#include <QJniObject>
++#include <QKeyEvent>
++#include <QUrl>
++
++#include "framework/rcommand/icommanddispatcher.h"
++
++#include "appshell/istartupscenario.h"
++#include "context/iglobalcontext.h"
++#include "playback/iplaybackcontroller.h"
++#include "playback/playbackcommands.h"
++#include "project/projectcommands.h"
++#include "record/irecordcontroller.h"
++#include "record/recordcommands.h"
++
++#include "log.h"
++
++using namespace au::app;
++
++static const char* JAVA_BRIDGE = "org/audacityport/android/Bridge";
++
++AndroidBridge::AndroidBridge(const Contexts& contexts, QObject* parent)
++    : QObject(parent), m_contexts(contexts)
++{
++    qApp->installEventFilter(this);
++    connect(&m_timer, &QTimer::timeout, this, &AndroidBridge::tick);
++    m_timer.start(200);
++}
++
++//! NOTE Qt for Android sends mouse and wheel events without modifiers, so that
++//! Ctrl+click and Shift+click would not work. Add the keys that are held down.
++bool AndroidBridge::eventFilter(QObject* watched, QEvent* event)
++{
++    switch (event->type()) {
++    case QEvent::KeyPress:
++    case QEvent::KeyRelease: {
++        const int key = static_cast<QKeyEvent*>(event)->key();
++        const Qt::KeyboardModifier modifier = key == Qt::Key_Control ? Qt::ControlModifier
++                                              : key == Qt::Key_Shift ? Qt::ShiftModifier
++                                              : key == Qt::Key_Alt ? Qt::AltModifier
++                                              : Qt::NoModifier;
++        if (modifier != Qt::NoModifier) {
++            setModifiers(event->type() == QEvent::KeyPress ? m_modifiers | modifier : m_modifiers & ~Qt::KeyboardModifiers(modifier));
++        }
++        break;
++    }
++    case QEvent::MouseButtonPress:
++    case QEvent::MouseButtonRelease:
++    case QEvent::MouseButtonDblClick:
++    case QEvent::MouseMove:
++    case QEvent::Wheel:
++        if (m_modifiers) {
++            auto input = static_cast<QInputEvent*>(event);
++            input->setModifiers(input->modifiers() | m_modifiers);
++        }
++        break;
++    case QEvent::ApplicationDeactivate:
++        setModifiers(Qt::NoModifier); // a release may never arrive
++        break;
++    default:
++        break;
++    }
++
++    return QObject::eventFilter(watched, event);
++}
++
++void AndroidBridge::setModifiers(Qt::KeyboardModifiers modifiers)
++{
++    if (m_modifiers == modifiers) {
++        return;
++    }
++    m_modifiers = modifiers;
++    qApp->setProperty("androidModifiers", m_modifiers.toInt());
++}
++
++void AndroidBridge::tick()
++{
++    const std::vector<muse::modularity::ContextPtr> contexts = m_contexts();
++    if (contexts.empty()) {
++        return;
++    }
++
++    bool busy = false;
++    for (const auto& ctx : contexts) {
++        const auto playback = muse::modularity::ioc(ctx)->resolve<au::playback::IPlaybackController>("app");
++        const auto record = muse::modularity::ioc(ctx)->resolve<au::record::IRecordController>("app");
++        busy = busy || (playback && playback->isPlaying() && !playback->isPaused()) || (record && record->isRecording());
++    }
++    if (busy != m_busy) {
++        m_busy = busy;
++        QJniObject::callStaticMethod<void>(JAVA_BRIDGE, "setBusy", "(Z)V", int(busy));
++    }
++
++    for (;;) {
++        const QJniObject next = QJniObject::callStaticObjectMethod(JAVA_BRIDGE, "poll", "()Ljava/lang/String;");
++        if (!next.isValid()) {
++            break;
++        }
++        const QString message = next.toString();
++        const int newline = message.indexOf('\n');
++        handle(message.left(newline), newline < 0 ? QString() : message.mid(newline + 1));
++    }
++
++    // files wait until Audacity has finished starting
++    if (!m_filesToOpen.isEmpty()) {
++        const auto& ctx = contexts.back(); // the window on top
++        const auto startup = muse::modularity::ioc(ctx)->resolve<au::appshell::IStartupScenario>("app");
++        if (startup && startup->startupCompleted() && open(ctx, m_filesToOpen.first())) {
++            m_filesToOpen.removeFirst();
++        }
++    }
++}
++
++void AndroidBridge::handle(const QString& verb, const QString& argument)
++{
++    const std::vector<muse::modularity::ContextPtr> contexts = m_contexts();
++    if (verb == "interrupt") {
++        interrupt();
++    } else if (verb == "open") {
++        m_filesToOpen << argument;
++    } else if (verb == "command") {
++        const auto dispatcher = muse::modularity::ioc(contexts.back())->resolve<muse::rcommand::ICommandDispatcher>("app");
++        if (dispatcher) {
++            dispatcher->dispatch(muse::rcommand::CommandQuery(argument.toStdString()));
++        }
++    } else {
++        LOGW() << "unknown request from Android: " << verb;
++    }
++}
++
++bool AndroidBridge::open(const muse::modularity::ContextPtr& ctx, const QString& path)
++{
++    const auto dispatcher = muse::modularity::ioc(ctx)->resolve<muse::rcommand::ICommandDispatcher>("app");
++    const auto global = muse::modularity::ioc(ctx)->resolve<au::context::IGlobalContext>("app");
++    if (!dispatcher || !global) {
++        return false;
++    }
++
++    if (path.endsWith(".aup4", Qt::CaseInsensitive) || path.endsWith(".aup3", Qt::CaseInsensitive)) {
++        dispatcher->dispatch(au::project::PROJECT_OPEN_COMMAND, {
++            { au::project::PROJECT_URL_PARAM, muse::Val(QUrl::fromLocalFile(path).toString().toStdString()) }
++        });
++    } else {
++        const muse::ValList files { muse::Val(path.toStdString()) };
++        // into the open project, or else into a new one in this window
++        const auto command = global->currentProject() ? au::project::PROJECT_IMPORT_COMMAND
++                             : au::project::PROJECT_IMPORT_STARTUP_MEDIA_COMMAND;
++        dispatcher->dispatch(command, { { au::project::PROJECT_FILES_PARAM, muse::Val(files) } });
++    }
++    return true;
++}
++
++//! NOTE A phone call, another app playing, or headphones pulled out
++void AndroidBridge::interrupt()
++{
++    for (const auto& ctx : m_contexts()) {
++        const auto dispatcher = muse::modularity::ioc(ctx)->resolve<muse::rcommand::ICommandDispatcher>("app");
++        const auto playback = muse::modularity::ioc(ctx)->resolve<au::playback::IPlaybackController>("app");
++        const auto record = muse::modularity::ioc(ctx)->resolve<au::record::IRecordController>("app");
++        if (!dispatcher) {
++            continue;
++        }
++        if (record && record->isRecording()) {
++            dispatcher->dispatch(au::record::RECORD_STOP_COMMAND);
++        } else if (playback && playback->isPlaying() && !playback->isPaused()) {
++            dispatcher->dispatch(au::playback::PLAYBACK_PAUSE_COMMAND);
++        }
++    }
++}
+diff --git a/src/app/androidbridge.h b/src/app/androidbridge.h
+new file mode 100644
+index 0000000..d3b0573
+--- /dev/null
++++ b/src/app/androidbridge.h
+@@ -0,0 +1,42 @@
++/*
++ * Audacity: A Digital Audio Editor
++ */
++#pragma once
++
++#include <functional>
++#include <vector>
++
++#include <QObject>
++#include <QStringList>
++#include <QTimer>
++
++#include "framework/global/modularity/ioc.h"
++
++namespace au::app {
++//! The link to the Java side of the Android app: carries out what it asks for
++//! (interruptions, files to open, commands) and tells it when audio is running.
++class AndroidBridge : public QObject
++{
++    Q_OBJECT
++public:
++    using Contexts = std::function<std::vector<muse::modularity::ContextPtr>()>;
++
++    AndroidBridge(const Contexts& contexts, QObject* parent = nullptr);
++
++protected:
++    bool eventFilter(QObject* watched, QEvent* event) override;
++
++private:
++    void tick();
++    void handle(const QString& verb, const QString& argument);
++    bool open(const muse::modularity::ContextPtr& ctx, const QString& path);
++    void interrupt();
++    void setModifiers(Qt::KeyboardModifiers modifiers);
++
++    Contexts m_contexts;
++    QTimer m_timer;
++    QStringList m_filesToOpen;
++    Qt::KeyboardModifiers m_modifiers;
++    bool m_busy = false;
++};
++}
+diff --git a/src/app/appfactory.cpp b/src/app/appfactory.cpp
+index 8d29290..35af098 100644
+--- a/src/app/appfactory.cpp
++++ b/src/app/appfactory.cpp
+@@ -176,7 +176,9 @@ std::shared_ptr<muse::IApplication> AppFactory::newGuiApp(const std::shared_ptr<
+     app->addModule(new au::effects::AudioUnitEffectsModule());
+     app->addModule(new au::effects::Lv2EffectsModule());
+     app->addModule(new au::effects::VstEffectsModule());
++#if AU_MODULE_EFFECTS_NYQUIST
+     app->addModule(new au::effects::NyquistEffectsModule());
++#endif
+     app->addModule(new au::effects::extensions::ExtensionEffectsModule());
+     app->addModule(new au::context::ContextModule());
+     app->addModule(new au::musehub::MuseHubModule());
+@@ -220,7 +222,9 @@ std::shared_ptr<muse::IApplication> AppFactory::newPluginRegistrationApp(const s
+     app->addModule(new au::effects::AudioUnitEffectsModule());
+     app->addModule(new au::effects::Lv2EffectsModule());
+     app->addModule(new au::effects::VstEffectsModule());
++#if AU_MODULE_EFFECTS_NYQUIST
+     app->addModule(new au::effects::NyquistEffectsModule());
++#endif
+ 
+     return app;
+ }
+diff --git a/src/app/guiapp.cpp b/src/app/guiapp.cpp
+index 1fdd53f..ac2479f 100644
+--- a/src/app/guiapp.cpp
++++ b/src/app/guiapp.cpp
+@@ -19,6 +19,10 @@
+ 
+ #include "commandlineparser.h"
+ 
++#ifdef Q_OS_ANDROID
++#include "androidbridge.h"
++#endif
++
+ #ifdef MUSE_MODULE_TESTFLOW
+ #include "testflowrunner.h"
+ #endif
+@@ -105,6 +109,11 @@ void GuiApp::doStartupScenario(const muse::modularity::ContextPtr& ctxId)
+ 
+     startupScenario->runOnSplashScreen();
+ 
++#ifdef Q_OS_ANDROID
++    static AndroidBridge* bridge = new AndroidBridge([this]() { return contexts(); }, qApp);
++    Q_UNUSED(bridge);
++#endif
++
+     QMetaObject::invokeMethod(qApp, [this, ctxId, startupScenario, options]() {
+         if (m_splashScreen) {
+             m_splashScreen->close();
+diff --git a/src/app/main.cpp b/src/app/main.cpp
+index 776f53c..b8137ff 100644
+--- a/src/app/main.cpp
++++ b/src/app/main.cpp
+@@ -80,7 +80,7 @@ int main(int argc, char** argv)
+     }
+ #endif
+ 
+-#ifdef Q_OS_LINUX
++#if defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
+     if (qEnvironmentVariable("AU_QT_QPA_PLATFORM") != "offscreen") {
+         qputenv("QT_QPA_PLATFORMTHEME", "gtk3");
+     }
+@@ -98,6 +98,12 @@ int main(int argc, char** argv)
+     appName  = "Audacity4";
+ #endif
+ 
++#ifdef Q_OS_ANDROID
++    // The system picker returns content:// URIs, which SQLite project files cannot use.
++    // With "All files access" the Qt dialog can browse real paths instead.
++    QCoreApplication::setAttribute(Qt::AA_DontUseNativeDialogs);
++#endif
++
+ #ifdef Q_OS_WIN
+     // NOTE: There are some problems with rendering the application window on some integrated graphics processors
+     //       see https://github.com/musescore/MuseScore/issues/8270
+@@ -114,7 +120,7 @@ int main(int argc, char** argv)
+     QCoreApplication::setOrganizationDomain("audacityteam.org");
+     QCoreApplication::setApplicationVersion(MUSE_APP_VERSION);
+ 
+-#if !defined(Q_OS_WIN) && !defined(Q_OS_DARWIN) && !defined(Q_OS_WASM)
++#if !defined(Q_OS_WIN) && !defined(Q_OS_DARWIN) && !defined(Q_OS_WASM) && !defined(Q_OS_ANDROID)
+ #ifndef MUSE_APP_INSTALL_SUFFIX
+ #define MUSE_APP_INSTALL_SUFFIX ""
+ #endif
+@@ -188,7 +194,13 @@ int main(int argc, char** argv)
+     if (commandLineParser.runMode() == muse::IApplication::RunMode::AudioPluginRegistration) {
+         qApplication = new QCoreApplication(argcFinal, argvFinal);
+     } else {
+-        if (!qEnvironmentVariableIsSet("AU_ALLOW_MULTIPLE_PROCESSES")) {
++#ifdef Q_OS_ANDROID
++        // Android keeps a single instance of the app by itself
++        const bool lookForOtherInstance = false;
++#else
++        const bool lookForOtherInstance = !qEnvironmentVariableIsSet("AU_ALLOW_MULTIPLE_PROCESSES");
++#endif
++        if (lookForOtherInstance) {
+             QStringList forwardedArgs;
+             forwardedArgs.reserve(argcFinal - 1);
+             for (int i = 1; i < argcFinal; ++i) {
+diff --git a/src/appshell/qml/Audacity/AppShell/CMakeLists.txt b/src/appshell/qml/Audacity/AppShell/CMakeLists.txt
+index 89a2c3d..1d1ac8a 100644
+--- a/src/appshell/qml/Audacity/AppShell/CMakeLists.txt
++++ b/src/appshell/qml/Audacity/AppShell/CMakeLists.txt
+@@ -128,7 +128,7 @@ elseif(OS_IS_WIN)
+             platform/win/AppTitleBar.qml
+             platform/win/Main.qml
+     )
+-elseif(OS_IS_LIN OR OS_IS_FREEBSD)
++elseif(OS_IS_LIN OR OS_IS_FREEBSD OR OS_IS_ANDROID)
+     qt_target_qml_sources(appshell_qml
+         QML_FILES
+             platform/linux/Main.qml
+diff --git a/src/au3wrap/CMakeLists.txt b/src/au3wrap/CMakeLists.txt
+index f3e72cc..8d5019b 100644
+--- a/src/au3wrap/CMakeLists.txt
++++ b/src/au3wrap/CMakeLists.txt
+@@ -136,7 +136,7 @@ setup_module()
+ 
+ target_no_warning(${MODULE} -w)
+ 
+-if (CC_IS_CLANG)
++if (CC_IS_CLANG AND OS_IS_MAC)
+     set_property(TARGET ${MODULE} APPEND_STRING PROPERTY COMPILE_FLAGS "-fobjc-arc")
+ endif()
+ 
+diff --git a/src/effects/effects_base/qml/Audacity/Effects/DestructiveEffectsViewerDialog.qml b/src/effects/effects_base/qml/Audacity/Effects/DestructiveEffectsViewerDialog.qml
+index 3fb0709..dd836b5 100644
+--- a/src/effects/effects_base/qml/Audacity/Effects/DestructiveEffectsViewerDialog.qml
++++ b/src/effects/effects_base/qml/Audacity/Effects/DestructiveEffectsViewerDialog.qml
+@@ -198,7 +198,9 @@ EffectStyledDialogView {
+     Column {
+         anchors.fill: parent
+ 
+-        WindowContainer {
++        // Plain items, not child windows: native windows inside a dialog crash on
++        // Android, and there are no plug-in screens here for them to sit above.
++        Item {
+             id: topPanelContainer
+ 
+             width: parent.width
+@@ -206,7 +208,7 @@ EffectStyledDialogView {
+ 
+             visible: prv.showTopPanel
+ 
+-            window: Window {
++            Rectangle {
+                 id: topPanel
+ 
+                 width: topPanelContainer.width
+@@ -263,13 +265,13 @@ EffectStyledDialogView {
+             anchors.margins: prv.viewMargins
+         }
+ 
+-        WindowContainer {
++        Item {
+             id: bottomPanelContainer
+ 
+             width: parent.width
+             height: prv.panelMargins * 2 + bbox.height
+ 
+-            window: Window {
++            Rectangle {
+                 id: bottomPanel
+ 
+                 width: bottomPanelContainer.width
+diff --git a/src/effects/effects_base/qml/Audacity/Effects/EffectControlsDisablingOverlay.qml b/src/effects/effects_base/qml/Audacity/Effects/EffectControlsDisablingOverlay.qml
+index 21dda78..88e01de 100644
+--- a/src/effects/effects_base/qml/Audacity/Effects/EffectControlsDisablingOverlay.qml
++++ b/src/effects/effects_base/qml/Audacity/Effects/EffectControlsDisablingOverlay.qml
+@@ -1,28 +1,14 @@
+ import QtQuick
+ import Audacity.Effects
+ 
+-/**
+- * For third-part effects, the only way we can safely block interaction with the UI is by placing an overlay window.
+- *
+- * With Qt 6.9.1, this doesn't work on Windows for built-in effects, who use QML-drawn controls. The reason is unknown at the time of writing.
+- * We therefore use a simple rectangle component instead.
+- */
++// Blocks the effect's controls while it previews. (A plain item: see DestructiveEffectsViewerDialog.qml.)
+ Item {
+     id: root
+ 
+     required property int effectFamily
+ 
+-    WindowContainer {
+-        visible: root.visible && root.effectFamily !== EffectFamily.Builtin
+-        anchors.fill: parent
+-
+-        window: Window {
+-            color: ui.theme.extra["effect_controls_disabling_overlay_color"]
+-        }
+-    }
+-
+     Rectangle {
+-        visible: root.visible && root.effectFamily === EffectFamily.Builtin
++        visible: root.visible
+         anchors.fill: parent
+ 
+         color: ui.theme.extra["effect_controls_disabling_overlay_color"]
+diff --git a/src/effects/effects_base/qml/Audacity/Effects/RealtimeEffectViewerDialog.qml b/src/effects/effects_base/qml/Audacity/Effects/RealtimeEffectViewerDialog.qml
+index 2c70f15..ec5ab25 100644
+--- a/src/effects/effects_base/qml/Audacity/Effects/RealtimeEffectViewerDialog.qml
++++ b/src/effects/effects_base/qml/Audacity/Effects/RealtimeEffectViewerDialog.qml
+@@ -157,7 +157,9 @@ EffectStyledDialogView {
+     Column {
+         anchors.fill: parent
+ 
+-        WindowContainer {
++        // Plain items, not child windows: native windows inside a dialog crash on
++        // Android, and there are no plug-in screens here for them to sit above.
++        Item {
+             id: topPanelContainer
+ 
+             width: root.contentWidth
+@@ -165,7 +167,7 @@ EffectStyledDialogView {
+ 
+             visible: prv.showTopPanel
+ 
+-            window: Window {
++            Rectangle {
+                 id: topPanel
+ 
+                 width: topPanelContainer.width
+diff --git a/src/effects/nyquist/libnyquist/CMakeLists.txt b/src/effects/nyquist/libnyquist/CMakeLists.txt
+index c310474..079845e 100644
+--- a/src/effects/nyquist/libnyquist/CMakeLists.txt
++++ b/src/effects/nyquist/libnyquist/CMakeLists.txt
+@@ -315,3 +315,9 @@ target_compile_options( ${TARGET} PRIVATE ${OPTIONS} )
+ target_compile_options( ${TARGET} PRIVATE $<$<COMPILE_LANG_AND_ID:C,GNU,Clang,AppleClang>:-std=gnu17> )
+ target_include_directories( ${TARGET} PRIVATE ${INCLUDES} )
+ target_link_libraries( ${TARGET} PRIVATE ${LIBRARIES} )
++
++if (ANDROID)
++    # what Nyquist expects of Linux and Android's C library lacks
++    target_include_directories( ${TARGET} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/android )
++    target_compile_options( ${TARGET} PRIVATE -include ${CMAKE_CURRENT_SOURCE_DIR}/android/nyquist_android.h )
++endif()
+diff --git a/src/effects/nyquist/libnyquist/android/nyquist_android.h b/src/effects/nyquist/libnyquist/android/nyquist_android.h
+new file mode 100644
+index 0000000..7f7c185
+--- /dev/null
++++ b/src/effects/nyquist/libnyquist/android/nyquist_android.h
+@@ -0,0 +1,10 @@
++/*
++ * Nyquist uses these type names, which the desktop Linux <sys/types.h> provides
++ * and Android's does not. Included ahead of every Nyquist source file.
++ */
++#pragma once
++
++#include <sys/types.h>
++
++typedef unsigned short ushort;
++typedef unsigned long ulong;
+diff --git a/src/effects/nyquist/libnyquist/android/sys/timeb.h b/src/effects/nyquist/libnyquist/android/sys/timeb.h
+new file mode 100644
+index 0000000..608a7a2
+--- /dev/null
++++ b/src/effects/nyquist/libnyquist/android/sys/timeb.h
+@@ -0,0 +1,23 @@
++/*
++ * Android has no <sys/timeb.h>. Nyquist's timer only needs ftime() for the
++ * current time in seconds and milliseconds.
++ */
++#pragma once
++
++#include <time.h>
++
++struct timeb {
++    time_t time;
++    unsigned short millitm;
++};
++
++static inline int ftime(struct timeb* out)
++{
++    struct timespec now;
++    if (clock_gettime(CLOCK_REALTIME, &now) != 0) {
++        return -1;
++    }
++    out->time = now.tv_sec;
++    out->millitm = (unsigned short)(now.tv_nsec / 1000000);
++    return 0;
++}
+diff --git a/src/importexport/export/internal/exportconfiguration.cpp b/src/importexport/export/internal/exportconfiguration.cpp
+index 91ebaac..7d7c2d5 100644
+--- a/src/importexport/export/internal/exportconfiguration.cpp
++++ b/src/importexport/export/internal/exportconfiguration.cpp
+@@ -78,7 +78,10 @@ void ExportConfiguration::init()
+         m_askExportLocationTypeChanged.notify();
+     });
+ 
+-    muse::settings()->setDefaultValue(EXPORT_DIRECTORY_PATH, muse::Val(globalConfiguration()->userDataPath()));
++    muse::settings()->setDefaultValue(EXPORT_DIRECTORY_PATH, muse::Val(globalConfiguration()->outputPath()));
++    if (globalConfiguration()->outputPathChanged()) {
++        muse::settings()->setLocalValue(EXPORT_DIRECTORY_PATH, muse::Val(globalConfiguration()->outputPath()));
++    }
+     muse::settings()->valueChanged(EXPORT_DIRECTORY_PATH).onReceive(nullptr, [this] (const muse::Val&) {
+         m_directoryPathChanged.notify();
+     });
+diff --git a/src/importexport/export/view/exportpreferencesmodel.cpp b/src/importexport/export/view/exportpreferencesmodel.cpp
+index 9b64fed..f69905c 100644
+--- a/src/importexport/export/view/exportpreferencesmodel.cpp
++++ b/src/importexport/export/view/exportpreferencesmodel.cpp
+@@ -17,6 +17,10 @@
+ #include <algorithm>
+ #include <optional>
+ 
++#ifdef Q_OS_ANDROID
++#include <QJniObject>
++#endif
++
+ using namespace au::importexport;
+ 
+ namespace {
+@@ -779,6 +783,14 @@ void ExportPreferencesModel::exportData()
+         return;
+     }
+ 
++#ifdef Q_OS_ANDROID
++    if (!separateFilesExport()) {
++        // for "Share" in the Android options
++        QJniObject::callStaticMethod<void>("org/audacityport/android/Bridge", "exported", "(Ljava/lang/String;)V",
++                                           QJniObject::fromString(exportFilePath().toQString()).object<jstring>());
++    }
++#endif
++
+     emit exportCompleted();
+ }
+ 
+diff --git a/src/importexport/labels/internal/labelsconfiguration.cpp b/src/importexport/labels/internal/labelsconfiguration.cpp
+index 403ada3..f3335fc 100644
+--- a/src/importexport/labels/internal/labelsconfiguration.cpp
++++ b/src/importexport/labels/internal/labelsconfiguration.cpp
+@@ -15,7 +15,7 @@ static const muse::Settings::Key LABELS_DIRECTORY_PATH(module_name, "importexpor
+ 
+ void LabelsConfiguration::init()
+ {
+-    muse::settings()->setDefaultValue(LABELS_DIRECTORY_PATH, muse::Val(globalConfiguration()->userDataPath()));
++    muse::settings()->setDefaultValue(LABELS_DIRECTORY_PATH, muse::Val(globalConfiguration()->outputPath()));
+ }
+ 
+ std::vector<FileFilter> LabelsConfiguration::fileFilter() const
+diff --git a/src/project/internal/projectconfiguration.cpp b/src/project/internal/projectconfiguration.cpp
+index eb5db40..b37587d 100644
+--- a/src/project/internal/projectconfiguration.cpp
++++ b/src/project/internal/projectconfiguration.cpp
+@@ -1,3 +1,5 @@
++#include <QtGlobal>
++
+ #include "framework/global/settings.h"
+ #include "framework/global/translation.h"
+ #include "framework/global/log.h"
+@@ -23,7 +25,11 @@ static const std::string DEFAULT_FILE_SUFFIX(".aup4");
+ 
+ void ProjectConfiguration::init()
+ {
+-    muse::settings()->setDefaultValue(USER_PROJECTS_PATH, muse::Val(globalConfiguration()->userDataPath() + "/Projects"));
++    // on Android the folder chosen by the user, else the usual Projects folder
++    const muse::io::path_t projectsFolder = qEnvironmentVariableIsSet("AUDACITY_OUTPUT_DIR")
++                                            ? globalConfiguration()->outputPath()
++                                            : globalConfiguration()->userDataPath() + "/Projects";
++    muse::settings()->setDefaultValue(USER_PROJECTS_PATH, muse::Val(projectsFolder));
+     muse::settings()->setDefaultValue(HOME_PROJECTS_PAGE_VIEW_TYPE, muse::Val(HomeProjectsPageViewType::Grid));
+     muse::settings()->setDefaultValue(AUTOSAVE_ENABLED_KEY, muse::Val(true));
+     muse::settings()->valueChanged(AUTOSAVE_ENABLED_KEY).onReceive(nullptr, [this](const muse::Val& val) {
+@@ -32,7 +38,12 @@ void ProjectConfiguration::init()
+ 
+     muse::settings()->setDefaultValue(SHOULD_ASK_SAVE_LOCATION_TYPE, muse::Val(true));
+     muse::settings()->setDefaultValue(LAST_USED_SAVE_LOCATION_TYPE, muse::Val(SaveLocationType::Undefined));
+-    muse::settings()->setDefaultValue(LAST_SAVED_PROJECTS_PATH, muse::Val(globalConfiguration()->userDataPath() + "/Projects"));
++    muse::settings()->setDefaultValue(LAST_SAVED_PROJECTS_PATH, muse::Val(projectsFolder));
++    if (globalConfiguration()->outputPathChanged()) {
++        // the folder was just changed in the Android options: it replaces what was remembered
++        muse::settings()->setLocalValue(USER_PROJECTS_PATH, muse::Val(projectsFolder));
++        muse::settings()->setLocalValue(LAST_SAVED_PROJECTS_PATH, muse::Val(projectsFolder));
++    }
+ 
+     muse::settings()->setDefaultValue(AUTOSAVE_INTERVAL_KEY, muse::Val(5));
+     muse::settings()->valueChanged(AUTOSAVE_INTERVAL_KEY).onReceive(nullptr, [this](const muse::Val& val) {
+diff --git a/src/stubs/vst/qml/Audacity/Vst/VstViewer.qml b/src/stubs/vst/qml/Audacity/Vst/VstViewer.qml
+index 7f5bfa9..d8e6971 100644
+--- a/src/stubs/vst/qml/Audacity/Vst/VstViewer.qml
++++ b/src/stubs/vst/qml/Audacity/Vst/VstViewer.qml
+@@ -5,4 +5,10 @@ import QtQuick 2.15
+ 
+ Item {
+     property string instanceId
++
++    // the effect dialogs set these; without them they fail to load altogether
++    property var minimumWidth
++    property var topPadding
++    property var bottomPadding
++    property var sidePadding
+ }
+diff --git a/thirdparty/portmixer/CMakeLists.txt b/thirdparty/portmixer/CMakeLists.txt
+index 0534eeb..b345c7d 100644
+--- a/thirdparty/portmixer/CMakeLists.txt
++++ b/thirdparty/portmixer/CMakeLists.txt
+@@ -4,7 +4,7 @@ add_library( ${TARGET} STATIC )
+ 
+ set(TARGET_ROOT ${CMAKE_CURRENT_LIST_DIR})
+ 
+-if (UNIX AND NOT APPLE)
++if (UNIX AND NOT APPLE AND NOT ANDROID)
+    include(CheckIncludeFile)
+    set(CMAKE_REQUIRED_LIBRARIES portaudio::portaudio)
+ 

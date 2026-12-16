@@ -1,0 +1,86 @@
+Direct touch	Bezpośredni dotyk
+Virtual mouse (trackpad)	Wirtualna mysz (gładzik)
+Slow	Wolna
+Normal	Normalna
+Fast	Szybka
+Landscape	Pozioma
+Rotate with the phone	Obracaj z telefonem
+Portrait	Pionowa
+Smaller	Mniejszy
+Larger	Większy
+Largest	Największy
+Follow the phone	Jak w telefonie
+Stay on	Zawsze włączony
+Off	Wyłączone
+On	Włączone
+Hidden	Ukryty
+Shown	Widoczny
+None	Brak
+Volume up	Głośniej
+Volume down	Ciszej
+Touch	Dotyk
+Pointer speed	Szybkość wskaźnika
+Pinch to zoom	Uszczypnij, aby powiększyć
+Key bar	Pasek klawiszy
+Button for the key bar	Przycisk paska klawiszy
+Orientation	Orientacja
+Interface size	Rozmiar interfejsu
+Screen	Ekran
+Language	Język
+Automatic	Automatycznie
+Automatic (the phone's language)	Automatycznie (język telefonu)
+Automatic (Android decides)	Automatycznie (decyduje Android)
+Sound output	Wyjście dźwięku
+Microphone	Mikrofon
+Share…	Udostępnij…
+Share	Udostępnij
+Temporary files	Pliki tymczasowe
+File access…	Dostęp do plików…
+How the virtual mouse works	Jak działa wirtualna mysz
+Exit Audacity	Zamknij Audacity
+Android options	Opcje Androida
+Close	Zamknij
+Back	Wstecz
+Cancel	Anuluj
+Last export: %s	Ostatni eksport: %s
+Choose a file…	Wybierz plik…
+Exit Audacity and open it again to see the new size.	Zamknij Audacity i otwórz ponownie, aby zobaczyć nowy rozmiar.
+Exit Audacity and open it again to see the new language.	Zamknij Audacity i otwórz ponownie, aby zobaczyć nowy język.
+Exit now	Zamknij teraz
+Later	Później
+Press the button that should show and hide the key bar, such as a volume key.	Naciśnij przycisk, który ma pokazywać i ukrywać pasek klawiszy, na przykład przycisk głośności.
+No button	Bez przycisku
+While Audacity is open, %s now shows and hides the key bar and no longer does its usual job.	Gdy Audacity jest otwarte, %s pokazuje teraz i ukrywa pasek klawiszy i nie pełni swojej zwykłej funkcji.
+How do you want to use the touchscreen?	Jak chcesz używać ekranu dotykowego?
+Virtual mouse: your finger moves a pointer, like a laptop trackpad.\nDirect touch: you tap things themselves.\n\nYou can change this with the Android button at the top.	Wirtualna mysz: palec przesuwa wskaźnik, jak na gładziku laptopa.\nBezpośredni dotyk: dotykasz samych elementów.\n\nMożesz to zmienić przyciskiem Android na górze.
+Virtual mouse	Wirtualna mysz
+Delete all temporary files?	Usunąć wszystkie pliki tymczasowe?
+%s will be deleted: caches, logs, copies of files imported from cloud apps, and UNSAVED PROJECTS.\n\nWork you have not saved will be lost for good, including the project that is open now. Save it first if you want to keep it.\n\nAudacity will restart with an empty start screen.	Zostanie usunięte %s: pamięć podręczna, dzienniki, kopie plików zaimportowanych z aplikacji w chmurze oraz NIEZAPISANE PROJEKTY.\n\nNiezapisana praca przepadnie na zawsze, także otwarty teraz projekt. Zapisz go najpierw, jeśli chcesz go zachować.\n\nAudacity uruchomi się ponownie z pustym ekranem startowym.
+Delete and restart	Usuń i uruchom ponownie
+Move one finger to move the pointer.\nTap to click.\nHold still until it buzzes, then move, to drag or select.\nTap with two fingers to right-click.\nMove two fingers to scroll.\nPinch with two fingers to zoom.\n\nThe Android button always reacts to a direct tap.	Przesuń jeden palec, aby przesunąć wskaźnik.\nStuknij, aby kliknąć.\nPrzytrzymaj nieruchomo, aż zawibruje, potem przesuń, aby przeciągnąć lub zaznaczyć.\nStuknij dwoma palcami, aby kliknąć prawym przyciskiem.\nPrzesuń dwa palce, aby przewijać.\nUszczypnij dwoma palcami, aby powiększyć.\n\nPrzycisk Android zawsze reaguje na bezpośrednie stuknięcie.
+Phone speaker	Głośnik telefonu
+Phone microphone	Mikrofon telefonu
+Wired headphones	Słuchawki przewodowe
+Wired headset	Zestaw słuchawkowy przewodowy
+Headset microphone	Mikrofon zestawu słuchawkowego
+▶ Play	▶ Odtwórz
+■ Stop	■ Zatrzymaj
+● Record	● Nagraj
+Undo	Cofnij
+Redo	Ponów
+Delete	Usuń
+Cut	Wytnij
+Copy	Kopiuj
+Paste	Wklej
+All	Wszystko
+Home	Początek
+End	Koniec
+Could not open that file	Nie można otworzyć tego pliku
+Audacity can only save to this phone's storage or SD card	Audacity może zapisywać tylko w pamięci telefonu lub na karcie SD
+Use "Choose a file" to share that one	Użyj „Wybierz plik”, aby udostępnić ten plik
+%d files could not be deleted	Nie udało się usunąć plików: %d
+Output folder	Folder wyjściowy
+Where should Audacity save your files?	Gdzie Audacity ma zapisywać Twoje pliki?
+Projects and exports will go into the folder you choose, where other apps can see them. Without one they stay in a private folder of Audacity.\n\nYou can change this later in the Android options.	Projekty i eksporty trafią do wybranego folderu, który widzą inne aplikacje. Bez folderu zostają w prywatnym folderze Audacity.\n\nMożesz to później zmienić w opcjach Androida.
+Choose a folder…	Wybierz folder…
+Audacity will restart now to use the new folder.	Audacity uruchomi się teraz ponownie, aby użyć nowego folderu.

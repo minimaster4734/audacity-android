@@ -1,0 +1,86 @@
+Direct touch	सीधा स्पर्श
+Virtual mouse (trackpad)	वर्चुअल माउस (ट्रैकपैड)
+Slow	धीमी
+Normal	सामान्य
+Fast	तेज़
+Landscape	लैंडस्केप
+Rotate with the phone	फ़ोन के साथ घुमाएँ
+Portrait	पोर्ट्रेट
+Smaller	छोटा
+Larger	बड़ा
+Largest	सबसे बड़ा
+Follow the phone	फ़ोन के अनुसार
+Stay on	हमेशा चालू
+Off	बंद
+On	चालू
+Hidden	छिपा हुआ
+Shown	दिखाया गया
+None	कोई नहीं
+Volume up	आवाज़ बढ़ाएँ
+Volume down	आवाज़ घटाएँ
+Touch	स्पर्श
+Pointer speed	पॉइंटर की गति
+Pinch to zoom	ज़ूम के लिए पिंच करें
+Key bar	कुंजी पट्टी
+Button for the key bar	कुंजी पट्टी का बटन
+Orientation	स्क्रीन की दिशा
+Interface size	इंटरफ़ेस का आकार
+Screen	स्क्रीन
+Language	भाषा
+Automatic	स्वचालित
+Automatic (the phone's language)	स्वचालित (फ़ोन की भाषा)
+Automatic (Android decides)	स्वचालित (Android तय करता है)
+Sound output	ध्वनि आउटपुट
+Microphone	माइक्रोफ़ोन
+Share…	साझा करें…
+Share	साझा करें
+Temporary files	अस्थायी फ़ाइलें
+File access…	फ़ाइल पहुँच…
+How the virtual mouse works	वर्चुअल माउस कैसे काम करता है
+Exit Audacity	Audacity से बाहर निकलें
+Android options	Android विकल्प
+Close	बंद करें
+Back	वापस
+Cancel	रद्द करें
+Last export: %s	पिछला निर्यात: %s
+Choose a file…	फ़ाइल चुनें…
+Exit Audacity and open it again to see the new size.	नया आकार देखने के लिए Audacity से बाहर निकलकर उसे फिर खोलें।
+Exit Audacity and open it again to see the new language.	नई भाषा देखने के लिए Audacity से बाहर निकलकर उसे फिर खोलें।
+Exit now	अभी बाहर निकलें
+Later	बाद में
+Press the button that should show and hide the key bar, such as a volume key.	वह बटन दबाएँ जो कुंजी पट्टी को दिखाए और छिपाए, जैसे कोई वॉल्यूम बटन।
+No button	कोई बटन नहीं
+While Audacity is open, %s now shows and hides the key bar and no longer does its usual job.	Audacity खुला रहने पर %s अब कुंजी पट्टी को दिखाता और छिपाता है और अपना सामान्य काम नहीं करता।
+How do you want to use the touchscreen?	आप टचस्क्रीन का उपयोग कैसे करना चाहते हैं?
+Virtual mouse: your finger moves a pointer, like a laptop trackpad.\nDirect touch: you tap things themselves.\n\nYou can change this with the Android button at the top.	वर्चुअल माउस: आपकी उँगली पॉइंटर को चलाती है, जैसे लैपटॉप के ट्रैकपैड पर।\nसीधा स्पर्श: आप चीज़ों को सीधे टैप करते हैं।\n\nइसे ऊपर के Android बटन से बदल सकते हैं।
+Virtual mouse	वर्चुअल माउस
+Delete all temporary files?	सभी अस्थायी फ़ाइलें हटाएँ?
+%s will be deleted: caches, logs, copies of files imported from cloud apps, and UNSAVED PROJECTS.\n\nWork you have not saved will be lost for good, including the project that is open now. Save it first if you want to keep it.\n\nAudacity will restart with an empty start screen.	%s हटाया जाएगा: कैश, लॉग, क्लाउड ऐप से आयात की गई फ़ाइलों की प्रतियाँ और बिना सहेजे प्रोजेक्ट।\n\nबिना सहेजा काम हमेशा के लिए खो जाएगा, अभी खुला प्रोजेक्ट भी। उसे रखना हो तो पहले सहेजें।\n\nAudacity खाली आरंभ स्क्रीन के साथ फिर शुरू होगा।
+Delete and restart	हटाएँ और फिर शुरू करें
+Move one finger to move the pointer.\nTap to click.\nHold still until it buzzes, then move, to drag or select.\nTap with two fingers to right-click.\nMove two fingers to scroll.\nPinch with two fingers to zoom.\n\nThe Android button always reacts to a direct tap.	पॉइंटर चलाने के लिए एक उँगली चलाएँ।\nक्लिक के लिए टैप करें।\nकंपन होने तक स्थिर रखें, फिर खींचने या चुनने के लिए चलाएँ।\nराइट-क्लिक के लिए दो उँगलियों से टैप करें।\nस्क्रॉल के लिए दो उँगलियाँ चलाएँ।\nज़ूम के लिए दो उँगलियों से पिंच करें।\n\nAndroid बटन हमेशा सीधे टैप पर प्रतिक्रिया देता है।
+Phone speaker	फ़ोन का स्पीकर
+Phone microphone	फ़ोन का माइक्रोफ़ोन
+Wired headphones	तार वाले हेडफ़ोन
+Wired headset	तार वाला हेडसेट
+Headset microphone	हेडसेट का माइक्रोफ़ोन
+▶ Play	▶ चलाएँ
+■ Stop	■ रोकें
+● Record	● रिकॉर्ड करें
+Undo	पूर्ववत करें
+Redo	फिर करें
+Delete	हटाएँ
+Cut	काटें
+Copy	कॉपी करें
+Paste	चिपकाएँ
+All	सभी
+Home	आरंभ
+End	अंत
+Could not open that file	वह फ़ाइल नहीं खुल सकी
+Audacity can only save to this phone's storage or SD card	Audacity केवल फ़ोन के स्टोरेज या SD कार्ड में सहेज सकता है
+Use "Choose a file" to share that one	उसे साझा करने के लिए "फ़ाइल चुनें" का उपयोग करें
+%d files could not be deleted	%d फ़ाइलें हटाई नहीं जा सकीं
+Output folder	आउटपुट फ़ोल्डर
+Where should Audacity save your files?	Audacity को आपकी फ़ाइलें कहाँ सेव करनी चाहिए?
+Projects and exports will go into the folder you choose, where other apps can see them. Without one they stay in a private folder of Audacity.\n\nYou can change this later in the Android options.	प्रोजेक्ट और एक्सपोर्ट आपके चुने फ़ोल्डर में जाएँगे, जहाँ दूसरे ऐप उन्हें देख सकते हैं। फ़ोल्डर न चुनने पर वे Audacity के निजी फ़ोल्डर में रहते हैं।\n\nआप इसे बाद में Android विकल्पों में बदल सकते हैं।
+Choose a folder…	फ़ोल्डर चुनें…
+Audacity will restart now to use the new folder.	नया फ़ोल्डर इस्तेमाल करने के लिए Audacity अभी फिर से शुरू होगा।

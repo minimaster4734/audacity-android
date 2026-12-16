@@ -1,0 +1,181 @@
+name: Android armv7 APK
+# Started by hand (Actions > Android armv7 APK > Run workflow), so that it does not
+# run next to the arm64 build on every push.
+on:
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    defaults:
+      run: { shell: bash }
+    env:
+      QT_VERSION: "6.11.1"
+      NDK_VERSION: "27.2.12479018"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+
+      - name: Build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build p7zip-full autoconf automake libtool
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            "ndk;$NDK_VERSION" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Qt (desktop, for build tools)
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          host: linux
+          target: desktop
+          arch: linux_gcc_64
+          modules: qt5compat qtnetworkauth qtshadertools qtscxml
+          dir: ${{ runner.temp }}
+
+      - name: Qt (Android armv7)
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          host: all_os
+          target: android
+          arch: android_armv7
+          modules: qt5compat qtnetworkauth qtshadertools qtscxml
+          dir: ${{ runner.temp }}
+
+      - name: Audio driver tests
+        run: |
+          git clone -q --depth 1 --branch v19.7.0 https://github.com/PortAudio/portaudio.git "$RUNNER_TEMP/pa"
+          test/aaudio/run.sh "$RUNNER_TEMP/pa"
+
+      - name: Fetch and patch Audacity
+        run: scripts/prepare.sh "$RUNNER_TEMP/src"
+
+      - name: FFmpeg (M4A/AAC, AC3, AMR, WMA)
+        run: |
+          mkdir -p "$RUNNER_TEMP/logs"
+          export ANDROID_NDK_ROOT="$ANDROID_HOME/ndk/$NDK_VERSION" ANDROID_ABI=armeabi-v7a
+          sh scripts/build-ffmpeg.sh "$RUNNER_TEMP/ffmpeg" 2>&1 | tee "$RUNNER_TEMP/logs/ffmpeg.log"
+
+      - name: Configure (also cross-compiles the libraries)
+        run: |
+          mkdir -p "$RUNNER_TEMP/logs"
+          exec > >(tee "$RUNNER_TEMP/logs/configure.log") 2>&1
+          export ANDROID_SDK_ROOT="$ANDROID_HOME"
+          export ANDROID_NDK_ROOT="$ANDROID_HOME/ndk/$NDK_VERSION"
+          "$RUNNER_TEMP/Qt/$QT_VERSION/android_armv7/bin/qt-cmake" \
+            -S "$RUNNER_TEMP/src" -B "$RUNNER_TEMP/build" -G Ninja \
+            -DQT_HOST_PATH="$RUNNER_TEMP/Qt/$QT_VERSION/gcc_64" \
+            -DANDROID_SDK_ROOT="$ANDROID_SDK_ROOT" \
+            -DANDROID_NDK_ROOT="$ANDROID_NDK_ROOT" \
+            -DANDROID_ABI=armeabi-v7a \
+            -DANDROID_PLATFORM=android-28 \
+            -DAU_ANDROID_VERSION_CODE=${{ github.run_number }} \
+            -DAU_FFMPEG_DIR="$RUNNER_TEMP/ffmpeg" \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/stage" \
+            -DMUSE_ENABLE_UNIT_TESTS=OFF \
+            -DMUSE_COMPILE_USE_CCACHE=OFF \
+            -DAU_MODULE_EFFECTS_VST=OFF \
+            -DAU_MODULE_EFFECTS_NYQUIST=ON \
+            -DAU_BUILD_CLOUD_AUDIOCOM=OFF \
+            -DAU_USE_PORTMIXER=OFF \
+            -DAU_RUN_LRELEASE=ON
+
+      - name: Compile
+        # -k 0: keep going after an error, so one run reports all of them
+        # Building everything also makes a first APK, which is thrown away in the next
+        # step because it has no data files yet. That APK step downloads from Maven
+        # Central, which sometimes answers "429 Too Many Requests": then wait and go on.
+        run: |
+          set +e
+          for try in 1 2 3 4; do
+            cmake --build "$RUNNER_TEMP/build" --parallel -- -k 0 2>&1 | tee -a "$RUNNER_TEMP/logs/compile.log"
+            rc=${PIPESTATUS[0]}
+            test "$rc" -eq 0 && exit 0
+            grep -q 'Too Many Requests' "$RUNNER_TEMP/logs/compile.log" || exit "$rc"
+            echo "::warning::Maven Central said too many requests (attempt $try), trying again in a minute"
+            sleep 60
+            : > "$RUNNER_TEMP/logs/compile.log"
+          done
+          exit "$rc"
+
+      - name: Package
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          exec > >(tee "$RUNNER_TEMP/logs/package.log") 2>&1
+          export ANDROID_SDK_ROOT="$ANDROID_HOME"
+          export ANDROID_NDK_ROOT="$ANDROID_HOME/ndk/$NDK_VERSION"
+          cmake --install "$RUNNER_TEMP/build"
+          mkdir -p "$RUNNER_TEMP/src/android/assets/share"
+          cp -R "$RUNNER_TEMP"/stage/share/audacity*/. "$RUNNER_TEMP/src/android/assets/share/"
+          rm -rf "$RUNNER_TEMP/src/android/assets/share/testflowscripts"   # developers' tests
+          echo "files going into the app's assets/share: $(find "$RUNNER_TEMP/src/android/assets/share" -type f | wc -l)"
+          test "$(find "$RUNNER_TEMP/src/android/assets/share" -type f | wc -l)" -gt 20
+          # The APK made during the compile step has no data files. Ninja does not
+          # notice that the assets folder changed, so remove it to make a new one.
+          find "$RUNNER_TEMP/build" -name audacity.apk -delete
+          # Maven Central sometimes answers "429 Too Many Requests" to the build
+          # tool's downloads; waiting a little and trying again fixes it.
+          for try in 1 2 3 4; do
+            cmake --build "$RUNNER_TEMP/build" --target apk && break
+            test "$try" -lt 4
+            echo "::warning::APK step failed (attempt $try), trying again in a minute"
+            sleep 60
+          done
+
+          mkdir -p out
+          APK=$(find "$RUNNER_TEMP/build" -name audacity.apk | head -n 1)
+          test -n "$APK"
+          # Android only installs an update over the old app if both are signed with
+          # the same key. Put yours in the repository secrets (see README.md).
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/signing.p12"
+          else
+            echo "::warning::No KEYSTORE_BASE64 secret: signing with a one-off key. Uninstall the old app before installing this APK."
+            export KEYSTORE_PASSWORD=android
+            keytool -genkeypair -keystore "$RUNNER_TEMP/signing.p12" -storetype PKCS12 \
+              -storepass android -keypass android -alias audacity \
+              -keyalg RSA -keysize 2048 -validity 365 -dname CN=dev
+          fi
+          echo "files in the APK under assets/share: $(unzip -l "$APK" | grep -c ' assets/share/')"
+          test "$(unzip -l "$APK" | grep -c ' assets/share/')" -gt 20
+          BT="$ANDROID_HOME/build-tools/35.0.0"
+          "$BT/zipalign" -f -p 4 "$APK" aligned.apk
+          "$BT/apksigner" sign --ks "$RUNNER_TEMP/signing.p12" --ks-key-alias audacity \
+            --ks-pass env:KEYSTORE_PASSWORD --out out/audacity-port-armv7.apk aligned.apk
+          "$BT/apksigner" verify --print-certs out/audacity-port-armv7.apk
+          rm "$RUNNER_TEMP/signing.p12"
+          ls -lh out
+          # what takes the space, biggest first (also on the run's summary page)
+          {
+            echo "### APK: $(du -h out/audacity-port-armv7.apk | cut -f1)"
+            echo '```'
+            echo "compressed  unpacked  file"
+            unzip -v out/audacity-port-armv7.apk \
+              | awk '$1 ~ /^[0-9]+$/ && NF >= 8 { printf "%9.2fM %8.2fM  %s\n", $3/1048576, $1/1048576, $8 }' \
+              | sort -rn | head -n 40
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audacity-port-armv7
+          path: out/*.apk
+
+      - name: Keep logs when something fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          path: |
+            ${{ runner.temp }}/logs/
+            ${{ runner.temp }}/ffmpeg/work/ffmpeg/ffbuild/config.log
+            ${{ runner.temp }}/build/CMakeCache.txt
+            ${{ runner.temp }}/build/CMakeFiles/CMakeConfigureLog.yaml
+          if-no-files-found: ignore

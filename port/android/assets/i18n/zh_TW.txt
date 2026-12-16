@@ -1,0 +1,86 @@
+Direct touch	直接觸控
+Virtual mouse (trackpad)	虛擬滑鼠（觸控板）
+Slow	慢
+Normal	正常
+Fast	快
+Landscape	橫向
+Rotate with the phone	隨手機旋轉
+Portrait	直向
+Smaller	較小
+Larger	較大
+Largest	最大
+Follow the phone	跟隨手機
+Stay on	保持開啟
+Off	關閉
+On	開啟
+Hidden	隱藏
+Shown	顯示
+None	無
+Volume up	調高音量
+Volume down	調低音量
+Touch	觸控
+Pointer speed	指標速度
+Pinch to zoom	雙指縮放
+Key bar	按鍵列
+Button for the key bar	按鍵列按鈕
+Orientation	螢幕方向
+Interface size	介面大小
+Screen	螢幕
+Language	語言
+Automatic	自動
+Automatic (the phone's language)	自動（手機語言）
+Automatic (Android decides)	自動（由 Android 決定）
+Sound output	聲音輸出
+Microphone	麥克風
+Share…	分享…
+Share	分享
+Temporary files	暫存檔案
+File access…	檔案存取權…
+How the virtual mouse works	虛擬滑鼠使用方式
+Exit Audacity	結束 Audacity
+Android options	Android 選項
+Close	關閉
+Back	返回
+Cancel	取消
+Last export: %s	上次匯出：%s
+Choose a file…	選擇檔案…
+Exit Audacity and open it again to see the new size.	結束 Audacity 後重新開啟，即可看到新的大小。
+Exit Audacity and open it again to see the new language.	結束 Audacity 後重新開啟，即可看到新的語言。
+Exit now	立即結束
+Later	稍後
+Press the button that should show and hide the key bar, such as a volume key.	請按下用來顯示和隱藏按鍵列的按鈕，例如音量鍵。
+No button	不使用按鈕
+While Audacity is open, %s now shows and hides the key bar and no longer does its usual job.	Audacity 開啟期間，%s 用於顯示和隱藏按鍵列，不再執行原本的功能。
+How do you want to use the touchscreen?	您想如何使用觸控螢幕？
+Virtual mouse: your finger moves a pointer, like a laptop trackpad.\nDirect touch: you tap things themselves.\n\nYou can change this with the Android button at the top.	虛擬滑鼠：手指移動指標，就像筆記型電腦的觸控板。\n直接觸控：直接點按畫面上的項目。\n\n可以用頂端的 Android 按鈕變更。
+Virtual mouse	虛擬滑鼠
+Delete all temporary files?	要刪除所有暫存檔案嗎？
+%s will be deleted: caches, logs, copies of files imported from cloud apps, and UNSAVED PROJECTS.\n\nWork you have not saved will be lost for good, including the project that is open now. Save it first if you want to keep it.\n\nAudacity will restart with an empty start screen.	將刪除 %s：快取、記錄檔、從雲端應用程式匯入的檔案副本，以及尚未儲存的專案。\n\n尚未儲存的工作將永久遺失，包括目前開啟的專案。若要保留，請先儲存。\n\nAudacity 會以空白的起始畫面重新啟動。
+Delete and restart	刪除並重新啟動
+Move one finger to move the pointer.\nTap to click.\nHold still until it buzzes, then move, to drag or select.\nTap with two fingers to right-click.\nMove two fingers to scroll.\nPinch with two fingers to zoom.\n\nThe Android button always reacts to a direct tap.	移動一根手指以移動指標。\n輕點即按一下。\n按住不動直到震動，再移動即可拖曳或選取。\n兩指輕點為按右鍵。\n兩指移動可捲動。\n兩指開合可縮放。\n\nAndroid 按鈕一律回應直接點按。
+Phone speaker	手機喇叭
+Phone microphone	手機麥克風
+Wired headphones	有線耳機
+Wired headset	有線耳麥
+Headset microphone	耳麥麥克風
+▶ Play	▶ 播放
+■ Stop	■ 停止
+● Record	● 錄音
+Undo	復原
+Redo	重做
+Delete	刪除
+Cut	剪下
+Copy	複製
+Paste	貼上
+All	全部
+Home	開頭
+End	結尾
+Could not open that file	無法開啟該檔案
+Audacity can only save to this phone's storage or SD card	Audacity 只能儲存到本機儲存空間或 SD 卡
+Use "Choose a file" to share that one	要分享該檔案，請使用「選擇檔案」
+%d files could not be deleted	有 %d 個檔案無法刪除
+Output folder	輸出資料夾
+Where should Audacity save your files?	Audacity 應將您的檔案儲存到哪裡？
+Projects and exports will go into the folder you choose, where other apps can see them. Without one they stay in a private folder of Audacity.\n\nYou can change this later in the Android options.	專案和匯出檔案會儲存到您選擇的資料夾，其他應用程式也看得到。不選擇時，它們會留在 Audacity 的私人資料夾中。\n\n您之後可以在 Android 選項中變更。
+Choose a folder…	選擇資料夾…
+Audacity will restart now to use the new folder.	Audacity 現在將重新啟動以使用新資料夾。

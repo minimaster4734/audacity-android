@@ -1,0 +1,86 @@
+Direct touch	Doğrudan dokunma
+Virtual mouse (trackpad)	Sanal fare (izleme dörtgeni)
+Slow	Yavaş
+Normal	Normal
+Fast	Hızlı
+Landscape	Yatay
+Rotate with the phone	Telefonla birlikte döndür
+Portrait	Dikey
+Smaller	Daha küçük
+Larger	Daha büyük
+Largest	En büyük
+Follow the phone	Telefona uy
+Stay on	Hep açık
+Off	Kapalı
+On	Açık
+Hidden	Gizli
+Shown	Görünür
+None	Yok
+Volume up	Ses artırma
+Volume down	Ses azaltma
+Touch	Dokunma
+Pointer speed	İmleç hızı
+Pinch to zoom	Kıstırarak yakınlaştır
+Key bar	Tuş çubuğu
+Button for the key bar	Tuş çubuğu düğmesi
+Orientation	Ekran yönü
+Interface size	Arayüz boyutu
+Screen	Ekran
+Language	Dil
+Automatic	Otomatik
+Automatic (the phone's language)	Otomatik (telefonun dili)
+Automatic (Android decides)	Otomatik (Android karar verir)
+Sound output	Ses çıkışı
+Microphone	Mikrofon
+Share…	Paylaş…
+Share	Paylaş
+Temporary files	Geçici dosyalar
+File access…	Dosya erişimi…
+How the virtual mouse works	Sanal fare nasıl çalışır
+Exit Audacity	Audacity'den çık
+Android options	Android seçenekleri
+Close	Kapat
+Back	Geri
+Cancel	İptal
+Last export: %s	Son dışa aktarma: %s
+Choose a file…	Dosya seç…
+Exit Audacity and open it again to see the new size.	Yeni boyutu görmek için Audacity'den çıkıp yeniden açın.
+Exit Audacity and open it again to see the new language.	Yeni dili görmek için Audacity'den çıkıp yeniden açın.
+Exit now	Şimdi çık
+Later	Sonra
+Press the button that should show and hide the key bar, such as a volume key.	Tuş çubuğunu gösterip gizleyecek düğmeye basın, örneğin bir ses tuşuna.
+No button	Düğme yok
+While Audacity is open, %s now shows and hides the key bar and no longer does its usual job.	Audacity açıkken %s artık tuş çubuğunu gösterip gizler ve her zamanki işini yapmaz.
+How do you want to use the touchscreen?	Dokunmatik ekranı nasıl kullanmak istersiniz?
+Virtual mouse: your finger moves a pointer, like a laptop trackpad.\nDirect touch: you tap things themselves.\n\nYou can change this with the Android button at the top.	Sanal fare: parmağınız, dizüstü bilgisayarın izleme dörtgeni gibi bir imleci hareket ettirir.\nDoğrudan dokunma: öğelerin kendisine dokunursunuz.\n\nBunu üstteki Android düğmesiyle değiştirebilirsiniz.
+Virtual mouse	Sanal fare
+Delete all temporary files?	Tüm geçici dosyalar silinsin mi?
+%s will be deleted: caches, logs, copies of files imported from cloud apps, and UNSAVED PROJECTS.\n\nWork you have not saved will be lost for good, including the project that is open now. Save it first if you want to keep it.\n\nAudacity will restart with an empty start screen.	%s silinecek: önbellekler, günlükler, bulut uygulamalarından içe aktarılan dosyaların kopyaları ve KAYDEDİLMEMİŞ PROJELER.\n\nKaydetmediğiniz çalışmalar, şu an açık olan proje de dahil, kalıcı olarak kaybolur. Saklamak istiyorsanız önce kaydedin.\n\nAudacity boş bir başlangıç ekranıyla yeniden başlayacak.
+Delete and restart	Sil ve yeniden başlat
+Move one finger to move the pointer.\nTap to click.\nHold still until it buzzes, then move, to drag or select.\nTap with two fingers to right-click.\nMove two fingers to scroll.\nPinch with two fingers to zoom.\n\nThe Android button always reacts to a direct tap.	İmleci hareket ettirmek için bir parmağınızı kaydırın.\nTıklamak için dokunun.\nSürüklemek veya seçmek için titreyene kadar sabit tutun, sonra hareket ettirin.\nSağ tıklamak için iki parmakla dokunun.\nKaydırmak için iki parmağınızı hareket ettirin.\nYakınlaştırmak için iki parmakla kıstırın.\n\nAndroid düğmesi her zaman doğrudan dokunmaya yanıt verir.
+Phone speaker	Telefon hoparlörü
+Phone microphone	Telefon mikrofonu
+Wired headphones	Kablolu kulaklık
+Wired headset	Kablolu mikrofonlu kulaklık
+Headset microphone	Kulaklık mikrofonu
+▶ Play	▶ Oynat
+■ Stop	■ Durdur
+● Record	● Kaydet
+Undo	Geri al
+Redo	Yinele
+Delete	Sil
+Cut	Kes
+Copy	Kopyala
+Paste	Yapıştır
+All	Tümü
+Home	Baş
+End	Son
+Could not open that file	Bu dosya açılamadı
+Audacity can only save to this phone's storage or SD card	Audacity yalnızca telefonun depolama alanına veya SD karta kaydedebilir
+Use "Choose a file" to share that one	Onu paylaşmak için “Dosya seç” seçeneğini kullanın
+%d files could not be deleted	%d dosya silinemedi
+Output folder	Çıktı klasörü
+Where should Audacity save your files?	Audacity dosyalarınızı nereye kaydetsin?
+Projects and exports will go into the folder you choose, where other apps can see them. Without one they stay in a private folder of Audacity.\n\nYou can change this later in the Android options.	Projeler ve dışa aktarımlar, seçtiğiniz ve diğer uygulamaların görebildiği klasöre gider. Klasör seçmezseniz Audacity’nin özel klasöründe kalır.\n\nBunu daha sonra Android seçeneklerinden değiştirebilirsiniz.
+Choose a folder…	Klasör seç…
+Audacity will restart now to use the new folder.	Yeni klasörü kullanmak için Audacity şimdi yeniden başlayacak.

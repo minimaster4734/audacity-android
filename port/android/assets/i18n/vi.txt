@@ -1,0 +1,86 @@
+Direct touch	Chạm trực tiếp
+Virtual mouse (trackpad)	Chuột ảo (bàn di chuột)
+Slow	Chậm
+Normal	Bình thường
+Fast	Nhanh
+Landscape	Ngang
+Rotate with the phone	Xoay theo điện thoại
+Portrait	Dọc
+Smaller	Nhỏ hơn
+Larger	Lớn hơn
+Largest	Lớn nhất
+Follow the phone	Theo điện thoại
+Stay on	Luôn sáng
+Off	Tắt
+On	Bật
+Hidden	Ẩn
+Shown	Hiện
+None	Không có
+Volume up	Tăng âm lượng
+Volume down	Giảm âm lượng
+Touch	Cảm ứng
+Pointer speed	Tốc độ con trỏ
+Pinch to zoom	Chụm để thu phóng
+Key bar	Thanh phím
+Button for the key bar	Nút cho thanh phím
+Orientation	Hướng màn hình
+Interface size	Kích thước giao diện
+Screen	Màn hình
+Language	Ngôn ngữ
+Automatic	Tự động
+Automatic (the phone's language)	Tự động (ngôn ngữ của điện thoại)
+Automatic (Android decides)	Tự động (Android quyết định)
+Sound output	Đầu ra âm thanh
+Microphone	Micrô
+Share…	Chia sẻ…
+Share	Chia sẻ
+Temporary files	Tệp tạm
+File access…	Quyền truy cập tệp…
+How the virtual mouse works	Cách dùng chuột ảo
+Exit Audacity	Thoát Audacity
+Android options	Tùy chọn Android
+Close	Đóng
+Back	Quay lại
+Cancel	Hủy
+Last export: %s	Lần xuất gần nhất: %s
+Choose a file…	Chọn tệp…
+Exit Audacity and open it again to see the new size.	Thoát Audacity rồi mở lại để thấy kích thước mới.
+Exit Audacity and open it again to see the new language.	Thoát Audacity rồi mở lại để thấy ngôn ngữ mới.
+Exit now	Thoát ngay
+Later	Để sau
+Press the button that should show and hide the key bar, such as a volume key.	Nhấn nút sẽ dùng để hiện và ẩn thanh phím, chẳng hạn một phím âm lượng.
+No button	Không dùng nút
+While Audacity is open, %s now shows and hides the key bar and no longer does its usual job.	Khi Audacity đang mở, %s sẽ hiện và ẩn thanh phím, không còn thực hiện chức năng thường ngày.
+How do you want to use the touchscreen?	Bạn muốn dùng màn hình cảm ứng thế nào?
+Virtual mouse: your finger moves a pointer, like a laptop trackpad.\nDirect touch: you tap things themselves.\n\nYou can change this with the Android button at the top.	Chuột ảo: ngón tay di chuyển con trỏ, giống bàn di chuột của máy tính xách tay.\nChạm trực tiếp: bạn chạm vào chính các mục.\n\nBạn có thể thay đổi bằng nút Android ở trên cùng.
+Virtual mouse	Chuột ảo
+Delete all temporary files?	Xóa tất cả tệp tạm?
+%s will be deleted: caches, logs, copies of files imported from cloud apps, and UNSAVED PROJECTS.\n\nWork you have not saved will be lost for good, including the project that is open now. Save it first if you want to keep it.\n\nAudacity will restart with an empty start screen.	%s sẽ bị xóa: bộ nhớ đệm, nhật ký, bản sao các tệp nhập từ ứng dụng đám mây và các DỰ ÁN CHƯA LƯU.\n\nCông việc chưa lưu sẽ mất vĩnh viễn, kể cả dự án đang mở. Hãy lưu trước nếu bạn muốn giữ lại.\n\nAudacity sẽ khởi động lại với màn hình bắt đầu trống.
+Delete and restart	Xóa và khởi động lại
+Move one finger to move the pointer.\nTap to click.\nHold still until it buzzes, then move, to drag or select.\nTap with two fingers to right-click.\nMove two fingers to scroll.\nPinch with two fingers to zoom.\n\nThe Android button always reacts to a direct tap.	Di một ngón tay để di chuyển con trỏ.\nChạm để nhấp.\nGiữ yên đến khi rung, rồi di chuyển để kéo hoặc chọn.\nChạm bằng hai ngón để nhấp chuột phải.\nDi hai ngón để cuộn.\nChụm hai ngón để thu phóng.\n\nNút Android luôn phản hồi khi chạm trực tiếp.
+Phone speaker	Loa điện thoại
+Phone microphone	Micrô điện thoại
+Wired headphones	Tai nghe có dây
+Wired headset	Tai nghe có dây kèm micrô
+Headset microphone	Micrô của tai nghe
+▶ Play	▶ Phát
+■ Stop	■ Dừng
+● Record	● Ghi âm
+Undo	Hoàn tác
+Redo	Làm lại
+Delete	Xóa
+Cut	Cắt
+Copy	Sao chép
+Paste	Dán
+All	Tất cả
+Home	Đầu
+End	Cuối
+Could not open that file	Không thể mở tệp đó
+Audacity can only save to this phone's storage or SD card	Audacity chỉ có thể lưu vào bộ nhớ điện thoại hoặc thẻ SD
+Use "Choose a file" to share that one	Hãy dùng "Chọn tệp" để chia sẻ tệp đó
+%d files could not be deleted	Không thể xóa %d tệp
+Output folder	Thư mục đầu ra
+Where should Audacity save your files?	Audacity nên lưu tệp của bạn ở đâu?
+Projects and exports will go into the folder you choose, where other apps can see them. Without one they stay in a private folder of Audacity.\n\nYou can change this later in the Android options.	Dự án và bản xuất sẽ vào thư mục bạn chọn, nơi các ứng dụng khác nhìn thấy được. Nếu không chọn, chúng nằm trong thư mục riêng của Audacity.\n\nBạn có thể đổi sau trong tùy chọn Android.
+Choose a folder…	Chọn thư mục…
+Audacity will restart now to use the new folder.	Audacity sẽ khởi động lại ngay để dùng thư mục mới.

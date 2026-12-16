@@ -158,7 +158,7 @@ jobs:
             echo "compressed  unpacked  file"
             unzip -v out/audacity-port-arm64.apk \
               | awk '$1 ~ /^[0-9]+$/ && NF >= 8 { printf "%9.2fM %8.2fM  %s\n", $3/1048576, $1/1048576, $8 }' \
-              | sort -rn | head -n 40
+              | sort -rn | sed -n '1,40p'
             echo '```'
           } | tee -a "$GITHUB_STEP_SUMMARY"
 

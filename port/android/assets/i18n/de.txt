@@ -1,0 +1,86 @@
+Direct touch	Direkte Berührung
+Virtual mouse (trackpad)	Virtuelle Maus (Trackpad)
+Slow	Langsam
+Normal	Normal
+Fast	Schnell
+Landscape	Querformat
+Rotate with the phone	Mit dem Telefon drehen
+Portrait	Hochformat
+Smaller	Kleiner
+Larger	Größer
+Largest	Am größten
+Follow the phone	Wie das Telefon
+Stay on	Immer an
+Off	Aus
+On	Ein
+Hidden	Ausgeblendet
+Shown	Eingeblendet
+None	Keine
+Volume up	Lauter
+Volume down	Leiser
+Touch	Berührung
+Pointer speed	Zeigergeschwindigkeit
+Pinch to zoom	Zum Zoomen zusammenziehen
+Key bar	Tastenleiste
+Button for the key bar	Taste für die Tastenleiste
+Orientation	Ausrichtung
+Interface size	Größe der Oberfläche
+Screen	Bildschirm
+Language	Sprache
+Automatic	Automatisch
+Automatic (the phone's language)	Automatisch (Sprache des Telefons)
+Automatic (Android decides)	Automatisch (Android entscheidet)
+Sound output	Tonausgabe
+Microphone	Mikrofon
+Share…	Teilen…
+Share	Teilen
+Temporary files	Temporäre Dateien
+File access…	Dateizugriff…
+How the virtual mouse works	So funktioniert die virtuelle Maus
+Exit Audacity	Audacity beenden
+Android options	Android-Optionen
+Close	Schließen
+Back	Zurück
+Cancel	Abbrechen
+Last export: %s	Letzter Export: %s
+Choose a file…	Datei auswählen…
+Exit Audacity and open it again to see the new size.	Beende Audacity und öffne es erneut, um die neue Größe zu sehen.
+Exit Audacity and open it again to see the new language.	Beende Audacity und öffne es erneut, um die neue Sprache zu sehen.
+Exit now	Jetzt beenden
+Later	Später
+Press the button that should show and hide the key bar, such as a volume key.	Drücke die Taste, die die Tastenleiste ein- und ausblenden soll, zum Beispiel eine Lautstärketaste.
+No button	Keine Taste
+While Audacity is open, %s now shows and hides the key bar and no longer does its usual job.	Solange Audacity geöffnet ist, blendet %s jetzt die Tastenleiste ein und aus und erfüllt nicht mehr die übliche Funktion.
+How do you want to use the touchscreen?	Wie möchtest du den Touchscreen verwenden?
+Virtual mouse: your finger moves a pointer, like a laptop trackpad.\nDirect touch: you tap things themselves.\n\nYou can change this with the Android button at the top.	Virtuelle Maus: Dein Finger bewegt einen Zeiger, wie auf dem Trackpad eines Laptops.\nDirekte Berührung: Du tippst die Dinge selbst an.\n\nDu kannst das oben mit der Android-Taste ändern.
+Virtual mouse	Virtuelle Maus
+Delete all temporary files?	Alle temporären Dateien löschen?
+%s will be deleted: caches, logs, copies of files imported from cloud apps, and UNSAVED PROJECTS.\n\nWork you have not saved will be lost for good, including the project that is open now. Save it first if you want to keep it.\n\nAudacity will restart with an empty start screen.	%s werden gelöscht: Caches, Protokolle, Kopien von aus Cloud-Apps importierten Dateien und NICHT GESPEICHERTE PROJEKTE.\n\nNicht gespeicherte Arbeit geht endgültig verloren, auch das gerade geöffnete Projekt. Speichere es zuerst, wenn du es behalten möchtest.\n\nAudacity startet danach mit einem leeren Startbildschirm neu.
+Delete and restart	Löschen und neu starten
+Move one finger to move the pointer.\nTap to click.\nHold still until it buzzes, then move, to drag or select.\nTap with two fingers to right-click.\nMove two fingers to scroll.\nPinch with two fingers to zoom.\n\nThe Android button always reacts to a direct tap.	Bewege einen Finger, um den Zeiger zu bewegen.\nTippe zum Klicken.\nHalte still, bis es vibriert, und bewege dann, um zu ziehen oder auszuwählen.\nTippe mit zwei Fingern für einen Rechtsklick.\nBewege zwei Finger zum Scrollen.\nZiehe zwei Finger zusammen oder auseinander zum Zoomen.\n\nDie Android-Taste reagiert immer auf direktes Antippen.
+Phone speaker	Telefonlautsprecher
+Phone microphone	Telefonmikrofon
+Wired headphones	Kabelgebundene Kopfhörer
+Wired headset	Kabelgebundenes Headset
+Headset microphone	Headset-Mikrofon
+▶ Play	▶ Wiedergabe
+■ Stop	■ Stopp
+● Record	● Aufnahme
+Undo	Rückgängig
+Redo	Wiederholen
+Delete	Löschen
+Cut	Ausschneiden
+Copy	Kopieren
+Paste	Einfügen
+All	Alles
+Home	Anfang
+End	Ende
+Could not open that file	Diese Datei konnte nicht geöffnet werden
+Audacity can only save to this phone's storage or SD card	Audacity kann nur im Speicher dieses Telefons oder auf der SD-Karte speichern
+Use "Choose a file" to share that one	Verwende „Datei auswählen“, um diese zu teilen
+%d files could not be deleted	%d Dateien konnten nicht gelöscht werden
+Output folder	Ausgabeordner
+Where should Audacity save your files?	Wo soll Audacity Ihre Dateien speichern?
+Projects and exports will go into the folder you choose, where other apps can see them. Without one they stay in a private folder of Audacity.\n\nYou can change this later in the Android options.	Projekte und Exporte landen im gewählten Ordner, den auch andere Apps sehen können. Ohne Auswahl bleiben sie in einem privaten Ordner von Audacity.\n\nSie können das später in den Android-Optionen ändern.
+Choose a folder…	Ordner wählen…
+Audacity will restart now to use the new folder.	Audacity wird jetzt neu gestartet, um den neuen Ordner zu verwenden.

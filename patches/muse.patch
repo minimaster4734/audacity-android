@@ -1,0 +1,727 @@
+diff --git a/buildscripts/cmake/GetPlatformInfo.cmake b/buildscripts/cmake/GetPlatformInfo.cmake
+index 8c51c7b..f2b9388 100644
+--- a/buildscripts/cmake/GetPlatformInfo.cmake
++++ b/buildscripts/cmake/GetPlatformInfo.cmake
+@@ -24,6 +24,8 @@ endif()
+ 
+ if(${CMAKE_CXX_COMPILER} MATCHES "/em\\+\\+(-[a-zA-Z0-9.])?$")
+     set(OS_IS_WASM 1)
++elseif(ANDROID)
++    set(OS_IS_ANDROID 1)
+ elseif(${CMAKE_HOST_SYSTEM_NAME} MATCHES "Windows")
+     set(OS_IS_WIN 1)
+ elseif(${CMAKE_HOST_SYSTEM_NAME} MATCHES "Linux")
+diff --git a/framework/accessibility/internal/accessibilitycontroller.cpp b/framework/accessibility/internal/accessibilitycontroller.cpp
+index 764eb1f..a5974a1 100644
+--- a/framework/accessibility/internal/accessibilitycontroller.cpp
++++ b/framework/accessibility/internal/accessibilitycontroller.cpp
+@@ -26,7 +26,7 @@
+ #include <QWindow>
+ #include <QTimer>
+ 
+-#ifdef Q_OS_LINUX
++#if defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
+ #include <QKeyEvent>
+ #include <private/qcoreapplication_p.h>
+ #endif
+@@ -539,7 +539,7 @@ void AccessibilityController::cancelPreviousReading()
+         return;
+     }
+ 
+-#ifdef Q_OS_LINUX
++#if defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
+     //! HACK: it needs for canceling reading the name of previous control on accessibility
+     QKeyEvent* keyEvent = new QKeyEvent(QEvent::KeyPress, Qt::Key_Cancel, Qt::KeyboardModifier::NoModifier, 0, 1, 0);
+     QCoreApplicationPrivate::setEventSpontaneous(keyEvent, true);
+diff --git a/framework/global/globalmodule.cpp b/framework/global/globalmodule.cpp
+index 12a32c2..21e2718 100644
+--- a/framework/global/globalmodule.cpp
++++ b/framework/global/globalmodule.cpp
+@@ -19,6 +19,8 @@
+  * You should have received a copy of the GNU General Public License
+  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  */
++#include <QtGlobal>
++
+ #include "globalmodule.h"
+ 
+ #include "muse_framework_config.h"
+@@ -188,6 +190,11 @@ void GlobalModule::onPreInit(const IApplication::RunMode& mode)
+ 
+     if (m_loggerLevel) {
+         logger->setLevel(m_loggerLevel.value());
++#ifdef Q_OS_ANDROID
++    } else if (qEnvironmentVariableIsSet("AUDACITY_DEBUG_LOG")) {
++        // asked for by a file in the app's files folder: everything goes to logcat
++        logger->setLevel(muse::logger::Level::Debug);
++#endif
+     } else {
+ #ifdef MUSE_MODULE_GLOBAL_LOGGER_DEBUGLEVEL
+         logger->setLevel(muse::logger::Level::Debug);
+diff --git a/framework/global/iglobalconfiguration.h b/framework/global/iglobalconfiguration.h
+index e1735d0..ff19daf 100644
+--- a/framework/global/iglobalconfiguration.h
++++ b/framework/global/iglobalconfiguration.h
+@@ -77,6 +77,10 @@ public:
+     //! NOTE The path to the dir with the user data files (must be writable, probably public for a user)
+     //! Like: user/documents/MuseScore
+     virtual io::path_t userDataPath() const = 0;
++    //! Where projects and exports go by default: the folder chosen on Android, else userDataPath()
++    virtual io::path_t outputPath() const = 0;
++    //! True once, right after the folder was changed in the Android options
++    virtual bool outputPathChanged() const = 0;
+ 
+     //! NOTE System paths
+     virtual io::path_t homePath() const = 0;
+diff --git a/framework/global/internal/baseapplication.cpp b/framework/global/internal/baseapplication.cpp
+index 8f0b844..bd84541 100644
+--- a/framework/global/internal/baseapplication.cpp
++++ b/framework/global/internal/baseapplication.cpp
+@@ -412,7 +412,12 @@ bool BaseApplication::notify(QObject* object, QEvent* event)
+ 
+ Qt::KeyboardModifiers BaseApplication::keyboardModifiers() const
+ {
++#ifdef Q_OS_ANDROID
++    // mouse events carry none on Android, see the app's event filter
++    return QApplication::keyboardModifiers() | Qt::KeyboardModifiers::fromInt(qApp->property("androidModifiers").toInt());
++#else
+     return QApplication::keyboardModifiers();
++#endif
+ }
+ 
+ #endif
+diff --git a/framework/global/internal/globalconfiguration.cpp b/framework/global/internal/globalconfiguration.cpp
+index 6e0e19c..74a1f96 100644
+--- a/framework/global/internal/globalconfiguration.cpp
++++ b/framework/global/internal/globalconfiguration.cpp
+@@ -50,7 +50,12 @@ static QString appInstallRoot()
+ 
+ void GlobalConfiguration::init()
+ {
++#ifdef Q_OS_ANDROID
++    // no developer menus: there is little room for them on a phone
++    settings()->setDefaultValue(DEV_MODE_ENABLED_KEY, Val(false));
++#else
+     settings()->setDefaultValue(DEV_MODE_ENABLED_KEY, Val(application()->unstable()));
++#endif
+     settings()->setDefaultValue(HIGH_RESOLUTION_TIMERS, Val(false));
+ }
+ 
+@@ -82,6 +87,8 @@ QString GlobalConfiguration::resolveAppDataPath() const
+     return dir.absolutePath() + "/";
+ #elif defined(Q_OS_WASM)
+     return "/files/share";
++#elif defined(Q_OS_ANDROID)
++    return QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + "/share/";
+ #else
+     // Try relative path (needed for portable AppImage and non-standard installations)
+     QDir dir(QCoreApplication::applicationDirPath() + QString("/../" MUSE_APP_INSTALL_RESOURCES_LOCATION));
+@@ -182,6 +189,20 @@ io::path_t GlobalConfiguration::userDataPath() const
+     return m_userDataPath;
+ }
+ 
++io::path_t GlobalConfiguration::outputPath() const
++{
++    const QByteArray chosen = qgetenv("AUDACITY_OUTPUT_DIR");
++    if (!chosen.isEmpty()) {
++        return QString::fromUtf8(chosen);
++    }
++    return userDataPath();
++}
++
++bool GlobalConfiguration::outputPathChanged() const
++{
++    return qEnvironmentVariableIsSet("AUDACITY_OUTPUT_DIR") && qEnvironmentVariableIsSet("AUDACITY_OUTPUT_CHANGED");
++}
++
+ io::path_t GlobalConfiguration::homePath() const
+ {
+     static io::path_t p = QStandardPaths::writableLocation(QStandardPaths::HomeLocation);
+diff --git a/framework/global/internal/globalconfiguration.h b/framework/global/internal/globalconfiguration.h
+index 3c88293..576cfc9 100644
+--- a/framework/global/internal/globalconfiguration.h
++++ b/framework/global/internal/globalconfiguration.h
+@@ -53,6 +53,8 @@ public:
+     io::path_t userAppDataPath() const override;
+     io::path_t userBackupPath() const override;
+     io::path_t userDataPath() const override;
++    io::path_t outputPath() const override;
++    bool outputPathChanged() const override;
+ 
+     io::path_t homePath() const override;
+     io::path_t downloadsPath() const override;
+diff --git a/framework/global/tests/mocks/globalconfigurationmock.h b/framework/global/tests/mocks/globalconfigurationmock.h
+index 93c20b8..a32ce46 100644
+--- a/framework/global/tests/mocks/globalconfigurationmock.h
++++ b/framework/global/tests/mocks/globalconfigurationmock.h
+@@ -41,6 +41,8 @@ public:
+     MOCK_METHOD(io::path_t, userAppDataPath, (), (const, override));
+     MOCK_METHOD(io::path_t, userBackupPath, (), (const, override));
+     MOCK_METHOD(io::path_t, userDataPath, (), (const, override));
++    MOCK_METHOD(io::path_t, outputPath, (), (const, override));
++    MOCK_METHOD(bool, outputPathChanged, (), (const, override));
+     MOCK_METHOD(io::path_t, homePath, (), (const, override));
+     MOCK_METHOD(io::path_t, downloadsPath, (), (const, override));
+     MOCK_METHOD(io::path_t, documentsPath, (), (const, override));
+diff --git a/framework/global/thirdparty/kors_logger/src/logdefdest.cpp b/framework/global/thirdparty/kors_logger/src/logdefdest.cpp
+index 8774dca..f2c7e78 100644
+--- a/framework/global/thirdparty/kors_logger/src/logdefdest.cpp
++++ b/framework/global/thirdparty/kors_logger/src/logdefdest.cpp
+@@ -29,6 +29,10 @@ SOFTWARE.
+ #include <Windows.h>
+ #endif
+ 
++#ifdef __ANDROID__
++#include <android/log.h>
++#endif
++
+ using namespace kors::logger;
+ 
+ MemLogDest::MemLogDest(const LogLayout& l)
+@@ -94,7 +98,14 @@ void ConsoleLogDest::write(const LogMsg& logMsg)
+ {
+     std::string log = m_layout.output(logMsg);
+ 
+-#ifdef _WIN32
++#ifdef __ANDROID__
++    // Android does not show what goes to stdout. This is what lets "adb logcat"
++    // (or a log capture on the phone) see Audacity's own messages.
++    const int priority = logMsg.type == Logger::ERRR ? ANDROID_LOG_ERROR
++                         : logMsg.type == Logger::WARN ? ANDROID_LOG_WARN
++                         : logMsg.type == Logger::DEBG ? ANDROID_LOG_DEBUG : ANDROID_LOG_INFO;
++    __android_log_write(priority, "Audacity", log.c_str());
++#elif defined(_WIN32)
+     std::wstring str = std::wstring(log.begin(), log.end());
+     size_t preview = 0;
+     for (size_t i = 0; i < str.size(); ++i) {
+diff --git a/framework/interactive/internal/interactive.cpp b/framework/interactive/internal/interactive.cpp
+index 3e67805..6a60386 100644
+--- a/framework/interactive/internal/interactive.cpp
++++ b/framework/interactive/internal/interactive.cpp
+@@ -23,6 +23,13 @@
+ #include "interactive.h"
+ 
+ #include <QColorDialog>
++#ifdef Q_OS_ANDROID
++#include <QEventLoop>
++#include <QFileInfo>
++#include <QJniObject>
++#include <QRegularExpression>
++#include <QTimer>
++#endif
+ #include <QDialog>
+ #include <QFileDialog>
+ #include <QGuiApplication>
+@@ -361,9 +368,115 @@ static async::Promise<T> openFileDialog(QFileDialog* dlg, QWindow* parent, std::
+ 
+ #endif
+ 
++#ifdef Q_OS_ANDROID
++// Android's own file picker (FilePicker.java in the app) instead of the QML one.
++// It answers with ordinary file paths, or nothing when cancelled.
++namespace {
++enum class AndroidPick {
++    Open = 0,
++    OpenMany = 1,
++    Save = 2,
++    Folder = 3
++};
++
++constexpr const char* ANDROID_PICKER = "org/audacityport/android/FilePicker";
++
++QString firstExtension(const std::vector<std::string>& filter)
++{
++    static const QRegularExpression pattern("\\*\\.([A-Za-z0-9]+)");
++    for (const std::string& nameFilter : filter) {
++        const QRegularExpressionMatch match = pattern.match(QString::fromStdString(nameFilter));
++        if (match.hasMatch()) {
++            return match.captured(1);
++        }
++    }
++    return QString();
++}
++
++void androidPick(AndroidPick mode, const io::path_t& path, const std::vector<std::string>& filter,
++                 std::function<void(const io::paths_t&)> done)
++{
++    const QString extension = firstExtension(filter);
++    const jint id = QJniObject::callStaticMethod<jint>(
++        ANDROID_PICKER, "start", "(ILjava/lang/String;Ljava/lang/String;)I", static_cast<jint>(mode),
++        QJniObject::fromString(path.toQString()).object<jstring>(),
++        QJniObject::fromString(extension).object<jstring>());
++
++    QTimer* timer = new QTimer();
++    timer->setInterval(150);
++    QObject::connect(timer, &QTimer::timeout, [timer, id, mode, extension, done]() {
++        const QJniObject answer = QJniObject::callStaticObjectMethod(ANDROID_PICKER, "poll", "(I)Ljava/lang/String;", id);
++        if (!answer.isValid()) {
++            return;     // the picker is still open
++        }
++        timer->stop();
++        timer->deleteLater();
++
++        io::paths_t paths;
++        for (QString picked : answer.toString().split('\n', Qt::SkipEmptyParts)) {
++            if (mode == AndroidPick::Save && !extension.isEmpty() && QFileInfo(picked).suffix().isEmpty()) {
++                picked += "." + extension;
++            }
++            paths.emplace_back(picked);
++        }
++        done(paths);
++    });
++    timer->start();
++}
++
++io::paths_t androidPickSync(AndroidPick mode, const io::path_t& path, const std::vector<std::string>& filter)
++{
++    QEventLoop loop;
++    io::paths_t result;
++    androidPick(mode, path, filter, [&loop, &result](const io::paths_t& paths) {
++        result = paths;
++        loop.quit();
++    });
++    loop.exec();
++    return result;
++}
++
++io::path_t androidPickOneSync(AndroidPick mode, const io::path_t& path, const std::vector<std::string>& filter)
++{
++    const io::paths_t paths = androidPickSync(mode, path, filter);
++    return paths.empty() ? io::path_t() : paths.front();
++}
++
++template<typename T>
++async::Promise<T> androidPickPromise(AndroidPick mode, const io::path_t& path, const std::vector<std::string>& filter,
++                                     std::function<T(const io::paths_t&)> toResult)
++{
++    return async::make_promise<T>([mode, path, filter, toResult](auto resolve, auto reject) {
++        androidPick(mode, path, filter, [resolve, reject, toResult](const io::paths_t& paths) {
++            if (paths.empty()) {
++                Ret ret = muse::make_ret(Ret::Code::Cancel);
++                (void)reject(ret.code(), ret.text());
++                return;
++            }
++            (void)resolve(toResult(paths));
++        });
++        return async::Promise<T>::Result::unchecked();
++    }, async::PromiseType::AsyncByBody);
++}
++
++io::path_t androidFirst(const io::paths_t& paths)
++{
++    return paths.front();
++}
++
++io::paths_t androidAll(const io::paths_t& paths)
++{
++    return paths;
++}
++}
++#endif
++
+ async::Promise<io::path_t> Interactive::selectOpeningFile(const std::string& title, const io::path_t& dir,
+                                                           const std::vector<std::string>& filter)
+ {
++#ifdef Q_OS_ANDROID
++    return androidPickPromise<io::path_t>(AndroidPick::Open, dir, filter, androidFirst);
++#endif
+ #ifndef Q_OS_LINUX
+     QFileDialog* dlg = new QFileDialog(nullptr, QString::fromStdString(title), dir.toQString(), filterToString(filter));
+ 
+@@ -392,6 +505,9 @@ async::Promise<io::path_t> Interactive::selectOpeningFile(const std::string& tit
+ async::Promise<io::paths_t> Interactive::selectOpeningFiles(const std::string& title, const io::path_t& dir,
+                                                             const std::vector<std::string>& filter)
+ {
++#ifdef Q_OS_ANDROID
++    return androidPickPromise<io::paths_t>(AndroidPick::OpenMany, dir, filter, androidAll);
++#endif
+ #ifndef Q_OS_LINUX
+     QFileDialog* dlg = new QFileDialog(nullptr, QString::fromStdString(title), dir.toQString(), filterToString(filter));
+ 
+@@ -424,6 +540,9 @@ async::Promise<io::paths_t> Interactive::selectOpeningFiles(const std::string& t
+ async::Promise<io::path_t> Interactive::selectSavingFile(const std::string& title, const io::path_t& dir,
+                                                          const std::vector<std::string>& filter, bool confirmOverwrite)
+ {
++#ifdef Q_OS_ANDROID
++    return androidPickPromise<io::path_t>(AndroidPick::Save, dir, filter, androidFirst);
++#endif
+ #ifndef Q_OS_LINUX
+     QFileDialog* dlg = new QFileDialog(nullptr, QString::fromStdString(title), dir.toQString(), filterToString(filter));
+ 
+@@ -454,6 +573,9 @@ async::Promise<io::path_t> Interactive::selectSavingFile(const std::string& titl
+ 
+ async::Promise<io::path_t> Interactive::selectDirectory(const std::string& title, const io::path_t& dir)
+ {
++#ifdef Q_OS_ANDROID
++    return androidPickPromise<io::path_t>(AndroidPick::Folder, dir, {}, androidFirst);
++#endif
+ #ifndef Q_OS_LINUX
+     QFileDialog* dlg = new QFileDialog(nullptr, QString::fromStdString(title), dir.toQString());
+ 
+@@ -1303,6 +1425,9 @@ IInteractive::Result Interactive::errorSync(const std::string& contentTitle, con
+ io::path_t Interactive::selectOpeningFileSync(const std::string& title, const io::path_t& dir, const std::vector<std::string>& filter,
+                                               const int options)
+ {
++#ifdef Q_OS_ANDROID
++    return androidPickOneSync(AndroidPick::Open, dir, filter);
++#endif
+ #ifndef Q_OS_LINUX
+     const QFileDialog::Options qoptions = QFileDialog::Options::fromInt(options);
+     QString result = QFileDialog::getOpenFileName(nullptr, QString::fromStdString(title), dir.toQString(), filterToString(
+@@ -1323,6 +1448,9 @@ io::path_t Interactive::selectOpeningFileSync(const std::string& title, const io
+ io::paths_t Interactive::selectOpeningFilesSync(const std::string& title, const io::path_t& dir, const std::vector<std::string>& filter,
+                                                 const int options)
+ {
++#ifdef Q_OS_ANDROID
++    return androidPickSync(AndroidPick::OpenMany, dir, filter);
++#endif
+ #ifndef Q_OS_LINUX
+     const QFileDialog::Options qoptions = QFileDialog::Options::fromInt(options);
+     const QStringList result = QFileDialog::getOpenFileNames(nullptr, QString::fromStdString(title), dir.toQString(), filterToString(
+@@ -1351,6 +1479,9 @@ io::paths_t Interactive::selectOpeningFilesSync(const std::string& title, const
+ io::path_t Interactive::selectSavingFileSync(const std::string& title, const io::path_t& dir, const std::vector<std::string>& filter,
+                                              bool confirmOverwrite)
+ {
++#ifdef Q_OS_ANDROID
++    return androidPickOneSync(AndroidPick::Save, dir, filter);
++#endif
+ #ifndef Q_OS_LINUX
+     QFileDialog::Options options;
+     options.setFlag(QFileDialog::DontConfirmOverwrite, !confirmOverwrite);
+@@ -1373,6 +1504,9 @@ io::path_t Interactive::selectSavingFileSync(const std::string& title, const io:
+ 
+ io::path_t Interactive::selectDirectorySync(const std::string& title, const io::path_t& dir)
+ {
++#ifdef Q_OS_ANDROID
++    return androidPickOneSync(AndroidPick::Folder, dir, {});
++#endif
+ #ifndef Q_OS_LINUX
+     QString result = QFileDialog::getExistingDirectory(nullptr, QString::fromStdString(title), dir.toQString());
+     return result;
+diff --git a/framework/languages/internal/languagesservice.cpp b/framework/languages/internal/languagesservice.cpp
+index 7ab2980..9d53dc8 100644
+--- a/framework/languages/internal/languagesservice.cpp
++++ b/framework/languages/internal/languagesservice.cpp
+@@ -57,7 +57,13 @@ void LanguagesService::init()
+     loadLanguages();
+ 
+     ValCh<QString> languageCode = configuration()->currentLanguageCode();
++#ifdef Q_OS_ANDROID
++    // a language chosen in the Android options comes before Audacity's own setting
++    const QString chosen = qEnvironmentVariable("AU_LANGUAGE");
++    setCurrentLanguage(chosen.isEmpty() ? languageCode.val : chosen);
++#else
+     setCurrentLanguage(languageCode.val);
++#endif
+ 
+     // Remember the active language code so the "Restart required" text can go away if the language
+     // is changed and later reverted in the same session. Cannot use m_currentLanguage.code
+@@ -257,7 +263,16 @@ QString LanguagesService::effectiveLanguageCode(QString languageCode) const
+     };
+ 
+     if (languageCode.isEmpty() || languageCode == SYSTEM_LANGUAGE_CODE) {
+-        const QStringList systemLanguages = QLocale::system().uiLanguages();
++        QStringList systemLanguages = QLocale::system().uiLanguages();
++#ifdef Q_OS_ANDROID
++        // Qt puts a guessed region first ("ar" becomes "ar-EG"), which can name a
++        // language that has no translation file. The Android part has already
++        // picked one that does, so that one is tried first.
++        const QString picked = qEnvironmentVariable("LANGUAGE");
++        if (!picked.isEmpty()) {
++            systemLanguages.prepend(picked);
++        }
++#endif
+         LOGI() << "System languages: " << systemLanguages;
+ 
+         for (QString code : systemLanguages) {
+diff --git a/framework/multiwindows/internal/multiprocess/ipc/ipclock.cpp b/framework/multiwindows/internal/multiprocess/ipc/ipclock.cpp
+index 28cd5af..3ccfaad 100644
+--- a/framework/multiwindows/internal/multiprocess/ipc/ipclock.cpp
++++ b/framework/multiwindows/internal/multiprocess/ipc/ipclock.cpp
+@@ -21,10 +21,33 @@
+  */
+ #include "ipclock.h"
+ 
++// Android kills a process that makes a System V semaphore call, and it has no
++// POSIX named semaphores either. It runs one instance, so there is nothing to lock.
++#ifndef Q_OS_ANDROID
+ #include <QSystemSemaphore>
++#endif
+ 
+ using namespace muse::ipc;
+ 
++#ifdef Q_OS_ANDROID
++IpcLock::IpcLock(const QString&)
++{
++}
++
++IpcLock::~IpcLock()
++{
++}
++
++bool IpcLock::lock()
++{
++    return true;
++}
++
++bool IpcLock::unlock()
++{
++    return true;
++}
++#else
+ IpcLock::IpcLock(const QString& name)
+ {
+     m_locker = new QSystemSemaphore("musescore-" + name, 1 /*allowed lock count*/, QSystemSemaphore::Open);
+@@ -44,3 +67,4 @@ bool IpcLock::unlock()
+ {
+     return m_locker->release();
+ }
++#endif
+diff --git a/framework/ui/internal/guiapplication.cpp b/framework/ui/internal/guiapplication.cpp
+index ef47a98..bc01d5b 100644
+--- a/framework/ui/internal/guiapplication.cpp
++++ b/framework/ui/internal/guiapplication.cpp
+@@ -203,7 +203,12 @@ bool GuiApplication::loadMainWindow(const muse::modularity::ContextPtr& ctxId)
+     // The main window must be shown at this point so KDDockWidgets can read its size correctly
+     // and scale all sizes properly. https://github.com/musescore/MuseScore/issues/21148
+     QQuickWindow* window = dynamic_cast<QQuickWindow*>(obj);
++#ifdef Q_OS_ANDROID
++    // hides the status and navigation bars; a swipe from the edge shows them for a moment
++    window->showFullScreen();
++#else
+     window->setVisible(true);
++#endif
+ 
+     m_windows[ctxId->id] = window;
+ 
+diff --git a/framework/ui/internal/uiengine.cpp b/framework/ui/internal/uiengine.cpp
+index 3f134c1..d910464 100644
+--- a/framework/ui/internal/uiengine.cpp
++++ b/framework/ui/internal/uiengine.cpp
+@@ -165,7 +165,11 @@ QmlToolTip* UiEngine::tooltip() const
+ 
+ Qt::KeyboardModifiers UiEngine::keyboardModifiers() const
+ {
+-    return QGuiApplication::keyboardModifiers();
++    return QGuiApplication::keyboardModifiers()
++#ifdef Q_OS_ANDROID
++    | Qt::KeyboardModifiers::fromInt(qApp->property("androidModifiers").toInt())
++#endif
++    ;
+ }
+ 
+ Qt::LayoutDirection UiEngine::currentLanguageLayoutDirection() const
+diff --git a/framework/ui/uimodule.cpp b/framework/ui/uimodule.cpp
+index d8ba628..37f9ef1 100644
+--- a/framework/ui/uimodule.cpp
++++ b/framework/ui/uimodule.cpp
+@@ -47,7 +47,7 @@
+ #elif defined(Q_OS_WIN)
+ #include "internal/platform/windows/windowsplatformtheme.h"
+ #include "internal/platform/windows/winwindowscontroller.h"
+-#elif defined(Q_OS_LINUX)
++#elif defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
+ #include "internal/platform/linux/linuxplatformtheme.h"
+ #include "internal/windowscontroller.h"
+ #else
+@@ -82,7 +82,7 @@ void UiModule::registerExports()
+     m_platformTheme = std::make_shared<MacOSPlatformTheme>();
+     #elif defined(Q_OS_WIN)
+     m_platformTheme = std::make_shared<WindowsPlatformTheme>();
+-    #elif defined(Q_OS_LINUX)
++    #elif defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
+     m_platformTheme = std::make_shared<LinuxPlatformTheme>();
+     #else
+     m_platformTheme = std::make_shared<StubPlatformTheme>();
+@@ -165,7 +165,7 @@ void UiModuleContext::registerExports()
+     m_windowsController = std::make_shared<WindowsController>();
+     #elif defined(Q_OS_WIN)
+     m_windowsController = std::make_shared<WinWindowsController>(iocContext());
+-    #elif defined(Q_OS_LINUX)
++    #elif defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
+     m_windowsController = std::make_shared<WindowsController>();
+     #else
+     m_windowsController = std::make_shared<WindowsController>();
+diff --git a/framework/ui/uimodule.h b/framework/ui/uimodule.h
+index 748d322..44ac3c7 100644
+--- a/framework/ui/uimodule.h
++++ b/framework/ui/uimodule.h
+@@ -38,7 +38,7 @@ class WidgetStyle;
+ class MacOSPlatformTheme;
+ #elif defined(Q_OS_WIN)
+ class WindowsPlatformTheme;
+-#elif defined(Q_OS_LINUX)
++#elif defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
+ class LinuxPlatformTheme;
+ #else
+ class StubPlatformTheme;
+@@ -68,7 +68,7 @@ private:
+     std::shared_ptr<MacOSPlatformTheme> m_platformTheme;
+     #elif defined(Q_OS_WIN)
+     std::shared_ptr<WindowsPlatformTheme> m_platformTheme;
+-    #elif defined(Q_OS_LINUX)
++    #elif defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
+     std::shared_ptr<LinuxPlatformTheme> m_platformTheme;
+     #else
+     std::shared_ptr<StubPlatformTheme> m_platformTheme;
+diff --git a/framework/ui/view/mainwindowbridge.cpp b/framework/ui/view/mainwindowbridge.cpp
+index 0eab170..1750034 100644
+--- a/framework/ui/view/mainwindowbridge.cpp
++++ b/framework/ui/view/mainwindowbridge.cpp
+@@ -134,7 +134,11 @@ void MainWindowBridge::showOnFront()
+         QObject::disconnect(h->conn);
+         delete h;
+     });
++#ifdef Q_OS_ANDROID
++    m_window->showFullScreen(); // show() would bring the system bars back
++#else
+     m_window->show();
++#endif
+     m_window->requestActivate();
+ #endif
+ }
+diff --git a/framework/uicomponents/qml/Muse/UiComponents/TextInputArea.qml b/framework/uicomponents/qml/Muse/UiComponents/TextInputArea.qml
+index fcbd0b7..e0b470a 100644
+--- a/framework/uicomponents/qml/Muse/UiComponents/TextInputArea.qml
++++ b/framework/uicomponents/qml/Muse/UiComponents/TextInputArea.qml
+@@ -63,6 +63,14 @@ FocusScope {
+         valueInput.selectAll()
+     }
+ 
++    // Qt only opens the on-screen keyboard by itself when a field takes focus from a
++    // press (activeFocusOnPress), which is off here: ask for it on Android.
++    function showKeyboard() {
++        if (Qt.platform.os === "android" && !valueInput.readOnly) {
++            Qt.callLater(function() { Qt.inputMethod.show() })
++        }
++    }
++
+     function ensureActiveFocus() {
+         if (Window.window && Window.window.objectName.includes("_WindowView_QQuickView")) {
+             // See also WindowView::eventFilter
+@@ -238,6 +246,7 @@ FocusScope {
+                     if (activeFocus) {
+                         navCtrl.requestActive()
+                         selectAll()
++                        root.showKeyboard()
+                     } else {
+                         deselect()
+                         root.textEditingFinished(valueInput.text)
+@@ -312,6 +321,7 @@ FocusScope {
+ 
+         onPressed: function(mouse) {
+             root.ensureActiveFocus()
++            root.showKeyboard()
+             navCtrl.requestActiveByInteraction()
+             mouse.accepted = false
+         }
+diff --git a/framework/uicomponents/qml/Muse/UiComponents/TextInputField.qml b/framework/uicomponents/qml/Muse/UiComponents/TextInputField.qml
+index ff76055..e9b3c98 100644
+--- a/framework/uicomponents/qml/Muse/UiComponents/TextInputField.qml
++++ b/framework/uicomponents/qml/Muse/UiComponents/TextInputField.qml
+@@ -77,6 +77,14 @@ FocusScope {
+         textCleared()
+     }
+ 
++    // Qt only opens the on-screen keyboard by itself when a field takes focus from a
++    // press (activeFocusOnPress), which is off here: ask for it on Android.
++    function showKeyboard() {
++        if (Qt.platform.os === "android" && !valueInput.readOnly) {
++            Qt.callLater(function() { Qt.inputMethod.show() })
++        }
++    }
++
+     function ensureActiveFocus() {
+         if (Window.window && Window.window.objectName.includes("_WindowView_QQuickView")) {
+             // See also WindowView::eventFilter
+@@ -239,6 +247,7 @@ FocusScope {
+                 if (activeFocus) {
+                     navCtrl.requestActive()
+                     selectAll()
++                    root.showKeyboard()
+                 } else {
+                     deselect()
+                 }
+@@ -344,6 +353,7 @@ FocusScope {
+ 
+         onPressed: function(mouse) {
+             root.ensureActiveFocus()
++            root.showKeyboard()
+             navCtrl.requestActiveByInteraction()
+             mouse.accepted = false
+         }
+diff --git a/framework/uicomponents/qml/Muse/UiComponents/itemmultiselectionmodel.cpp b/framework/uicomponents/qml/Muse/UiComponents/itemmultiselectionmodel.cpp
+index 7eac8e9..8d53b24 100644
+--- a/framework/uicomponents/qml/Muse/UiComponents/itemmultiselectionmodel.cpp
++++ b/framework/uicomponents/qml/Muse/UiComponents/itemmultiselectionmodel.cpp
+@@ -59,7 +59,11 @@ QList<int> ItemMultiSelectionModel::selectedRows() const
+ 
+ void ItemMultiSelectionModel::select(const QModelIndex& index)
+ {
+-    Qt::KeyboardModifiers modifiers = QGuiApplication::keyboardModifiers();
++    Qt::KeyboardModifiers modifiers = QGuiApplication::keyboardModifiers()
++#ifdef Q_OS_ANDROID
++    | Qt::KeyboardModifiers::fromInt(qApp->property("androidModifiers").toInt())
++#endif
++    ;
+ 
+     //! NOTE: always treat simultaneously pressed Ctrl and Shift as Ctrl
+     if (modifiers.testFlag(Qt::ShiftModifier) && modifiers.testFlag(Qt::ControlModifier)) {
+diff --git a/framework/update/internal/updateconfiguration.cpp b/framework/update/internal/updateconfiguration.cpp
+index 6b0c5d8..614e173 100644
+--- a/framework/update/internal/updateconfiguration.cpp
++++ b/framework/update/internal/updateconfiguration.cpp
+@@ -21,6 +21,8 @@
+  */
+ #include "updateconfiguration.h"
+ 
++#include <QtGlobal>
++
+ #include "global/configreader.h"
+ 
+ #include "settings.h"
+@@ -59,7 +61,12 @@ void UpdateConfiguration::init()
+ 
+ bool UpdateConfiguration::isAppUpdatable() const
+ {
++#ifdef Q_OS_ANDROID
++    // The app is not updated from inside itself, and it does not look for updates.
++    return false;
++#else
+     return true;
++#endif
+ }
+ 
+ bool UpdateConfiguration::allowUpdateOnPreRelease() const
+@@ -74,6 +81,9 @@ void UpdateConfiguration::setAllowUpdateOnPreRelease(bool allow)
+ 
+ bool UpdateConfiguration::needCheckForUpdate() const
+ {
++    if (!isAppUpdatable()) {
++        return false;
++    }
+     return settings()->value(CHECK_FOR_UPDATE_KEY).toBool();
+ }
+ 
+diff --git a/framework/update/updatemodule.cpp b/framework/update/updatemodule.cpp
+index ae5b445..f906f91 100644
+--- a/framework/update/updatemodule.cpp
++++ b/framework/update/updatemodule.cpp
+@@ -42,7 +42,7 @@
+ #include "internal/platform/mac/macupdateinstaller.h"
+ #elif defined(Q_OS_WIN)
+ #include "internal/platform/win/winupdateinstaller.h"
+-#elif defined(Q_OS_LINUX)
++#elif defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
+ #include "internal/platform/linux/linuxupdateinstaller.h"
+ #else
+ #include "internal/platform/stub/updateinstallerstub.h"
+@@ -66,7 +66,7 @@ void UpdateModule::registerExports()
+     m_updateInstaller = std::make_shared<MacUpdateInstaller>(globalCtx());
+ #elif defined(Q_OS_WIN)
+     m_updateInstaller = std::make_shared<WinUpdateInstaller>(globalCtx());
+-#elif defined(Q_OS_LINUX)
++#elif defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
+     m_updateInstaller = std::make_shared<LinuxUpdateInstaller>(globalCtx());
+ #else
+     m_updateInstaller = std::make_shared<UpdateInstallerStub>();

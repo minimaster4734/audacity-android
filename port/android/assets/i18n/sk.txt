@@ -1,0 +1,86 @@
+Direct touch	Priamy dotyk
+Virtual mouse (trackpad)	Virtuálna myš (touchpad)
+Slow	Pomalá
+Normal	Normálna
+Fast	Rýchla
+Landscape	Na šírku
+Rotate with the phone	Otáčať s telefónom
+Portrait	Na výšku
+Smaller	Menšie
+Larger	Väčšie
+Largest	Najväčšie
+Follow the phone	Podľa telefónu
+Stay on	Stále zapnutá
+Off	Vypnuté
+On	Zapnuté
+Hidden	Skrytá
+Shown	Zobrazená
+None	Žiadne
+Volume up	Zvýšiť hlasitosť
+Volume down	Znížiť hlasitosť
+Touch	Dotyk
+Pointer speed	Rýchlosť ukazovateľa
+Pinch to zoom	Zväčšenie stiahnutím prstov
+Key bar	Lišta klávesov
+Button for the key bar	Tlačidlo pre lištu klávesov
+Orientation	Orientácia
+Interface size	Veľkosť rozhrania
+Screen	Obrazovka
+Language	Jazyk
+Automatic	Automaticky
+Automatic (the phone's language)	Automaticky (jazyk telefónu)
+Automatic (Android decides)	Automaticky (rozhodne Android)
+Sound output	Výstup zvuku
+Microphone	Mikrofón
+Share…	Zdieľať…
+Share	Zdieľať
+Temporary files	Dočasné súbory
+File access…	Prístup k súborom…
+How the virtual mouse works	Ako funguje virtuálna myš
+Exit Audacity	Ukončiť Audacity
+Android options	Možnosti Androidu
+Close	Zavrieť
+Back	Späť
+Cancel	Zrušiť
+Last export: %s	Posledný export: %s
+Choose a file…	Vybrať súbor…
+Exit Audacity and open it again to see the new size.	Ukončite Audacity a znova ho otvorte, aby sa prejavila nová veľkosť.
+Exit Audacity and open it again to see the new language.	Ukončite Audacity a znova ho otvorte, aby sa prejavil nový jazyk.
+Exit now	Ukončiť teraz
+Later	Neskôr
+Press the button that should show and hide the key bar, such as a volume key.	Stlačte tlačidlo, ktoré má zobrazovať a skrývať lištu klávesov, napríklad tlačidlo hlasitosti.
+No button	Žiadne tlačidlo
+While Audacity is open, %s now shows and hides the key bar and no longer does its usual job.	Kým je Audacity otvorené, %s teraz zobrazuje a skrýva lištu klávesov a neplní svoju zvyčajnú funkciu.
+How do you want to use the touchscreen?	Ako chcete používať dotykovú obrazovku?
+Virtual mouse: your finger moves a pointer, like a laptop trackpad.\nDirect touch: you tap things themselves.\n\nYou can change this with the Android button at the top.	Virtuálna myš: prst pohybuje ukazovateľom ako na touchpade notebooku.\nPriamy dotyk: ťukáte priamo na veci.\n\nMôžete to zmeniť tlačidlom Android hore.
+Virtual mouse	Virtuálna myš
+Delete all temporary files?	Vymazať všetky dočasné súbory?
+%s will be deleted: caches, logs, copies of files imported from cloud apps, and UNSAVED PROJECTS.\n\nWork you have not saved will be lost for good, including the project that is open now. Save it first if you want to keep it.\n\nAudacity will restart with an empty start screen.	Vymaže sa %s: vyrovnávacie pamäte, záznamy, kópie súborov importovaných z cloudových aplikácií a NEULOŽENÉ PROJEKTY.\n\nNeuložená práca sa navždy stratí, vrátane práve otvoreného projektu. Ak si ho chcete ponechať, najprv ho uložte.\n\nAudacity sa reštartuje s prázdnou úvodnou obrazovkou.
+Delete and restart	Vymazať a reštartovať
+Move one finger to move the pointer.\nTap to click.\nHold still until it buzzes, then move, to drag or select.\nTap with two fingers to right-click.\nMove two fingers to scroll.\nPinch with two fingers to zoom.\n\nThe Android button always reacts to a direct tap.	Pohybom jedného prsta posúvate ukazovateľ.\nŤuknutím kliknete.\nPodržte bez pohybu, kým nezavibruje, a potom ťahajte na presunutie alebo výber.\nŤuknutím dvoma prstami kliknete pravým tlačidlom.\nPohybom dvoch prstov posúvate obsah.\nStiahnutím dvoch prstov meníte zväčšenie.\n\nTlačidlo Android vždy reaguje na priame ťuknutie.
+Phone speaker	Reproduktor telefónu
+Phone microphone	Mikrofón telefónu
+Wired headphones	Káblové slúchadlá
+Wired headset	Káblová náhlavná súprava
+Headset microphone	Mikrofón náhlavnej súpravy
+▶ Play	▶ Prehrať
+■ Stop	■ Zastaviť
+● Record	● Nahrať
+Undo	Späť
+Redo	Znova
+Delete	Odstrániť
+Cut	Vystrihnúť
+Copy	Kopírovať
+Paste	Vložiť
+All	Všetko
+Home	Začiatok
+End	Koniec
+Could not open that file	Súbor sa nepodarilo otvoriť
+Audacity can only save to this phone's storage or SD card	Audacity môže ukladať len do úložiska telefónu alebo na SD kartu
+Use "Choose a file" to share that one	Na zdieľanie tohto súboru použite „Vybrať súbor“
+%d files could not be deleted	Nepodarilo sa vymazať súborov: %d
+Output folder	Výstupný priečinok
+Where should Audacity save your files?	Kam má Audacity ukladať vaše súbory?
+Projects and exports will go into the folder you choose, where other apps can see them. Without one they stay in a private folder of Audacity.\n\nYou can change this later in the Android options.	Projekty a exporty pôjdu do zvoleného priečinka, ktorý uvidia aj iné aplikácie. Bez neho zostanú v súkromnom priečinku Audacity.\n\nNeskôr to môžete zmeniť v nastaveniach Androidu.
+Choose a folder…	Vybrať priečinok…
+Audacity will restart now to use the new folder.	Audacity sa teraz reštartuje, aby použil nový priečinok.

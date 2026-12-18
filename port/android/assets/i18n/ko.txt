@@ -1,0 +1,86 @@
+Direct touch	직접 터치
+Virtual mouse (trackpad)	가상 마우스(트랙패드)
+Slow	느림
+Normal	보통
+Fast	빠름
+Landscape	가로
+Rotate with the phone	휴대전화에 따라 회전
+Portrait	세로
+Smaller	작게
+Larger	크게
+Largest	가장 크게
+Follow the phone	휴대전화 설정 따르기
+Stay on	항상 켜짐
+Off	끔
+On	켬
+Hidden	숨김
+Shown	표시
+None	없음
+Volume up	볼륨 크게
+Volume down	볼륨 작게
+Touch	터치
+Pointer speed	포인터 속도
+Pinch to zoom	두 손가락으로 확대/축소
+Key bar	키 모음
+Button for the key bar	키 모음 버튼
+Orientation	화면 방향
+Interface size	인터페이스 크기
+Screen	화면
+Language	언어
+Automatic	자동
+Automatic (the phone's language)	자동(휴대전화 언어)
+Automatic (Android decides)	자동(Android가 결정)
+Sound output	소리 출력
+Microphone	마이크
+Share…	공유…
+Share	공유
+Temporary files	임시 파일
+File access…	파일 접근 권한…
+How the virtual mouse works	가상 마우스 사용법
+Exit Audacity	Audacity 종료
+Android options	Android 옵션
+Close	닫기
+Back	뒤로
+Cancel	취소
+Last export: %s	마지막 내보내기: %s
+Choose a file…	파일 선택…
+Exit Audacity and open it again to see the new size.	새 크기를 적용하려면 Audacity를 종료한 뒤 다시 여세요.
+Exit Audacity and open it again to see the new language.	새 언어를 적용하려면 Audacity를 종료한 뒤 다시 여세요.
+Exit now	지금 종료
+Later	나중에
+Press the button that should show and hide the key bar, such as a volume key.	키 모음을 표시하거나 숨길 버튼(예: 볼륨 버튼)을 누르세요.
+No button	버튼 없음
+While Audacity is open, %s now shows and hides the key bar and no longer does its usual job.	Audacity가 열려 있는 동안 %s 버튼은 키 모음을 표시하고 숨기며 원래 기능은 하지 않습니다.
+How do you want to use the touchscreen?	터치스크린을 어떻게 사용하시겠습니까?
+Virtual mouse: your finger moves a pointer, like a laptop trackpad.\nDirect touch: you tap things themselves.\n\nYou can change this with the Android button at the top.	가상 마우스: 노트북 트랙패드처럼 손가락으로 포인터를 움직입니다.\n직접 터치: 항목을 직접 누릅니다.\n\n위쪽의 Android 버튼에서 바꿀 수 있습니다.
+Virtual mouse	가상 마우스
+Delete all temporary files?	임시 파일을 모두 삭제할까요?
+%s will be deleted: caches, logs, copies of files imported from cloud apps, and UNSAVED PROJECTS.\n\nWork you have not saved will be lost for good, including the project that is open now. Save it first if you want to keep it.\n\nAudacity will restart with an empty start screen.	%s가 삭제됩니다: 캐시, 로그, 클라우드 앱에서 가져온 파일의 사본, 그리고 저장하지 않은 프로젝트.\n\n저장하지 않은 작업은 지금 열린 프로젝트를 포함해 영구히 사라집니다. 남기려면 먼저 저장하세요.\n\nAudacity가 빈 시작 화면으로 다시 시작됩니다.
+Delete and restart	삭제하고 다시 시작
+Move one finger to move the pointer.\nTap to click.\nHold still until it buzzes, then move, to drag or select.\nTap with two fingers to right-click.\nMove two fingers to scroll.\nPinch with two fingers to zoom.\n\nThe Android button always reacts to a direct tap.	한 손가락을 움직이면 포인터가 움직입니다.\n탭하면 클릭합니다.\n진동할 때까지 가만히 누른 뒤 움직이면 끌기나 선택을 합니다.\n두 손가락으로 탭하면 오른쪽 클릭입니다.\n두 손가락을 움직이면 스크롤합니다.\n두 손가락을 오므리거나 벌리면 확대/축소합니다.\n\nAndroid 버튼은 항상 직접 탭에 반응합니다.
+Phone speaker	휴대전화 스피커
+Phone microphone	휴대전화 마이크
+Wired headphones	유선 헤드폰
+Wired headset	유선 헤드셋
+Headset microphone	헤드셋 마이크
+▶ Play	▶ 재생
+■ Stop	■ 정지
+● Record	● 녹음
+Undo	실행 취소
+Redo	다시 실행
+Delete	삭제
+Cut	잘라내기
+Copy	복사
+Paste	붙여넣기
+All	모두
+Home	처음
+End	끝
+Could not open that file	파일을 열 수 없습니다
+Audacity can only save to this phone's storage or SD card	Audacity는 휴대전화 저장공간이나 SD 카드에만 저장할 수 있습니다
+Use "Choose a file" to share that one	이 파일을 공유하려면 "파일 선택"을 사용하세요
+%d files could not be deleted	파일 %d개를 삭제하지 못했습니다
+Output folder	출력 폴더
+Where should Audacity save your files?	Audacity가 파일을 어디에 저장할까요?
+Projects and exports will go into the folder you choose, where other apps can see them. Without one they stay in a private folder of Audacity.\n\nYou can change this later in the Android options.	프로젝트와 내보내기 파일은 선택한 폴더에 저장되며 다른 앱에서도 볼 수 있습니다. 선택하지 않으면 Audacity의 비공개 폴더에 남습니다.\n\n나중에 Android 옵션에서 바꿀 수 있습니다.
+Choose a folder…	폴더 선택…
+Audacity will restart now to use the new folder.	새 폴더를 사용하기 위해 Audacity가 지금 다시 시작됩니다.

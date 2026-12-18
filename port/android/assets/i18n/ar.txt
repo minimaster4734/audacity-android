@@ -1,0 +1,86 @@
+Direct touch	اللمس المباشر
+Virtual mouse (trackpad)	فأرة افتراضية (لوحة لمس)
+Slow	بطيئة
+Normal	عادية
+Fast	سريعة
+Landscape	أفقي
+Rotate with the phone	التدوير مع الهاتف
+Portrait	عمودي
+Smaller	أصغر
+Larger	أكبر
+Largest	الأكبر
+Follow the phone	حسب الهاتف
+Stay on	مضاءة دائمًا
+Off	متوقف
+On	مفعّل
+Hidden	مخفي
+Shown	ظاهر
+None	بلا
+Volume up	رفع الصوت
+Volume down	خفض الصوت
+Touch	اللمس
+Pointer speed	سرعة المؤشر
+Pinch to zoom	القرص للتكبير
+Key bar	شريط المفاتيح
+Button for the key bar	زر شريط المفاتيح
+Orientation	اتجاه الشاشة
+Interface size	حجم الواجهة
+Screen	الشاشة
+Language	اللغة
+Automatic	تلقائي
+Automatic (the phone's language)	تلقائي (لغة الهاتف)
+Automatic (Android decides)	تلقائي (يقرر Android)
+Sound output	مخرج الصوت
+Microphone	الميكروفون
+Share…	مشاركة…
+Share	مشاركة
+Temporary files	الملفات المؤقتة
+File access…	الوصول إلى الملفات…
+How the virtual mouse works	كيف تعمل الفأرة الافتراضية
+Exit Audacity	الخروج من Audacity
+Android options	خيارات Android
+Close	إغلاق
+Back	رجوع
+Cancel	إلغاء
+Last export: %s	آخر تصدير: %s
+Choose a file…	اختيار ملف…
+Exit Audacity and open it again to see the new size.	اخرج من Audacity ثم افتحه مجددًا لرؤية الحجم الجديد.
+Exit Audacity and open it again to see the new language.	اخرج من Audacity ثم افتحه مجددًا لرؤية اللغة الجديدة.
+Exit now	الخروج الآن
+Later	لاحقًا
+Press the button that should show and hide the key bar, such as a volume key.	اضغط الزر الذي سيُظهر شريط المفاتيح ويخفيه، مثل أحد زري الصوت.
+No button	بلا زر
+While Audacity is open, %s now shows and hides the key bar and no longer does its usual job.	أثناء فتح Audacity، صار %s يُظهر شريط المفاتيح ويخفيه ولا يؤدي وظيفته المعتادة.
+How do you want to use the touchscreen?	كيف تريد استخدام شاشة اللمس؟
+Virtual mouse: your finger moves a pointer, like a laptop trackpad.\nDirect touch: you tap things themselves.\n\nYou can change this with the Android button at the top.	الفأرة الافتراضية: يحرّك إصبعك مؤشرًا، كما في لوحة لمس الحاسوب المحمول.\nاللمس المباشر: تنقر على العناصر نفسها.\n\nيمكنك تغيير ذلك بزر Android في الأعلى.
+Virtual mouse	فأرة افتراضية
+Delete all temporary files?	هل تريد حذف جميع الملفات المؤقتة؟
+%s will be deleted: caches, logs, copies of files imported from cloud apps, and UNSAVED PROJECTS.\n\nWork you have not saved will be lost for good, including the project that is open now. Save it first if you want to keep it.\n\nAudacity will restart with an empty start screen.	سيُحذف %s: الذاكرة المؤقتة والسجلات ونسخ الملفات المستوردة من تطبيقات السحابة والمشاريع غير المحفوظة.\n\nسيضيع العمل غير المحفوظ نهائيًا، بما في ذلك المشروع المفتوح الآن. احفظه أولًا إن أردت الاحتفاظ به.\n\nسيُعاد تشغيل Audacity بشاشة بداية فارغة.
+Delete and restart	حذف وإعادة التشغيل
+Move one finger to move the pointer.\nTap to click.\nHold still until it buzzes, then move, to drag or select.\nTap with two fingers to right-click.\nMove two fingers to scroll.\nPinch with two fingers to zoom.\n\nThe Android button always reacts to a direct tap.	حرّك إصبعًا واحدًا لتحريك المؤشر.\nانقر للضغط.\nثبّت إصبعك حتى يهتز ثم حرّكه، للسحب أو التحديد.\nانقر بإصبعين للزر الأيمن.\nحرّك إصبعين للتمرير.\nاقرص بإصبعين للتكبير والتصغير.\n\nيستجيب زر Android دائمًا للنقر المباشر.
+Phone speaker	مكبر صوت الهاتف
+Phone microphone	ميكروفون الهاتف
+Wired headphones	سماعات سلكية
+Wired headset	سماعة رأس سلكية بميكروفون
+Headset microphone	ميكروفون السماعة
+▶ Play	▶ تشغيل
+■ Stop	■ إيقاف
+● Record	● تسجيل
+Undo	تراجع
+Redo	إعادة
+Delete	حذف
+Cut	قص
+Copy	نسخ
+Paste	لصق
+All	الكل
+Home	البداية
+End	النهاية
+Could not open that file	تعذّر فتح هذا الملف
+Audacity can only save to this phone's storage or SD card	لا يستطيع Audacity الحفظ إلا في ذاكرة الهاتف أو بطاقة SD
+Use "Choose a file" to share that one	استخدم «اختيار ملف» لمشاركة ذلك الملف
+%d files could not be deleted	تعذّر حذف %d من الملفات
+Output folder	مجلد الإخراج
+Where should Audacity save your files?	أين يجب أن يحفظ Audacity ملفاتك؟
+Projects and exports will go into the folder you choose, where other apps can see them. Without one they stay in a private folder of Audacity.\n\nYou can change this later in the Android options.	ستُحفظ المشاريع والتصديرات في المجلد الذي تختاره، حيث يمكن للتطبيقات الأخرى رؤيتها. وبدونه تبقى في مجلد خاص بـ Audacity.\n\nيمكنك تغيير ذلك لاحقًا من خيارات Android.
+Choose a folder…	اختيار مجلد…
+Audacity will restart now to use the new folder.	سيُعاد تشغيل Audacity الآن لاستخدام المجلد الجديد.

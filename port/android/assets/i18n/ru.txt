@@ -1,0 +1,86 @@
+Direct touch	Прямое касание
+Virtual mouse (trackpad)	Виртуальная мышь (тачпад)
+Slow	Медленно
+Normal	Обычно
+Fast	Быстро
+Landscape	Альбомная
+Rotate with the phone	Поворачивать с телефоном
+Portrait	Книжная
+Smaller	Меньше
+Larger	Больше
+Largest	Самый крупный
+Follow the phone	Как на телефоне
+Stay on	Не выключать
+Off	Выкл.
+On	Вкл.
+Hidden	Скрыта
+Shown	Показана
+None	Нет
+Volume up	Громкость выше
+Volume down	Громкость ниже
+Touch	Касание
+Pointer speed	Скорость указателя
+Pinch to zoom	Масштаб щипком
+Key bar	Панель клавиш
+Button for the key bar	Кнопка панели клавиш
+Orientation	Ориентация
+Interface size	Размер интерфейса
+Screen	Экран
+Language	Язык
+Automatic	Автоматически
+Automatic (the phone's language)	Автоматически (язык телефона)
+Automatic (Android decides)	Автоматически (решает Android)
+Sound output	Вывод звука
+Microphone	Микрофон
+Share…	Поделиться…
+Share	Поделиться
+Temporary files	Временные файлы
+File access…	Доступ к файлам…
+How the virtual mouse works	Как работает виртуальная мышь
+Exit Audacity	Выйти из Audacity
+Android options	Параметры Android
+Close	Закрыть
+Back	Назад
+Cancel	Отмена
+Last export: %s	Последний экспорт: %s
+Choose a file…	Выбрать файл…
+Exit Audacity and open it again to see the new size.	Выйдите из Audacity и откройте снова, чтобы увидеть новый размер.
+Exit Audacity and open it again to see the new language.	Выйдите из Audacity и откройте снова, чтобы увидеть новый язык.
+Exit now	Выйти сейчас
+Later	Позже
+Press the button that should show and hide the key bar, such as a volume key.	Нажмите кнопку, которая будет показывать и скрывать панель клавиш, например кнопку громкости.
+No button	Без кнопки
+While Audacity is open, %s now shows and hides the key bar and no longer does its usual job.	Пока Audacity открыт, %s теперь показывает и скрывает панель клавиш и не выполняет свою обычную функцию.
+How do you want to use the touchscreen?	Как вы хотите пользоваться сенсорным экраном?
+Virtual mouse: your finger moves a pointer, like a laptop trackpad.\nDirect touch: you tap things themselves.\n\nYou can change this with the Android button at the top.	Виртуальная мышь: палец двигает указатель, как на тачпаде ноутбука.\nПрямое касание: вы нажимаете на сами элементы.\n\nЭто можно изменить кнопкой Android вверху.
+Virtual mouse	Виртуальная мышь
+Delete all temporary files?	Удалить все временные файлы?
+%s will be deleted: caches, logs, copies of files imported from cloud apps, and UNSAVED PROJECTS.\n\nWork you have not saved will be lost for good, including the project that is open now. Save it first if you want to keep it.\n\nAudacity will restart with an empty start screen.	Будет удалено %s: кэш, журналы, копии файлов, импортированных из облачных приложений, и НЕСОХРАНЁННЫЕ ПРОЕКТЫ.\n\nНесохранённая работа будет потеряна навсегда, включая открытый сейчас проект. Сначала сохраните его, если хотите оставить.\n\nAudacity перезапустится с пустым начальным экраном.
+Delete and restart	Удалить и перезапустить
+Move one finger to move the pointer.\nTap to click.\nHold still until it buzzes, then move, to drag or select.\nTap with two fingers to right-click.\nMove two fingers to scroll.\nPinch with two fingers to zoom.\n\nThe Android button always reacts to a direct tap.	Двигайте одним пальцем, чтобы перемещать указатель.\nКоснитесь для щелчка.\nДержите неподвижно до вибрации, затем ведите, чтобы перетащить или выделить.\nКоснитесь двумя пальцами для щелчка правой кнопкой.\nДвигайте двумя пальцами для прокрутки.\nСводите или разводите два пальца для масштаба.\n\nКнопка Android всегда реагирует на прямое касание.
+Phone speaker	Динамик телефона
+Phone microphone	Микрофон телефона
+Wired headphones	Проводные наушники
+Wired headset	Проводная гарнитура
+Headset microphone	Микрофон гарнитуры
+▶ Play	▶ Пуск
+■ Stop	■ Стоп
+● Record	● Запись
+Undo	Отменить
+Redo	Повторить
+Delete	Удалить
+Cut	Вырезать
+Copy	Копировать
+Paste	Вставить
+All	Всё
+Home	Начало
+End	Конец
+Could not open that file	Не удалось открыть этот файл
+Audacity can only save to this phone's storage or SD card	Audacity может сохранять только в память телефона или на SD-карту
+Use "Choose a file" to share that one	Чтобы поделиться этим файлом, используйте «Выбрать файл»
+%d files could not be deleted	Не удалось удалить файлов: %d
+Output folder	Папка вывода
+Where should Audacity save your files?	Куда Audacity должен сохранять ваши файлы?
+Projects and exports will go into the folder you choose, where other apps can see them. Without one they stay in a private folder of Audacity.\n\nYou can change this later in the Android options.	Проекты и экспортированные файлы будут сохраняться в выбранную папку, которую видят и другие приложения. Без неё они остаются в закрытой папке Audacity.\n\nПозже это можно изменить в настройках Android.
+Choose a folder…	Выбрать папку…
+Audacity will restart now to use the new folder.	Audacity сейчас перезапустится, чтобы использовать новую папку.

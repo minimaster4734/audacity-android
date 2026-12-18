@@ -1,0 +1,86 @@
+Direct touch	Direct aanraken
+Virtual mouse (trackpad)	Virtuele muis (trackpad)
+Slow	Langzaam
+Normal	Normaal
+Fast	Snel
+Landscape	Liggend
+Rotate with the phone	Meedraaien met de telefoon
+Portrait	Staand
+Smaller	Kleiner
+Larger	Groter
+Largest	Grootst
+Follow the phone	Telefoon volgen
+Stay on	Altijd aan
+Off	Uit
+On	Aan
+Hidden	Verborgen
+Shown	Zichtbaar
+None	Geen
+Volume up	Volume omhoog
+Volume down	Volume omlaag
+Touch	Aanraking
+Pointer speed	Aanwijzersnelheid
+Pinch to zoom	Knijpen om te zoomen
+Key bar	Toetsenbalk
+Button for the key bar	Knop voor de toetsenbalk
+Orientation	Schermstand
+Interface size	Grootte van de interface
+Screen	Scherm
+Language	Taal
+Automatic	Automatisch
+Automatic (the phone's language)	Automatisch (taal van de telefoon)
+Automatic (Android decides)	Automatisch (Android bepaalt)
+Sound output	Geluidsuitvoer
+Microphone	Microfoon
+Share…	Delen…
+Share	Delen
+Temporary files	Tijdelijke bestanden
+File access…	Bestandstoegang…
+How the virtual mouse works	Zo werkt de virtuele muis
+Exit Audacity	Audacity afsluiten
+Android options	Android-opties
+Close	Sluiten
+Back	Terug
+Cancel	Annuleren
+Last export: %s	Laatste export: %s
+Choose a file…	Kies een bestand…
+Exit Audacity and open it again to see the new size.	Sluit Audacity af en open het opnieuw om de nieuwe grootte te zien.
+Exit Audacity and open it again to see the new language.	Sluit Audacity af en open het opnieuw om de nieuwe taal te zien.
+Exit now	Nu afsluiten
+Later	Later
+Press the button that should show and hide the key bar, such as a volume key.	Druk op de knop die de toetsenbalk moet tonen en verbergen, bijvoorbeeld een volumetoets.
+No button	Geen knop
+While Audacity is open, %s now shows and hides the key bar and no longer does its usual job.	Zolang Audacity open is, toont en verbergt %s nu de toetsenbalk en doet niet meer wat hij gewoonlijk doet.
+How do you want to use the touchscreen?	Hoe wil je het aanraakscherm gebruiken?
+Virtual mouse: your finger moves a pointer, like a laptop trackpad.\nDirect touch: you tap things themselves.\n\nYou can change this with the Android button at the top.	Virtuele muis: je vinger beweegt een aanwijzer, zoals op de trackpad van een laptop.\nDirect aanraken: je tikt op de dingen zelf.\n\nJe kunt dit wijzigen met de Android-knop bovenaan.
+Virtual mouse	Virtuele muis
+Delete all temporary files?	Alle tijdelijke bestanden verwijderen?
+%s will be deleted: caches, logs, copies of files imported from cloud apps, and UNSAVED PROJECTS.\n\nWork you have not saved will be lost for good, including the project that is open now. Save it first if you want to keep it.\n\nAudacity will restart with an empty start screen.	%s worden verwijderd: caches, logboeken, kopieën van bestanden uit cloud-apps en NIET-OPGESLAGEN PROJECTEN.\n\nNiet-opgeslagen werk gaat voorgoed verloren, ook het project dat nu open is. Sla het eerst op als je het wilt bewaren.\n\nAudacity start opnieuw met een leeg startscherm.
+Delete and restart	Verwijderen en herstarten
+Move one finger to move the pointer.\nTap to click.\nHold still until it buzzes, then move, to drag or select.\nTap with two fingers to right-click.\nMove two fingers to scroll.\nPinch with two fingers to zoom.\n\nThe Android button always reacts to a direct tap.	Beweeg één vinger om de aanwijzer te verplaatsen.\nTik om te klikken.\nHoud stil tot het trilt en beweeg dan, om te slepen of te selecteren.\nTik met twee vingers om rechts te klikken.\nBeweeg twee vingers om te scrollen.\nKnijp met twee vingers om te zoomen.\n\nDe Android-knop reageert altijd op een directe tik.
+Phone speaker	Luidspreker van de telefoon
+Phone microphone	Microfoon van de telefoon
+Wired headphones	Bedrade hoofdtelefoon
+Wired headset	Bedrade headset
+Headset microphone	Microfoon van de headset
+▶ Play	▶ Afspelen
+■ Stop	■ Stoppen
+● Record	● Opnemen
+Undo	Ongedaan maken
+Redo	Opnieuw
+Delete	Verwijderen
+Cut	Knippen
+Copy	Kopiëren
+Paste	Plakken
+All	Alles
+Home	Begin
+End	Einde
+Could not open that file	Kan dat bestand niet openen
+Audacity can only save to this phone's storage or SD card	Audacity kan alleen opslaan op de opslag van deze telefoon of op de SD-kaart
+Use "Choose a file" to share that one	Gebruik ‘Kies een bestand’ om dat te delen
+%d files could not be deleted	%d bestanden konden niet worden verwijderd
+Output folder	Uitvoermap
+Where should Audacity save your files?	Waar moet Audacity uw bestanden opslaan?
+Projects and exports will go into the folder you choose, where other apps can see them. Without one they stay in a private folder of Audacity.\n\nYou can change this later in the Android options.	Projecten en exports komen in de map die u kiest, waar andere apps ze kunnen zien. Zonder map blijven ze in een privémap van Audacity.\n\nU kunt dit later wijzigen in de Android-opties.
+Choose a folder…	Map kiezen…
+Audacity will restart now to use the new folder.	Audacity wordt nu opnieuw gestart om de nieuwe map te gebruiken.

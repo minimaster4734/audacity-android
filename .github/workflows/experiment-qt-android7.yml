@@ -1,0 +1,133 @@
+name: Experiment - Qt 6.11 for Android 7 (armv7)
+# Qt's ready-made Android packages need Android 9. Termux shows Qt 6 compiles fine at
+# Android 7's level, so this builds Qt itself from source for 32-bit ARM with the
+# lowest version set to Android 7 (API 24), to see what in Qt's Android part really
+# needs something newer. Start it by hand. It takes several hours. When it works,
+# the result is saved in the cache, for the app build to use later.
+on:
+  workflow_dispatch:
+
+jobs:
+  qt:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    defaults:
+      run: { shell: bash }
+    env:
+      QT_VERSION: "6.11.1"
+      NDK_VERSION: "27.2.12479018"
+      API: "24"
+      CACHE_KEY: qt-6.11.1-android-armv7-api24-v1
+    steps:
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+
+      - name: Already built?
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/qt-out
+          key: ${{ env.CACHE_KEY }}
+
+      - name: Tools and NDK
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p "$RUNNER_TEMP/logs"
+          sudo apt-get update
+          sudo apt-get install -y ninja-build libgl1-mesa-dev libglu1-mesa-dev libxkbcommon-dev
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$NDK_VERSION" "platforms;android-36" "build-tools;36.0.0" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Qt for this computer (the build tools are run from it)
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          host: linux
+          target: desktop
+          arch: linux_gcc_64
+          modules: qt5compat qtnetworkauth qtshadertools qtscxml
+          dir: ${{ runner.temp }}
+
+      - name: Qt sources
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          cd "$RUNNER_TEMP"
+          F="qt-everywhere-src-$QT_VERSION.tar.xz"
+          for base in https://download.qt.io/official_releases/qt/6.11/$QT_VERSION/single \
+                      https://mirrors.ocf.berkeley.edu/qt/official_releases/qt/6.11/$QT_VERSION/single \
+                      https://qt.mirror.constant.com/archive/qt/6.11/$QT_VERSION/single; do
+            curl -fL --retry 5 --retry-delay 10 -o "$F" "$base/$F" && break
+          done
+          ls -l "$F"
+          tar xf "$F"
+          mv "qt-everywhere-src-$QT_VERSION" qt-src
+
+      - name: Lower the Android version in Qt's Java part
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          cd "$RUNNER_TEMP/qt-src/qtbase"
+          grep -rn "minSdk\|android-28\|API_LEVEL\|Build.VERSION.SDK_INT\|VERSION_CODES" src/android src/plugins/platforms/android 2>/dev/null | wc -l
+          sed -i 's/minSdkVersion 28/minSdkVersion 24/' src/android/jar/build.gradle
+          grep -n minSdk src/android/jar/build.gradle src/android/templates/build.gradle
+
+      - name: Configure Qt
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          exec > >(tee "$RUNNER_TEMP/logs/configure.log") 2>&1
+          mkdir "$RUNNER_TEMP/qt-build" && cd "$RUNNER_TEMP/qt-build"
+          "$RUNNER_TEMP/qt-src/configure" \
+            -prefix "$RUNNER_TEMP/qt-out" \
+            -qt-host-path "$RUNNER_TEMP/Qt/$QT_VERSION/gcc_64" \
+            -android-abis armeabi-v7a \
+            -android-ndk "$ANDROID_HOME/ndk/$NDK_VERSION" \
+            -android-sdk "$ANDROID_HOME" \
+            -android-ndk-platform android-$API \
+            -release -nomake tests -nomake examples \
+            -submodules qtbase,qtdeclarative,qtshadertools,qtsvg,qt5compat,qtnetworkauth,qtscxml,qtwebsockets \
+            -- -DQT_ANDROID_API_USED_FOR_JAVA=android-35
+
+      - name: Build Qt
+        id: build
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          set +e
+          cd "$RUNNER_TEMP/qt-build"
+          for try in 1 2 3; do
+            cmake --build . --parallel -- -k 0 2>&1 | tee -a "$RUNNER_TEMP/logs/build.log"
+            rc=${PIPESTATUS[0]}
+            test "$rc" -eq 0 && break
+            grep -q 'Too Many Requests\|Could not GET' "$RUNNER_TEMP/logs/build.log" || break
+            echo "::warning::a download was refused, trying again in a minute"; sleep 60
+          done
+          exit "$rc"
+
+      - name: Install Qt
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          cd "$RUNNER_TEMP/qt-build"
+          cmake --install . 2>&1 | tail -n 5
+          du -sh "$RUNNER_TEMP/qt-out"
+          ls "$RUNNER_TEMP/qt-out/lib" | head -30
+
+      - name: Results
+        if: always()
+        run: |
+          {
+            echo "## Results"
+            echo "- Qt already in the cache: ${{ steps.cache.outputs.cache-hit }}"
+            echo "- Qt build: ${{ steps.build.outcome }}"
+            if [ -f "$RUNNER_TEMP/logs/build.log" ]; then
+              L="$RUNNER_TEMP/logs/build.log"
+              echo; echo "Files that did not compile: $(grep -c '^FAILED:' "$L")"
+              echo; echo "Most common errors:"; echo '```'
+              grep -E ' error: ' "$L" | sed -E 's#^[^ ]*/(qt[a-z0-9]*/[^ :]*):[0-9]+:[0-9]+: #\1: #' | cut -c1-200 | sort | uniq -c | sort -rn | head -40
+              echo '```'
+              echo; echo "Last lines:"; echo '```'; tail -n 20 "$L"; echo '```'
+            fi
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: experiment-logs
+          path: ${{ runner.temp }}/logs

@@ -1,0 +1,86 @@
+Direct touch	Direkt beröring
+Virtual mouse (trackpad)	Virtuell mus (styrplatta)
+Slow	Långsam
+Normal	Normal
+Fast	Snabb
+Landscape	Liggande
+Rotate with the phone	Rotera med telefonen
+Portrait	Stående
+Smaller	Mindre
+Larger	Större
+Largest	Störst
+Follow the phone	Följ telefonen
+Stay on	Alltid på
+Off	Av
+On	På
+Hidden	Dold
+Shown	Visas
+None	Ingen
+Volume up	Höj volymen
+Volume down	Sänk volymen
+Touch	Beröring
+Pointer speed	Pekarens hastighet
+Pinch to zoom	Nyp för att zooma
+Key bar	Tangentfält
+Button for the key bar	Knapp för tangentfältet
+Orientation	Skärmriktning
+Interface size	Gränssnittets storlek
+Screen	Skärm
+Language	Språk
+Automatic	Automatiskt
+Automatic (the phone's language)	Automatiskt (telefonens språk)
+Automatic (Android decides)	Automatiskt (Android bestämmer)
+Sound output	Ljudutgång
+Microphone	Mikrofon
+Share…	Dela…
+Share	Dela
+Temporary files	Tillfälliga filer
+File access…	Filåtkomst…
+How the virtual mouse works	Så fungerar den virtuella musen
+Exit Audacity	Avsluta Audacity
+Android options	Android-alternativ
+Close	Stäng
+Back	Tillbaka
+Cancel	Avbryt
+Last export: %s	Senaste export: %s
+Choose a file…	Välj en fil…
+Exit Audacity and open it again to see the new size.	Avsluta Audacity och öppna det igen för att se den nya storleken.
+Exit Audacity and open it again to see the new language.	Avsluta Audacity och öppna det igen för att se det nya språket.
+Exit now	Avsluta nu
+Later	Senare
+Press the button that should show and hide the key bar, such as a volume key.	Tryck på knappen som ska visa och dölja tangentfältet, till exempel en volymknapp.
+No button	Ingen knapp
+While Audacity is open, %s now shows and hides the key bar and no longer does its usual job.	När Audacity är öppet visar och döljer %s nu tangentfältet och gör inte längre det vanliga.
+How do you want to use the touchscreen?	Hur vill du använda pekskärmen?
+Virtual mouse: your finger moves a pointer, like a laptop trackpad.\nDirect touch: you tap things themselves.\n\nYou can change this with the Android button at the top.	Virtuell mus: fingret flyttar en pekare, som på en bärbar dators styrplatta.\nDirekt beröring: du trycker på själva sakerna.\n\nDu kan ändra detta med Android-knappen högst upp.
+Virtual mouse	Virtuell mus
+Delete all temporary files?	Ta bort alla tillfälliga filer?
+%s will be deleted: caches, logs, copies of files imported from cloud apps, and UNSAVED PROJECTS.\n\nWork you have not saved will be lost for good, including the project that is open now. Save it first if you want to keep it.\n\nAudacity will restart with an empty start screen.	%s kommer att tas bort: cacheminnen, loggar, kopior av filer importerade från molnappar och OSPARADE PROJEKT.\n\nOsparat arbete försvinner för gott, även projektet som är öppet nu. Spara det först om du vill behålla det.\n\nAudacity startar om med en tom startskärm.
+Delete and restart	Ta bort och starta om
+Move one finger to move the pointer.\nTap to click.\nHold still until it buzzes, then move, to drag or select.\nTap with two fingers to right-click.\nMove two fingers to scroll.\nPinch with two fingers to zoom.\n\nThe Android button always reacts to a direct tap.	Flytta ett finger för att flytta pekaren.\nTryck för att klicka.\nHåll stilla tills det vibrerar och flytta sedan, för att dra eller markera.\nTryck med två fingrar för att högerklicka.\nFlytta två fingrar för att rulla.\nNyp med två fingrar för att zooma.\n\nAndroid-knappen reagerar alltid på en direkt tryckning.
+Phone speaker	Telefonens högtalare
+Phone microphone	Telefonens mikrofon
+Wired headphones	Hörlurar med sladd
+Wired headset	Headset med sladd
+Headset microphone	Headsetets mikrofon
+▶ Play	▶ Spela
+■ Stop	■ Stoppa
+● Record	● Spela in
+Undo	Ångra
+Redo	Gör om
+Delete	Ta bort
+Cut	Klipp ut
+Copy	Kopiera
+Paste	Klistra in
+All	Allt
+Home	Början
+End	Slutet
+Could not open that file	Det gick inte att öppna filen
+Audacity can only save to this phone's storage or SD card	Audacity kan bara spara på telefonens lagring eller SD-kort
+Use "Choose a file" to share that one	Använd ”Välj en fil” för att dela den
+%d files could not be deleted	%d filer kunde inte tas bort
+Output folder	Utdatamapp
+Where should Audacity save your files?	Var ska Audacity spara dina filer?
+Projects and exports will go into the folder you choose, where other apps can see them. Without one they stay in a private folder of Audacity.\n\nYou can change this later in the Android options.	Projekt och exporter hamnar i mappen du väljer, där andra appar kan se dem. Utan mapp stannar de i en privat mapp som tillhör Audacity.\n\nDu kan ändra detta senare i Android-alternativen.
+Choose a folder…	Välj en mapp…
+Audacity will restart now to use the new folder.	Audacity startar nu om för att använda den nya mappen.

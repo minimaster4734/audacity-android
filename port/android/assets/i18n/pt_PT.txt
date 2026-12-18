@@ -1,0 +1,86 @@
+Direct touch	Toque direto
+Virtual mouse (trackpad)	Rato virtual (trackpad)
+Slow	Lenta
+Normal	Normal
+Fast	Rápida
+Landscape	Paisagem
+Rotate with the phone	Rodar com o telemóvel
+Portrait	Retrato
+Smaller	Menor
+Larger	Maior
+Largest	O maior
+Follow the phone	Seguir o telemóvel
+Stay on	Sempre ligada
+Off	Desligado
+On	Ligado
+Hidden	Oculta
+Shown	Visível
+None	Nenhum
+Volume up	Aumentar volume
+Volume down	Diminuir volume
+Touch	Toque
+Pointer speed	Velocidade do ponteiro
+Pinch to zoom	Pinça para zoom
+Key bar	Barra de teclas
+Button for the key bar	Botão da barra de teclas
+Orientation	Orientação
+Interface size	Tamanho da interface
+Screen	Ecrã
+Language	Idioma
+Automatic	Automático
+Automatic (the phone's language)	Automático (idioma do telemóvel)
+Automatic (Android decides)	Automático (o Android escolhe)
+Sound output	Saída de som
+Microphone	Microfone
+Share…	Partilhar…
+Share	Partilhar
+Temporary files	Ficheiros temporários
+File access…	Acesso a ficheiros…
+How the virtual mouse works	Como funciona o rato virtual
+Exit Audacity	Sair do Audacity
+Android options	Opções do Android
+Close	Fechar
+Back	Voltar
+Cancel	Cancelar
+Last export: %s	Última exportação: %s
+Choose a file…	Escolher um ficheiro…
+Exit Audacity and open it again to see the new size.	Saia do Audacity e volte a abrir para ver o novo tamanho.
+Exit Audacity and open it again to see the new language.	Saia do Audacity e volte a abrir para ver o novo idioma.
+Exit now	Sair agora
+Later	Depois
+Press the button that should show and hide the key bar, such as a volume key.	Prima o botão que vai mostrar e ocultar a barra de teclas, como um botão de volume.
+No button	Sem botão
+While Audacity is open, %s now shows and hides the key bar and no longer does its usual job.	Com o Audacity aberto, %s agora mostra e oculta a barra de teclas e deixa de fazer a função normal.
+How do you want to use the touchscreen?	Como quer usar o ecrã tátil?
+Virtual mouse: your finger moves a pointer, like a laptop trackpad.\nDirect touch: you tap things themselves.\n\nYou can change this with the Android button at the top.	Rato virtual: o seu dedo move um ponteiro, como o trackpad de um portátil.\nToque direto: toca nas próprias coisas.\n\nPode alterar isto no botão Android, no topo.
+Virtual mouse	Rato virtual
+Delete all temporary files?	Eliminar todos os ficheiros temporários?
+%s will be deleted: caches, logs, copies of files imported from cloud apps, and UNSAVED PROJECTS.\n\nWork you have not saved will be lost for good, including the project that is open now. Save it first if you want to keep it.\n\nAudacity will restart with an empty start screen.	%s serão eliminados: caches, registos, cópias de ficheiros importados de apps na nuvem e PROJETOS NÃO GUARDADOS.\n\nO trabalho que não guardou será perdido para sempre, inclusive o projeto aberto agora. Guarde antes se quiser mantê-lo.\n\nO Audacity vai reiniciar no ecrã inicial vazio.
+Delete and restart	Eliminar e reiniciar
+Move one finger to move the pointer.\nTap to click.\nHold still until it buzzes, then move, to drag or select.\nTap with two fingers to right-click.\nMove two fingers to scroll.\nPinch with two fingers to zoom.\n\nThe Android button always reacts to a direct tap.	Mova um dedo para mover o ponteiro.\nToque para clicar.\nMantenha parado até vibrar e então mova, para arrastar ou selecionar.\nToque com dois dedos para o clique direito.\nMova dois dedos para deslocar.\nFaça pinça com dois dedos para o zoom.\n\nO botão Android sempre responde ao toque direto.
+Phone speaker	Altifalante do telemóvel
+Phone microphone	Microfone do telemóvel
+Wired headphones	Auscultadores com fios
+Wired headset	Auricular com fios
+Headset microphone	Microfone do auricular
+▶ Play	▶ Reproduzir
+■ Stop	■ Parar
+● Record	● Gravar
+Undo	Anular
+Redo	Refazer
+Delete	Eliminar
+Cut	Cortar
+Copy	Copiar
+Paste	Colar
+All	Tudo
+Home	Início
+End	Fim
+Could not open that file	Não foi possível abrir esse ficheiro
+Audacity can only save to this phone's storage or SD card	O Audacity só guarda no armazenamento do telemóvel ou no cartão SD
+Use "Choose a file" to share that one	Use "Escolher um ficheiro" para partilhar esse
+%d files could not be deleted	%d ficheiros não puderam ser eliminados
+Output folder	Pasta de saída
+Where should Audacity save your files?	Onde deve o Audacity guardar os seus ficheiros?
+Projects and exports will go into the folder you choose, where other apps can see them. Without one they stay in a private folder of Audacity.\n\nYou can change this later in the Android options.	Os projetos e as exportações vão para a pasta que escolher, onde outras apps os podem ver. Sem uma pasta, ficam numa pasta privada do Audacity.\n\nPode alterar isto mais tarde nas opções do Android.
+Choose a folder…	Escolher uma pasta…
+Audacity will restart now to use the new folder.	O Audacity vai reiniciar agora para usar a nova pasta.

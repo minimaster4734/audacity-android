@@ -6,8 +6,7 @@ virtual desktop, no background service. It opens, edits and saves your files
 directly on the phone, and is far smaller than running Audacity on Linux inside
 Android.
 
-> Status: runs on 64-bit ARM phones (arm64), tested on Android 15. A 32-bit
-> ARM version is planned for later.
+> Status: runs on 64-bit ARM phones (arm64) Android 9.0 and above, tested on Android 15. A 32-bit ARM version is planned for later.
 
 ## What you can do
 
@@ -54,20 +53,13 @@ native speakers; fixing one is a one-line edit in `port/android/assets/i18n`.
 
 ## Install
 
-You build the APK yourself with GitHub Actions, no computer setup needed:
-
-1. Put this folder in a new GitHub repository (check that the hidden
-   `.github/workflows` folder is included).
-2. Open the **Actions** tab. **Android arm64 APK** starts by itself; the first
-   build takes a while.
-3. Download the `audacity-port-arm64` artifact and install the APK.
+Download the latest available build on Releases, enable installing from unknown sources and install the apk.
 
 ## Good to know
 
 - The app does not check for updates; you update by installing a new APK.
 - Settings live in the **Android** button at the top of the screen.
-- Not available yet: VST3 and LV2 plugins, audio.com cloud, Bluetooth
-  microphones, recording while the app is in the background.
+- Not available yet: VST3 and LV2 plugins, audio.com cloud, recording while the app is in the background.
 - If something crashes, the cause is written to `files/crash-report.txt` inside the app's data and to logcat under the tag `Audacity`.
 
 ## Licence

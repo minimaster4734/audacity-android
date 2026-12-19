@@ -1,0 +1,110 @@
+Direct touch	Toucher direct
+Virtual mouse (trackpad)	Souris virtuelle (pavé tactile)
+Slow	Lente
+Normal	Normale
+Fast	Rapide
+Landscape	Paysage
+Rotate with the phone	Suivre la rotation du téléphone
+Portrait	Portrait
+Smaller	Plus petit
+Larger	Plus grand
+Largest	Le plus grand
+Follow the phone	Comme le téléphone
+Stay on	Toujours allumé
+Off	Désactivé
+On	Activé
+Hidden	Masquée
+Shown	Affichée
+None	Aucun
+Volume up	Volume +
+Volume down	Volume −
+Touch	Tactile
+Pointer speed	Vitesse du pointeur
+Pinch to zoom	Pincer pour zoomer
+Key bar	Barre de touches
+Button for the key bar	Bouton de la barre de touches
+Orientation	Orientation
+Interface size	Taille de l'interface
+Screen	Écran
+Language	Langue
+Automatic	Automatique
+Automatic (the phone's language)	Automatique (langue du téléphone)
+Automatic (Android decides)	Automatique (Android décide)
+Sound output	Sortie audio
+Microphone	Microphone
+Share…	Partager…
+Share	Partager
+Temporary files	Fichiers temporaires
+File access…	Accès aux fichiers…
+How the virtual mouse works	Fonctionnement de la souris virtuelle
+Exit Audacity	Quitter Audacity
+Android options	Options Android
+Close	Fermer
+Back	Retour
+Cancel	Annuler
+Last export: %s	Dernière exportation : %s
+Choose a file…	Choisir un fichier…
+Exit Audacity and open it again to see the new size.	Quittez Audacity puis rouvrez-le pour voir la nouvelle taille.
+Exit Audacity and open it again to see the new language.	Quittez Audacity puis rouvrez-le pour voir la nouvelle langue.
+Exit now	Quitter maintenant
+Later	Plus tard
+Press the button that should show and hide the key bar, such as a volume key.	Appuyez sur le bouton qui doit afficher et masquer la barre de touches, par exemple une touche de volume.
+No button	Aucun bouton
+While Audacity is open, %s now shows and hides the key bar and no longer does its usual job.	Tant qu'Audacity est ouvert, %s affiche et masque désormais la barre de touches et ne remplit plus sa fonction habituelle.
+How do you want to use the touchscreen?	Comment voulez-vous utiliser l'écran tactile ?
+Virtual mouse: your finger moves a pointer, like a laptop trackpad.\nDirect touch: you tap things themselves.\n\nYou can change this with the Android button at the top.	Souris virtuelle : votre doigt déplace un pointeur, comme sur le pavé tactile d'un ordinateur portable.\nToucher direct : vous touchez les éléments eux-mêmes.\n\nVous pouvez changer cela avec le bouton Android en haut.
+Virtual mouse	Souris virtuelle
+Delete all temporary files?	Supprimer tous les fichiers temporaires ?
+%s will be deleted: caches, logs, copies of files imported from cloud apps, and UNSAVED PROJECTS.\n\nWork you have not saved will be lost for good, including the project that is open now. Save it first if you want to keep it.\n\nAudacity will restart with an empty start screen.	%s seront supprimés : caches, journaux, copies de fichiers importés depuis des applications cloud et PROJETS NON ENREGISTRÉS.\n\nLe travail non enregistré sera définitivement perdu, y compris le projet ouvert actuellement. Enregistrez-le d'abord si vous voulez le garder.\n\nAudacity redémarrera sur un écran d'accueil vide.
+Delete and restart	Supprimer et redémarrer
+Move one finger to move the pointer.\nTap to click.\nHold still until it buzzes, then move, to drag or select.\nTap with two fingers to right-click.\nMove two fingers to scroll.\nPinch with two fingers to zoom.\n\nThe Android button always reacts to a direct tap.	Déplacez un doigt pour déplacer le pointeur.\nTouchez brièvement pour cliquer.\nMaintenez immobile jusqu'à la vibration, puis bougez, pour faire glisser ou sélectionner.\nTouchez avec deux doigts pour un clic droit.\nDéplacez deux doigts pour faire défiler.\nPincez avec deux doigts pour zoomer.\n\nLe bouton Android réagit toujours à un toucher direct.
+Phone speaker	Haut-parleur du téléphone
+Phone microphone	Microphone du téléphone
+Wired headphones	Écouteurs filaires
+Wired headset	Casque filaire
+Headset microphone	Microphone du casque
+▶ Play	▶ Lecture
+■ Stop	■ Arrêt
+● Record	● Enregistrer
+Undo	Annuler
+Redo	Rétablir
+Delete	Supprimer
+Cut	Couper
+Copy	Copier
+Paste	Coller
+All	Tout
+Home	Début
+End	Fin
+Could not open that file	Impossible d'ouvrir ce fichier
+Audacity can only save to this phone's storage or SD card	Audacity ne peut enregistrer que dans le stockage de ce téléphone ou sur la carte SD
+Use "Choose a file" to share that one	Utilisez « Choisir un fichier » pour partager celui-là
+%d files could not be deleted	%d fichiers n'ont pas pu être supprimés
+Output folder	Dossier de sortie
+Where should Audacity save your files?	Où Audacity doit-il enregistrer vos fichiers ?
+Projects and exports will go into the folder you choose, where other apps can see them. Without one they stay in a private folder of Audacity.\n\nYou can change this later in the Android options.	Les projets et les exportations iront dans le dossier que vous choisissez, visible par les autres applis. Sans dossier, ils restent dans un dossier privé d’Audacity.\n\nVous pourrez le modifier plus tard dans les options Android.
+Choose a folder…	Choisir un dossier…
+Audacity will restart now to use the new folder.	Audacity va redémarrer pour utiliser le nouveau dossier.
+Shortcuts	Raccourcis
+Use shortcuts	Utiliser les raccourcis
+Add a shortcut…	Ajouter un raccourci…
+Press the first key of the shortcut: a volume key, for example.	Appuyez sur la première touche du raccourci : une touche de volume, par exemple.
+Use two keys together?	Utiliser deux touches ensemble ?
+Pressing two keys together can also be a shortcut, for example both volume keys.	Appuyer sur deux touches ensemble peut aussi être un raccourci, par exemple les deux touches de volume.
+Add a second key	Ajouter une deuxième touche
+One key only	Une seule touche
+Press the second key.	Appuyez sur la deuxième touche.
+Short press	Appui court
+Long press	Appui long
+This key shows and hides the key bar. Choose another key.	Cette touche affiche et masque la barre de touches. Choisissez une autre touche.
+That key cannot be used for a shortcut.	Cette touche ne peut pas servir de raccourci.
+Press a different key.	Appuyez sur une autre touche.
+Change the action	Changer l’action
+Delete this shortcut	Supprimer ce raccourci
+Search	Rechercher
+Show or hide the key bar	Afficher ou masquer la barre de touches
+Show or hide the on-screen keyboard	Afficher ou masquer le clavier à l’écran
+Open the Android options	Ouvrir les options Android
+Switch between direct touch and the virtual mouse	Basculer entre toucher direct et souris virtuelle
+Audacity's list of actions is not ready yet. Try again in a moment.	La liste des actions d’Audacity n’est pas encore prête. Réessayez dans un instant.
+%s now does: %s	%s fait maintenant : %s
+Android	Android

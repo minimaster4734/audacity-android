@@ -1,0 +1,110 @@
+Direct touch	პირდაპირი შეხება
+Virtual mouse (trackpad)	ვირტუალური თაგვი (თაჩპადი)
+Slow	ნელი
+Normal	ჩვეულებრივი
+Fast	სწრაფი
+Landscape	ჰორიზონტალური
+Rotate with the phone	ტელეფონთან ერთად ბრუნვა
+Portrait	ვერტიკალური
+Smaller	უფრო პატარა
+Larger	უფრო დიდი
+Largest	ყველაზე დიდი
+Follow the phone	ტელეფონის მიხედვით
+Stay on	მუდამ ჩართული
+Off	გამორთული
+On	ჩართული
+Hidden	დამალული
+Shown	ნაჩვენები
+None	არცერთი
+Volume up	ხმის აწევა
+Volume down	ხმის დაწევა
+Touch	შეხება
+Pointer speed	მაჩვენებლის სიჩქარე
+Pinch to zoom	მასშტაბი ორი თითით
+Key bar	ღილაკების ზოლი
+Button for the key bar	ღილაკების ზოლის ღილაკი
+Orientation	ორიენტაცია
+Interface size	ინტერფეისის ზომა
+Screen	ეკრანი
+Language	ენა
+Automatic	ავტომატური
+Automatic (the phone's language)	ავტომატური (ტელეფონის ენა)
+Automatic (Android decides)	ავტომატური (წყვეტს Android)
+Sound output	ხმის გამოსავალი
+Microphone	მიკროფონი
+Share…	გაზიარება…
+Share	გაზიარება
+Temporary files	დროებითი ფაილები
+File access…	ფაილებზე წვდომა…
+How the virtual mouse works	როგორ მუშაობს ვირტუალური თაგვი
+Exit Audacity	Audacity-დან გასვლა
+Android options	Android-ის პარამეტრები
+Close	დახურვა
+Back	უკან
+Cancel	გაუქმება
+Last export: %s	ბოლო ექსპორტი: %s
+Choose a file…	ფაილის არჩევა…
+Exit Audacity and open it again to see the new size.	ახალი ზომის სანახავად გადით Audacity-დან და ხელახლა გახსენით.
+Exit Audacity and open it again to see the new language.	ახალი ენის სანახავად გადით Audacity-დან და ხელახლა გახსენით.
+Exit now	ახლავე გასვლა
+Later	მოგვიანებით
+Press the button that should show and hide the key bar, such as a volume key.	დააჭირეთ ღილაკს, რომელმაც ღილაკების ზოლი უნდა აჩვენოს და დამალოს, მაგალითად ხმის ღილაკს.
+No button	ღილაკის გარეშე
+While Audacity is open, %s now shows and hides the key bar and no longer does its usual job.	სანამ Audacity ღიაა, %s ახლა აჩვენებს და მალავს ღილაკების ზოლს და ჩვეულ საქმეს აღარ აკეთებს.
+How do you want to use the touchscreen?	როგორ გსურთ სენსორული ეკრანის გამოყენება?
+Virtual mouse: your finger moves a pointer, like a laptop trackpad.\nDirect touch: you tap things themselves.\n\nYou can change this with the Android button at the top.	ვირტუალური თაგვი: თითი ამოძრავებს მაჩვენებელს, როგორც ლეპტოპის თაჩპადზე.\nპირდაპირი შეხება: ეხებით თავად ელემენტებს.\n\nამის შეცვლა შეგიძლიათ ზედა Android ღილაკით.
+Virtual mouse	ვირტუალური თაგვი
+Delete all temporary files?	წაიშალოს ყველა დროებითი ფაილი?
+%s will be deleted: caches, logs, copies of files imported from cloud apps, and UNSAVED PROJECTS.\n\nWork you have not saved will be lost for good, including the project that is open now. Save it first if you want to keep it.\n\nAudacity will restart with an empty start screen.	წაიშლება %s: ქეშები, ჟურნალები, ღრუბლოვანი აპებიდან შემოტანილი ფაილების ასლები და შეუნახავი პროექტები.\n\nშეუნახავი ნამუშევარი სამუდამოდ დაიკარგება, მათ შორის ახლა გახსნილი პროექტი. თუ მისი შენარჩუნება გსურთ, ჯერ შეინახეთ.\n\nAudacity ხელახლა გაეშვება ცარიელი საწყისი ეკრანით.
+Delete and restart	წაშლა და ხელახლა გაშვება
+Move one finger to move the pointer.\nTap to click.\nHold still until it buzzes, then move, to drag or select.\nTap with two fingers to right-click.\nMove two fingers to scroll.\nPinch with two fingers to zoom.\n\nThe Android button always reacts to a direct tap.	მაჩვენებლის გადასაადგილებლად ამოძრავეთ ერთი თითი.\nდასაწკაპებლად შეეხეთ.\nგადასათრევად ან მოსანიშნად გააჩერეთ, სანამ ივიბრირებს, შემდეგ ამოძრავეთ.\nმარჯვენა წკაპისთვის შეეხეთ ორი თითით.\nგადასაადგილებლად ამოძრავეთ ორი თითი.\nმასშტაბისთვის გამოიყენეთ ორი თითის მოძრაობა.\n\nAndroid ღილაკი ყოველთვის რეაგირებს პირდაპირ შეხებაზე.
+Phone speaker	ტელეფონის დინამიკი
+Phone microphone	ტელეფონის მიკროფონი
+Wired headphones	სადენიანი ყურსასმენი
+Wired headset	სადენიანი ყურსასმენი მიკროფონით
+Headset microphone	ყურსასმენის მიკროფონი
+▶ Play	▶ დაკვრა
+■ Stop	■ გაჩერება
+● Record	● ჩაწერა
+Undo	დაბრუნება
+Redo	გამეორება
+Delete	წაშლა
+Cut	ამოჭრა
+Copy	კოპირება
+Paste	ჩასმა
+All	ყველა
+Home	დასაწყისი
+End	ბოლო
+Could not open that file	ამ ფაილის გახსნა ვერ მოხერხდა
+Audacity can only save to this phone's storage or SD card	Audacity-ს შენახვა მხოლოდ ტელეფონის მეხსიერებაში ან SD ბარათზე შეუძლია
+Use "Choose a file" to share that one	მის გასაზიარებლად გამოიყენეთ „ფაილის არჩევა“
+%d files could not be deleted	%d ფაილის წაშლა ვერ მოხერხდა
+Output folder	გამოტანის საქაღალდე
+Where should Audacity save your files?	სად უნდა შეინახოს Audacity-მ თქვენი ფაილები?
+Projects and exports will go into the folder you choose, where other apps can see them. Without one they stay in a private folder of Audacity.\n\nYou can change this later in the Android options.	პროექტები და ექსპორტები იქნება თქვენ მიერ არჩეულ საქაღალდეში, სადაც სხვა აპებს შეუძლიათ მათი დანახვა. საქაღალდის გარეშე ისინი რჩება Audacity-ის პირად საქაღალდეში.\n\nამის შეცვლა მოგვიანებით შეგიძლიათ Android-ის პარამეტრებში.
+Choose a folder…	საქაღალდის არჩევა…
+Audacity will restart now to use the new folder.	ახალი საქაღალდის გამოსაყენებლად Audacity ახლა გადაიტვირთება.
+Shortcuts	მალსახმობები
+Use shortcuts	მალსახმობების გამოყენება
+Add a shortcut…	მალსახმობის დამატება…
+Press the first key of the shortcut: a volume key, for example.	დააჭირეთ მალსახმობის პირველ ღილაკს, მაგალითად ხმის ღილაკს.
+Use two keys together?	გამოვიყენოთ ორი ღილაკი ერთად?
+Pressing two keys together can also be a shortcut, for example both volume keys.	ორი ღილაკის ერთდროულად დაჭერაც შეიძლება იყოს მალსახმობი, მაგალითად ხმის ორივე ღილაკი.
+Add a second key	მეორე ღილაკის დამატება
+One key only	მხოლოდ ერთი ღილაკი
+Press the second key.	დააჭირეთ მეორე ღილაკს.
+Short press	მოკლე დაჭერა
+Long press	ხანგრძლივი დაჭერა
+This key shows and hides the key bar. Choose another key.	ეს ღილაკი აჩვენებს და მალავს ღილაკების ზოლს. აირჩიეთ სხვა ღილაკი.
+That key cannot be used for a shortcut.	ეს ღილაკი მალსახმობისთვის ვერ გამოიყენება.
+Press a different key.	დააჭირეთ სხვა ღილაკს.
+Change the action	მოქმედების შეცვლა
+Delete this shortcut	ამ მალსახმობის წაშლა
+Search	ძიება
+Show or hide the key bar	ღილაკების ზოლის ჩვენება ან დამალვა
+Show or hide the on-screen keyboard	ეკრანული კლავიატურის ჩვენება ან დამალვა
+Open the Android options	Android-ის პარამეტრების გახსნა
+Switch between direct touch and the virtual mouse	პირდაპირ შეხებასა და ვირტუალურ თაგვს შორის გადართვა
+Audacity's list of actions is not ready yet. Try again in a moment.	Audacity-ის მოქმედებების სია ჯერ არ არის მზად. სცადეთ ცოტა ხანში.
+%s now does: %s	%s ახლა აკეთებს: %s
+Android	Android

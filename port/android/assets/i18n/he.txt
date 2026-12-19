@@ -1,0 +1,110 @@
+Direct touch	מגע ישיר
+Virtual mouse (trackpad)	עכבר וירטואלי (משטח מגע)
+Slow	איטית
+Normal	רגילה
+Fast	מהירה
+Landscape	לרוחב
+Rotate with the phone	סיבוב עם הטלפון
+Portrait	לאורך
+Smaller	קטן יותר
+Larger	גדול יותר
+Largest	הגדול ביותר
+Follow the phone	לפי הטלפון
+Stay on	תמיד דולק
+Off	כבוי
+On	פועל
+Hidden	מוסתר
+Shown	מוצג
+None	ללא
+Volume up	הגברת עוצמה
+Volume down	הנמכת עוצמה
+Touch	מגע
+Pointer speed	מהירות המצביע
+Pinch to zoom	צביטה לשינוי התקריב
+Key bar	סרגל מקשים
+Button for the key bar	לחצן לסרגל המקשים
+Orientation	כיוון המסך
+Interface size	גודל הממשק
+Screen	מסך
+Language	שפה
+Automatic	אוטומטי
+Automatic (the phone's language)	אוטומטי (שפת הטלפון)
+Automatic (Android decides)	אוטומטי (Android מחליט)
+Sound output	פלט שמע
+Microphone	מיקרופון
+Share…	שיתוף…
+Share	שיתוף
+Temporary files	קבצים זמניים
+File access…	גישה לקבצים…
+How the virtual mouse works	איך פועל העכבר הווירטואלי
+Exit Audacity	יציאה מ־Audacity
+Android options	אפשרויות Android
+Close	סגירה
+Back	חזרה
+Cancel	ביטול
+Last export: %s	ייצוא אחרון: %s
+Choose a file…	בחירת קובץ…
+Exit Audacity and open it again to see the new size.	צאו מ־Audacity ופתחו שוב כדי לראות את הגודל החדש.
+Exit Audacity and open it again to see the new language.	צאו מ־Audacity ופתחו שוב כדי לראות את השפה החדשה.
+Exit now	יציאה עכשיו
+Later	מאוחר יותר
+Press the button that should show and hide the key bar, such as a volume key.	לחצו על הלחצן שיציג ויסתיר את סרגל המקשים, למשל מקש עוצמת קול.
+No button	ללא לחצן
+While Audacity is open, %s now shows and hides the key bar and no longer does its usual job.	כל עוד Audacity פתוח, %s מציג ומסתיר כעת את סרגל המקשים ואינו מבצע את פעולתו הרגילה.
+How do you want to use the touchscreen?	איך תרצו להשתמש במסך המגע?
+Virtual mouse: your finger moves a pointer, like a laptop trackpad.\nDirect touch: you tap things themselves.\n\nYou can change this with the Android button at the top.	עכבר וירטואלי: האצבע מזיזה מצביע, כמו במשטח המגע של מחשב נייד.\nמגע ישיר: מקישים על הפריטים עצמם.\n\nאפשר לשנות זאת בלחצן Android שלמעלה.
+Virtual mouse	עכבר וירטואלי
+Delete all temporary files?	למחוק את כל הקבצים הזמניים?
+%s will be deleted: caches, logs, copies of files imported from cloud apps, and UNSAVED PROJECTS.\n\nWork you have not saved will be lost for good, including the project that is open now. Save it first if you want to keep it.\n\nAudacity will restart with an empty start screen.	יימחקו %s: מטמונים, יומנים, עותקים של קבצים שיובאו מאפליקציות ענן ופרויקטים שלא נשמרו.\n\nעבודה שלא נשמרה תאבד לתמיד, כולל הפרויקט הפתוח כעת. שמרו אותו תחילה אם ברצונכם לשמור עליו.\n\nAudacity יופעל מחדש עם מסך פתיחה ריק.
+Delete and restart	מחיקה והפעלה מחדש
+Move one finger to move the pointer.\nTap to click.\nHold still until it buzzes, then move, to drag or select.\nTap with two fingers to right-click.\nMove two fingers to scroll.\nPinch with two fingers to zoom.\n\nThe Android button always reacts to a direct tap.	הזיזו אצבע אחת כדי להזיז את המצביע.\nהקישו כדי ללחוץ.\nהחזיקו ללא תזוזה עד לרטט, ואז הזיזו כדי לגרור או לבחור.\nהקישו בשתי אצבעות ללחיצה ימנית.\nהזיזו שתי אצבעות לגלילה.\nצבטו בשתי אצבעות לשינוי התקריב.\n\nלחצן Android תמיד מגיב להקשה ישירה.
+Phone speaker	רמקול הטלפון
+Phone microphone	מיקרופון הטלפון
+Wired headphones	אוזניות חוטיות
+Wired headset	אוזניות עם מיקרופון (חוטיות)
+Headset microphone	מיקרופון האוזניות
+▶ Play	▶ ניגון
+■ Stop	■ עצירה
+● Record	● הקלטה
+Undo	ביטול
+Redo	ביצוע מחדש
+Delete	מחיקה
+Cut	גזירה
+Copy	העתקה
+Paste	הדבקה
+All	הכול
+Home	התחלה
+End	סוף
+Could not open that file	לא ניתן לפתוח את הקובץ
+Audacity can only save to this phone's storage or SD card	Audacity יכול לשמור רק באחסון של הטלפון או בכרטיס ה־SD
+Use "Choose a file" to share that one	כדי לשתף את הקובץ הזה השתמשו ב"בחירת קובץ"
+%d files could not be deleted	לא ניתן היה למחוק %d קבצים
+Output folder	תיקיית פלט
+Where should Audacity save your files?	היכן Audacity צריך לשמור את הקבצים שלך?
+Projects and exports will go into the folder you choose, where other apps can see them. Without one they stay in a private folder of Audacity.\n\nYou can change this later in the Android options.	פרויקטים וייצואים יישמרו בתיקייה שתבחר, שבה אפליקציות אחרות יכולות לראות אותם. בלי תיקייה הם נשארים בתיקייה פרטית של Audacity.\n\nאפשר לשנות זאת מאוחר יותר באפשרויות Android.
+Choose a folder…	בחר תיקייה…
+Audacity will restart now to use the new folder.	Audacity יופעל מחדש עכשיו כדי להשתמש בתיקייה החדשה.
+Shortcuts	קיצורים
+Use shortcuts	שימוש בקיצורים
+Add a shortcut…	הוספת קיצור…
+Press the first key of the shortcut: a volume key, for example.	לחצו על המקש הראשון של הקיצור, למשל מקש עוצמת קול.
+Use two keys together?	להשתמש בשני מקשים יחד?
+Pressing two keys together can also be a shortcut, for example both volume keys.	לחיצה על שני מקשים יחד יכולה גם היא להיות קיצור, למשל שני מקשי עוצמת הקול.
+Add a second key	הוספת מקש שני
+One key only	מקש אחד בלבד
+Press the second key.	לחצו על המקש השני.
+Short press	לחיצה קצרה
+Long press	לחיצה ארוכה
+This key shows and hides the key bar. Choose another key.	מקש זה מציג ומסתיר את סרגל המקשים. בחרו מקש אחר.
+That key cannot be used for a shortcut.	אי אפשר להשתמש במקש הזה לקיצור.
+Press a different key.	לחצו על מקש אחר.
+Change the action	שינוי הפעולה
+Delete this shortcut	מחיקת הקיצור הזה
+Search	חיפוש
+Show or hide the key bar	הצגה או הסתרה של סרגל המקשים
+Show or hide the on-screen keyboard	הצגה או הסתרה של המקלדת שעל המסך
+Open the Android options	פתיחת אפשרויות Android
+Switch between direct touch and the virtual mouse	מעבר בין מגע ישיר לעכבר וירטואלי
+Audacity's list of actions is not ready yet. Try again in a moment.	רשימת הפעולות של Audacity עדיין לא מוכנה. נסו שוב בעוד רגע.
+%s now does: %s	%s עושה עכשיו: %s
+Android	Android

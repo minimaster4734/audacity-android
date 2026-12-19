@@ -1,0 +1,110 @@
+Direct touch	Прамы дотык
+Virtual mouse (trackpad)	Віртуальная мыш (тачпад)
+Slow	Павольная
+Normal	Звычайная
+Fast	Хуткая
+Landscape	Альбомная
+Rotate with the phone	Паварочваць з тэлефонам
+Portrait	Кніжная
+Smaller	Меншы
+Larger	Большы
+Largest	Найбуйнейшы
+Follow the phone	Як на тэлефоне
+Stay on	Не выключаць
+Off	Выкл.
+On	Укл.
+Hidden	Схаваная
+Shown	Паказаная
+None	Няма
+Volume up	Гучней
+Volume down	Цішэй
+Touch	Дотык
+Pointer speed	Хуткасць паказальніка
+Pinch to zoom	Маштаб шчыпком
+Key bar	Панэль клавіш
+Button for the key bar	Кнопка панэлі клавіш
+Orientation	Арыентацыя
+Interface size	Памер інтэрфейсу
+Screen	Экран
+Language	Мова
+Automatic	Аўтаматычна
+Automatic (the phone's language)	Аўтаматычна (мова тэлефона)
+Automatic (Android decides)	Аўтаматычна (вырашае Android)
+Sound output	Вывад гуку
+Microphone	Мікрафон
+Share…	Абагуліць…
+Share	Абагуліць
+Temporary files	Часовыя файлы
+File access…	Доступ да файлаў…
+How the virtual mouse works	Як працуе віртуальная мыш
+Exit Audacity	Выйсці з Audacity
+Android options	Параметры Android
+Close	Закрыць
+Back	Назад
+Cancel	Скасаваць
+Last export: %s	Апошні экспарт: %s
+Choose a file…	Выбраць файл…
+Exit Audacity and open it again to see the new size.	Выйдзіце з Audacity і адкрыйце зноў, каб убачыць новы памер.
+Exit Audacity and open it again to see the new language.	Выйдзіце з Audacity і адкрыйце зноў, каб убачыць новую мову.
+Exit now	Выйсці зараз
+Later	Пазней
+Press the button that should show and hide the key bar, such as a volume key.	Націсніце кнопку, якая будзе паказваць і хаваць панэль клавіш, напрыклад кнопку гучнасці.
+No button	Без кнопкі
+While Audacity is open, %s now shows and hides the key bar and no longer does its usual job.	Пакуль Audacity адкрыты, %s цяпер паказвае і хавае панэль клавіш і не выконвае сваю звычайную функцыю.
+How do you want to use the touchscreen?	Як вы хочаце карыстацца сэнсарным экранам?
+Virtual mouse: your finger moves a pointer, like a laptop trackpad.\nDirect touch: you tap things themselves.\n\nYou can change this with the Android button at the top.	Віртуальная мыш: палец рухае паказальнік, як на тачпадзе ноўтбука.\nПрамы дотык: вы націскаеце на самі элементы.\n\nГэта можна змяніць кнопкай Android уверсе.
+Virtual mouse	Віртуальная мыш
+Delete all temporary files?	Выдаліць усе часовыя файлы?
+%s will be deleted: caches, logs, copies of files imported from cloud apps, and UNSAVED PROJECTS.\n\nWork you have not saved will be lost for good, including the project that is open now. Save it first if you want to keep it.\n\nAudacity will restart with an empty start screen.	Будзе выдалена %s: кэш, журналы, копіі файлаў, імпартаваных з воблачных праграм, і НЕЗАХАВАНЫЯ ПРАЕКТЫ.\n\nНезахаваная праца будзе страчана назаўсёды, у тым ліку адкрыты зараз праект. Спачатку захавайце яго, калі хочаце пакінуць.\n\nAudacity перазапусціцца з пустым пачатковым экранам.
+Delete and restart	Выдаліць і перазапусціць
+Move one finger to move the pointer.\nTap to click.\nHold still until it buzzes, then move, to drag or select.\nTap with two fingers to right-click.\nMove two fingers to scroll.\nPinch with two fingers to zoom.\n\nThe Android button always reacts to a direct tap.	Рухайце адным пальцам, каб перамяшчаць паказальнік.\nДакраніцеся, каб пстрыкнуць.\nТрымайце нерухома да вібрацыі, потым вядзіце, каб перацягнуць або вылучыць.\nДакраніцеся двума пальцамі для пстрычкі правай кнопкай.\nРухайце двума пальцамі для пракруткі.\nЗводзьце або разводзьце два пальцы для маштабу.\n\nКнопка Android заўсёды рэагуе на прамы дотык.
+Phone speaker	Дынамік тэлефона
+Phone microphone	Мікрафон тэлефона
+Wired headphones	Правадныя навушнікі
+Wired headset	Правадная гарнітура
+Headset microphone	Мікрафон гарнітуры
+▶ Play	▶ Прайграць
+■ Stop	■ Стоп
+● Record	● Запіс
+Undo	Адрабіць
+Redo	Паўтарыць
+Delete	Выдаліць
+Cut	Выразаць
+Copy	Капіяваць
+Paste	Уставіць
+All	Усё
+Home	Пачатак
+End	Канец
+Could not open that file	Не ўдалося адкрыць гэты файл
+Audacity can only save to this phone's storage or SD card	Audacity можа захоўваць толькі ў памяць тэлефона або на SD-карту
+Use "Choose a file" to share that one	Каб абагуліць гэты файл, скарыстайце «Выбраць файл»
+%d files could not be deleted	Не ўдалося выдаліць файлаў: %d
+Output folder	Папка вываду
+Where should Audacity save your files?	Куды Audacity павінен захоўваць вашы файлы?
+Projects and exports will go into the folder you choose, where other apps can see them. Without one they stay in a private folder of Audacity.\n\nYou can change this later in the Android options.	Праекты і экспартаваныя файлы будуць захоўвацца ў выбраную папку, якую бачаць і іншыя праграмы. Без яе яны застаюцца ў закрытай папцы Audacity.\n\nПазней гэта можна змяніць у наладах Android.
+Choose a folder…	Выбраць папку…
+Audacity will restart now to use the new folder.	Audacity зараз перазапусціцца, каб выкарыстаць новую папку.
+Shortcuts	Хуткія клавішы
+Use shortcuts	Выкарыстоўваць хуткія клавішы
+Add a shortcut…	Дадаць хуткую клавішу…
+Press the first key of the shortcut: a volume key, for example.	Націсніце першую клавішу, напрыклад клавішу гучнасці.
+Use two keys together?	Выкарыстоўваць дзве клавішы разам?
+Pressing two keys together can also be a shortcut, for example both volume keys.	Хуткай клавішай можа быць і адначасовае націсканне дзвюх клавіш, напрыклад абедзвюх клавіш гучнасці.
+Add a second key	Дадаць другую клавішу
+One key only	Толькі адна клавіша
+Press the second key.	Націсніце другую клавішу.
+Short press	Кароткае націсканне
+Long press	Доўгае націсканне
+This key shows and hides the key bar. Choose another key.	Гэтая клавіша паказвае і хавае панэль клавіш. Выберыце іншую клавішу.
+That key cannot be used for a shortcut.	Гэтую клавішу нельга выкарыстаць для хуткай клавішы.
+Press a different key.	Націсніце іншую клавішу.
+Change the action	Змяніць дзеянне
+Delete this shortcut	Выдаліць гэтую хуткую клавішу
+Search	Пошук
+Show or hide the key bar	Паказаць або схаваць панэль клавіш
+Show or hide the on-screen keyboard	Паказаць або схаваць экранную клавіятуру
+Open the Android options	Адкрыць налады Android
+Switch between direct touch and the virtual mouse	Пераключыць прамы дотык і віртуальную мыш
+Audacity's list of actions is not ready yet. Try again in a moment.	Спіс дзеянняў Audacity яшчэ не гатовы. Паспрабуйце праз хвіліну.
+%s now does: %s	%s цяпер выконвае: %s
+Android	Android

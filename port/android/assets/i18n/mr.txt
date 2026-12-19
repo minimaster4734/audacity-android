@@ -1,0 +1,110 @@
+Direct touch	थेट स्पर्श
+Virtual mouse (trackpad)	आभासी माउस (ट्रॅकपॅड)
+Slow	संथ
+Normal	सामान्य
+Fast	जलद
+Landscape	आडवे
+Rotate with the phone	फोनसोबत फिरवा
+Portrait	उभे
+Smaller	लहान
+Larger	मोठे
+Largest	सर्वात मोठे
+Follow the phone	फोनप्रमाणे
+Stay on	नेहमी चालू
+Off	बंद
+On	चालू
+Hidden	लपवलेली
+Shown	दिसणारी
+None	काहीही नाही
+Volume up	आवाज वाढवा
+Volume down	आवाज कमी करा
+Touch	स्पर्श
+Pointer speed	पॉइंटरचा वेग
+Pinch to zoom	झूमसाठी चिमटा करा
+Key bar	कळ पट्टी
+Button for the key bar	कळ पट्टीचे बटण
+Orientation	स्क्रीनची दिशा
+Interface size	इंटरफेसचा आकार
+Screen	स्क्रीन
+Language	भाषा
+Automatic	स्वयंचलित
+Automatic (the phone's language)	स्वयंचलित (फोनची भाषा)
+Automatic (Android decides)	स्वयंचलित (Android ठरवते)
+Sound output	ध्वनी आउटपुट
+Microphone	मायक्रोफोन
+Share…	शेअर करा…
+Share	शेअर करा
+Temporary files	तात्पुरत्या फाइल
+File access…	फाइल प्रवेश…
+How the virtual mouse works	आभासी माउस कसा चालतो
+Exit Audacity	Audacity मधून बाहेर पडा
+Android options	Android पर्याय
+Close	बंद करा
+Back	मागे
+Cancel	रद्द करा
+Last export: %s	मागील निर्यात: %s
+Choose a file…	फाइल निवडा…
+Exit Audacity and open it again to see the new size.	नवीन आकार पाहण्यासाठी Audacity मधून बाहेर पडून पुन्हा उघडा.
+Exit Audacity and open it again to see the new language.	नवीन भाषा पाहण्यासाठी Audacity मधून बाहेर पडून पुन्हा उघडा.
+Exit now	आता बाहेर पडा
+Later	नंतर
+Press the button that should show and hide the key bar, such as a volume key.	कळ पट्टी दाखवणारे व लपवणारे बटण दाबा, उदा. आवाजाचे बटण.
+No button	बटण नाही
+While Audacity is open, %s now shows and hides the key bar and no longer does its usual job.	Audacity उघडे असताना %s आता कळ पट्टी दाखवते व लपवते आणि नेहमीचे काम करत नाही.
+How do you want to use the touchscreen?	तुम्हाला टचस्क्रीन कशी वापरायची आहे?
+Virtual mouse: your finger moves a pointer, like a laptop trackpad.\nDirect touch: you tap things themselves.\n\nYou can change this with the Android button at the top.	आभासी माउस: लॅपटॉपच्या ट्रॅकपॅडप्रमाणे तुमचे बोट पॉइंटर हलवते.\nथेट स्पर्श: तुम्ही गोष्टींवरच टॅप करता.\n\nहे वरच्या Android बटणाने बदलता येते.
+Virtual mouse	आभासी माउस
+Delete all temporary files?	सर्व तात्पुरत्या फाइल हटवायच्या?
+%s will be deleted: caches, logs, copies of files imported from cloud apps, and UNSAVED PROJECTS.\n\nWork you have not saved will be lost for good, including the project that is open now. Save it first if you want to keep it.\n\nAudacity will restart with an empty start screen.	%s हटवले जाईल: कॅशे, लॉग, क्लाउड ॲपमधून आयात केलेल्या फाइलच्या प्रती आणि जतन न केलेले प्रकल्प.\n\nजतन न केलेले काम कायमचे जाईल, सध्या उघडा असलेला प्रकल्पसुद्धा. तो ठेवायचा असल्यास आधी जतन करा.\n\nAudacity रिकाम्या सुरुवातीच्या स्क्रीनसह पुन्हा सुरू होईल.
+Delete and restart	हटवा आणि पुन्हा सुरू करा
+Move one finger to move the pointer.\nTap to click.\nHold still until it buzzes, then move, to drag or select.\nTap with two fingers to right-click.\nMove two fingers to scroll.\nPinch with two fingers to zoom.\n\nThe Android button always reacts to a direct tap.	पॉइंटर हलवण्यासाठी एक बोट हलवा.\nक्लिकसाठी टॅप करा.\nकंपन होईपर्यंत स्थिर धरा, मग ओढण्यासाठी किंवा निवडण्यासाठी हलवा.\nउजव्या क्लिकसाठी दोन बोटांनी टॅप करा.\nस्क्रोलसाठी दोन बोटे हलवा.\nझूमसाठी दोन बोटांनी चिमटा करा.\n\nAndroid बटण नेहमी थेट टॅपला प्रतिसाद देते.
+Phone speaker	फोनचा स्पीकर
+Phone microphone	फोनचा मायक्रोफोन
+Wired headphones	वायर असलेले हेडफोन
+Wired headset	वायर असलेला हेडसेट
+Headset microphone	हेडसेटचा मायक्रोफोन
+▶ Play	▶ वाजवा
+■ Stop	■ थांबवा
+● Record	● रेकॉर्ड करा
+Undo	पूर्ववत करा
+Redo	पुन्हा करा
+Delete	हटवा
+Cut	कापा
+Copy	कॉपी करा
+Paste	चिकटवा
+All	सर्व
+Home	सुरुवात
+End	शेवट
+Could not open that file	ती फाइल उघडता आली नाही
+Audacity can only save to this phone's storage or SD card	Audacity फक्त फोनच्या स्टोरेजमध्ये किंवा SD कार्डवर जतन करू शकते
+Use "Choose a file" to share that one	ती शेअर करण्यासाठी "फाइल निवडा" वापरा
+%d files could not be deleted	%d फाइल हटवता आल्या नाहीत
+Output folder	आउटपुट फोल्डर
+Where should Audacity save your files?	Audacity ने तुमच्या फाइल्स कुठे सेव्ह कराव्यात?
+Projects and exports will go into the folder you choose, where other apps can see them. Without one they stay in a private folder of Audacity.\n\nYou can change this later in the Android options.	प्रोजेक्ट आणि एक्सपोर्ट तुम्ही निवडलेल्या फोल्डरमध्ये जातील, जिथे इतर अ‍ॅप्स ते पाहू शकतात. फोल्डर न निवडल्यास ते Audacity च्या खाजगी फोल्डरमध्ये राहतात.\n\nतुम्ही हे नंतर Android पर्यायांमध्ये बदलू शकता.
+Choose a folder…	फोल्डर निवडा…
+Audacity will restart now to use the new folder.	नवीन फोल्डर वापरण्यासाठी Audacity आता पुन्हा सुरू होईल.
+Shortcuts	शॉर्टकट
+Use shortcuts	शॉर्टकट वापरा
+Add a shortcut…	शॉर्टकट जोडा…
+Press the first key of the shortcut: a volume key, for example.	शॉर्टकटची पहिली की दाबा, उदाहरणार्थ एखादी व्हॉल्यूम की.
+Use two keys together?	दोन की एकत्र वापरायच्या?
+Pressing two keys together can also be a shortcut, for example both volume keys.	दोन की एकाच वेळी दाबणे हाही शॉर्टकट असू शकतो, उदाहरणार्थ दोन्ही व्हॉल्यूम की.
+Add a second key	दुसरी की जोडा
+One key only	फक्त एक की
+Press the second key.	दुसरी की दाबा.
+Short press	लहान दाब
+Long press	दीर्घ दाब
+This key shows and hides the key bar. Choose another key.	ही की, की बार दाखवते आणि लपवते. दुसरी की निवडा.
+That key cannot be used for a shortcut.	ही की शॉर्टकटसाठी वापरता येत नाही.
+Press a different key.	वेगळी की दाबा.
+Change the action	कृती बदला
+Delete this shortcut	हा शॉर्टकट हटवा
+Search	शोधा
+Show or hide the key bar	की बार दाखवा किंवा लपवा
+Show or hide the on-screen keyboard	ऑन-स्क्रीन कीबोर्ड दाखवा किंवा लपवा
+Open the Android options	Android पर्याय उघडा
+Switch between direct touch and the virtual mouse	थेट स्पर्श आणि व्हर्च्युअल माउस यांमध्ये बदला
+Audacity's list of actions is not ready yet. Try again in a moment.	Audacity च्या कृतींची यादी अजून तयार नाही. थोड्या वेळाने पुन्हा प्रयत्न करा.
+%s now does: %s	%s आता हे करते: %s
+Android	Android

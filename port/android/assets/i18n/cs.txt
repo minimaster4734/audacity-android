@@ -1,0 +1,110 @@
+Direct touch	Přímý dotyk
+Virtual mouse (trackpad)	Virtuální myš (touchpad)
+Slow	Pomalá
+Normal	Normální
+Fast	Rychlá
+Landscape	Na šířku
+Rotate with the phone	Otáčet s telefonem
+Portrait	Na výšku
+Smaller	Menší
+Larger	Větší
+Largest	Největší
+Follow the phone	Podle telefonu
+Stay on	Stále zapnuto
+Off	Vypnuto
+On	Zapnuto
+Hidden	Skrytý
+Shown	Zobrazený
+None	Žádné
+Volume up	Zvýšit hlasitost
+Volume down	Snížit hlasitost
+Touch	Dotyk
+Pointer speed	Rychlost ukazatele
+Pinch to zoom	Zoom sevřením prstů
+Key bar	Lišta kláves
+Button for the key bar	Tlačítko pro lištu kláves
+Orientation	Orientace
+Interface size	Velikost rozhraní
+Screen	Obrazovka
+Language	Jazyk
+Automatic	Automaticky
+Automatic (the phone's language)	Automaticky (jazyk telefonu)
+Automatic (Android decides)	Automaticky (rozhodne Android)
+Sound output	Výstup zvuku
+Microphone	Mikrofon
+Share…	Sdílet…
+Share	Sdílet
+Temporary files	Dočasné soubory
+File access…	Přístup k souborům…
+How the virtual mouse works	Jak funguje virtuální myš
+Exit Audacity	Ukončit Audacity
+Android options	Možnosti Androidu
+Close	Zavřít
+Back	Zpět
+Cancel	Zrušit
+Last export: %s	Poslední export: %s
+Choose a file…	Vybrat soubor…
+Exit Audacity and open it again to see the new size.	Ukončete Audacity a znovu jej otevřete, aby se projevila nová velikost.
+Exit Audacity and open it again to see the new language.	Ukončete Audacity a znovu jej otevřete, aby se projevil nový jazyk.
+Exit now	Ukončit nyní
+Later	Později
+Press the button that should show and hide the key bar, such as a volume key.	Stiskněte tlačítko, které má zobrazovat a skrývat lištu kláves, například tlačítko hlasitosti.
+No button	Žádné tlačítko
+While Audacity is open, %s now shows and hides the key bar and no longer does its usual job.	Dokud je Audacity otevřené, %s nyní zobrazuje a skrývá lištu kláves a neplní svou obvyklou funkci.
+How do you want to use the touchscreen?	Jak chcete používat dotykovou obrazovku?
+Virtual mouse: your finger moves a pointer, like a laptop trackpad.\nDirect touch: you tap things themselves.\n\nYou can change this with the Android button at the top.	Virtuální myš: prst pohybuje ukazatelem jako na touchpadu notebooku.\nPřímý dotyk: klepete přímo na věci.\n\nMůžete to změnit tlačítkem Android nahoře.
+Virtual mouse	Virtuální myš
+Delete all temporary files?	Smazat všechny dočasné soubory?
+%s will be deleted: caches, logs, copies of files imported from cloud apps, and UNSAVED PROJECTS.\n\nWork you have not saved will be lost for good, including the project that is open now. Save it first if you want to keep it.\n\nAudacity will restart with an empty start screen.	Smaže se %s: mezipaměti, protokoly, kopie souborů importovaných z cloudových aplikací a NEULOŽENÉ PROJEKTY.\n\nNeuložená práce bude nenávratně ztracena, včetně právě otevřeného projektu. Pokud si ho chcete ponechat, nejprve ho uložte.\n\nAudacity se restartuje s prázdnou úvodní obrazovkou.
+Delete and restart	Smazat a restartovat
+Move one finger to move the pointer.\nTap to click.\nHold still until it buzzes, then move, to drag or select.\nTap with two fingers to right-click.\nMove two fingers to scroll.\nPinch with two fingers to zoom.\n\nThe Android button always reacts to a direct tap.	Pohybem jednoho prstu posouváte ukazatel.\nKlepnutím kliknete.\nPodržte v klidu, dokud nezavibruje, a pak táhněte pro přetažení nebo výběr.\nKlepnutím dvěma prsty kliknete pravým tlačítkem.\nPohybem dvou prstů posouváte obsah.\nSevřením dvou prstů měníte zoom.\n\nTlačítko Android vždy reaguje na přímé klepnutí.
+Phone speaker	Reproduktor telefonu
+Phone microphone	Mikrofon telefonu
+Wired headphones	Kabelová sluchátka
+Wired headset	Kabelová náhlavní souprava
+Headset microphone	Mikrofon náhlavní soupravy
+▶ Play	▶ Přehrát
+■ Stop	■ Zastavit
+● Record	● Nahrát
+Undo	Zpět
+Redo	Znovu
+Delete	Odstranit
+Cut	Vyjmout
+Copy	Kopírovat
+Paste	Vložit
+All	Vše
+Home	Začátek
+End	Konec
+Could not open that file	Soubor se nepodařilo otevřít
+Audacity can only save to this phone's storage or SD card	Audacity může ukládat jen do úložiště telefonu nebo na SD kartu
+Use "Choose a file" to share that one	Ke sdílení tohoto souboru použijte „Vybrat soubor“
+%d files could not be deleted	Nepodařilo se smazat souborů: %d
+Output folder	Výstupní složka
+Where should Audacity save your files?	Kam má Audacity ukládat vaše soubory?
+Projects and exports will go into the folder you choose, where other apps can see them. Without one they stay in a private folder of Audacity.\n\nYou can change this later in the Android options.	Projekty a exporty půjdou do zvolené složky, kterou uvidí i jiné aplikace. Bez ní zůstanou v soukromé složce Audacity.\n\nPozději to můžete změnit v nastavení Androidu.
+Choose a folder…	Vybrat složku…
+Audacity will restart now to use the new folder.	Audacity se nyní restartuje, aby použil novou složku.
+Shortcuts	Zkratky
+Use shortcuts	Používat zkratky
+Add a shortcut…	Přidat zkratku…
+Press the first key of the shortcut: a volume key, for example.	Stiskněte první klávesu zkratky, například tlačítko hlasitosti.
+Use two keys together?	Použít dvě klávesy společně?
+Pressing two keys together can also be a shortcut, for example both volume keys.	Zkratkou může být i stisknutí dvou kláves najednou, například obou tlačítek hlasitosti.
+Add a second key	Přidat druhou klávesu
+One key only	Jen jedna klávesa
+Press the second key.	Stiskněte druhou klávesu.
+Short press	Krátký stisk
+Long press	Dlouhý stisk
+This key shows and hides the key bar. Choose another key.	Tato klávesa zobrazuje a skrývá lištu kláves. Vyberte jinou klávesu.
+That key cannot be used for a shortcut.	Tuto klávesu nelze pro zkratku použít.
+Press a different key.	Stiskněte jinou klávesu.
+Change the action	Změnit akci
+Delete this shortcut	Smazat tuto zkratku
+Search	Hledat
+Show or hide the key bar	Zobrazit nebo skrýt lištu kláves
+Show or hide the on-screen keyboard	Zobrazit nebo skrýt klávesnici na obrazovce
+Open the Android options	Otevřít nastavení Androidu
+Switch between direct touch and the virtual mouse	Přepnout mezi přímým dotykem a virtuální myší
+Audacity's list of actions is not ready yet. Try again in a moment.	Seznam akcí Audacity ještě není připraven. Zkuste to za chvíli znovu.
+%s now does: %s	%s nyní dělá: %s
+Android	Android

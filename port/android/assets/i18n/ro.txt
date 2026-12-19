@@ -1,0 +1,110 @@
+Direct touch	Atingere directă
+Virtual mouse (trackpad)	Mouse virtual (trackpad)
+Slow	Lentă
+Normal	Normală
+Fast	Rapidă
+Landscape	Peisaj
+Rotate with the phone	Rotire odată cu telefonul
+Portrait	Portret
+Smaller	Mai mică
+Larger	Mai mare
+Largest	Cea mai mare
+Follow the phone	Ca telefonul
+Stay on	Mereu aprins
+Off	Dezactivat
+On	Activat
+Hidden	Ascunsă
+Shown	Afișată
+None	Niciunul
+Volume up	Volum mai tare
+Volume down	Volum mai încet
+Touch	Atingere
+Pointer speed	Viteza cursorului
+Pinch to zoom	Ciupire pentru zoom
+Key bar	Bară de taste
+Button for the key bar	Butonul pentru bara de taste
+Orientation	Orientare
+Interface size	Dimensiunea interfeței
+Screen	Ecran
+Language	Limbă
+Automatic	Automat
+Automatic (the phone's language)	Automat (limba telefonului)
+Automatic (Android decides)	Automat (decide Android)
+Sound output	Ieșire audio
+Microphone	Microfon
+Share…	Partajează…
+Share	Partajează
+Temporary files	Fișiere temporare
+File access…	Acces la fișiere…
+How the virtual mouse works	Cum funcționează mouse-ul virtual
+Exit Audacity	Ieși din Audacity
+Android options	Opțiuni Android
+Close	Închide
+Back	Înapoi
+Cancel	Anulează
+Last export: %s	Ultimul export: %s
+Choose a file…	Alege un fișier…
+Exit Audacity and open it again to see the new size.	Ieșiți din Audacity și deschideți-l din nou pentru a vedea noua dimensiune.
+Exit Audacity and open it again to see the new language.	Ieșiți din Audacity și deschideți-l din nou pentru a vedea noua limbă.
+Exit now	Ieși acum
+Later	Mai târziu
+Press the button that should show and hide the key bar, such as a volume key.	Apăsați butonul care să afișeze și să ascundă bara de taste, de exemplu o tastă de volum.
+No button	Niciun buton
+While Audacity is open, %s now shows and hides the key bar and no longer does its usual job.	Cât timp Audacity este deschis, %s afișează și ascunde acum bara de taste și nu mai face ce face de obicei.
+How do you want to use the touchscreen?	Cum doriți să folosiți ecranul tactil?
+Virtual mouse: your finger moves a pointer, like a laptop trackpad.\nDirect touch: you tap things themselves.\n\nYou can change this with the Android button at the top.	Mouse virtual: degetul mișcă un cursor, ca pe trackpadul unui laptop.\nAtingere directă: atingeți chiar elementele.\n\nPuteți schimba asta cu butonul Android de sus.
+Virtual mouse	Mouse virtual
+Delete all temporary files?	Ștergeți toate fișierele temporare?
+%s will be deleted: caches, logs, copies of files imported from cloud apps, and UNSAVED PROJECTS.\n\nWork you have not saved will be lost for good, including the project that is open now. Save it first if you want to keep it.\n\nAudacity will restart with an empty start screen.	Se vor șterge %s: memorii cache, jurnale, copii ale fișierelor importate din aplicații cloud și PROIECTE NESALVATE.\n\nMunca nesalvată se pierde definitiv, inclusiv proiectul deschis acum. Salvați-l mai întâi dacă doriți să-l păstrați.\n\nAudacity va reporni cu un ecran de pornire gol.
+Delete and restart	Șterge și repornește
+Move one finger to move the pointer.\nTap to click.\nHold still until it buzzes, then move, to drag or select.\nTap with two fingers to right-click.\nMove two fingers to scroll.\nPinch with two fingers to zoom.\n\nThe Android button always reacts to a direct tap.	Mișcați un deget pentru a muta cursorul.\nAtingeți pentru clic.\nȚineți nemișcat până vibrează, apoi mișcați, pentru a trage sau selecta.\nAtingeți cu două degete pentru clic dreapta.\nMișcați două degete pentru derulare.\nCiupiți cu două degete pentru zoom.\n\nButonul Android răspunde întotdeauna la atingerea directă.
+Phone speaker	Difuzorul telefonului
+Phone microphone	Microfonul telefonului
+Wired headphones	Căști cu fir
+Wired headset	Căști cu microfon cu fir
+Headset microphone	Microfonul căștilor
+▶ Play	▶ Redare
+■ Stop	■ Oprire
+● Record	● Înregistrare
+Undo	Anulează
+Redo	Refă
+Delete	Șterge
+Cut	Decupează
+Copy	Copiază
+Paste	Lipește
+All	Tot
+Home	Început
+End	Sfârșit
+Could not open that file	Fișierul nu a putut fi deschis
+Audacity can only save to this phone's storage or SD card	Audacity poate salva doar în memoria telefonului sau pe cardul SD
+Use "Choose a file" to share that one	Folosiți „Alege un fișier” pentru a-l partaja pe acela
+%d files could not be deleted	Nu s-au putut șterge %d fișiere
+Output folder	Dosar de ieșire
+Where should Audacity save your files?	Unde să salveze Audacity fișierele dumneavoastră?
+Projects and exports will go into the folder you choose, where other apps can see them. Without one they stay in a private folder of Audacity.\n\nYou can change this later in the Android options.	Proiectele și exporturile vor merge în dosarul ales, unde le pot vedea și alte aplicații. Fără un dosar, rămân într-un dosar privat al Audacity.\n\nPuteți schimba acest lucru mai târziu în opțiunile Android.
+Choose a folder…	Alegeți un dosar…
+Audacity will restart now to use the new folder.	Audacity va reporni acum pentru a folosi noul dosar.
+Shortcuts	Comenzi rapide
+Use shortcuts	Folosiți comenzile rapide
+Add a shortcut…	Adăugați o comandă rapidă…
+Press the first key of the shortcut: a volume key, for example.	Apăsați prima tastă a comenzii rapide: o tastă de volum, de exemplu.
+Use two keys together?	Folosiți două taste împreună?
+Pressing two keys together can also be a shortcut, for example both volume keys.	Apăsarea a două taste împreună poate fi, de asemenea, o comandă rapidă, de exemplu ambele taste de volum.
+Add a second key	Adăugați a doua tastă
+One key only	O singură tastă
+Press the second key.	Apăsați a doua tastă.
+Short press	Apăsare scurtă
+Long press	Apăsare lungă
+This key shows and hides the key bar. Choose another key.	Această tastă afișează și ascunde bara de taste. Alegeți altă tastă.
+That key cannot be used for a shortcut.	Această tastă nu poate fi folosită pentru o comandă rapidă.
+Press a different key.	Apăsați altă tastă.
+Change the action	Schimbați acțiunea
+Delete this shortcut	Ștergeți această comandă rapidă
+Search	Căutare
+Show or hide the key bar	Afișați sau ascundeți bara de taste
+Show or hide the on-screen keyboard	Afișați sau ascundeți tastatura de pe ecran
+Open the Android options	Deschideți opțiunile Android
+Switch between direct touch and the virtual mouse	Comutați între atingere directă și mouse virtual
+Audacity's list of actions is not ready yet. Try again in a moment.	Lista de acțiuni a Audacity nu este încă gata. Încercați din nou într-un moment.
+%s now does: %s	%s face acum: %s
+Android	Android

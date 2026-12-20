@@ -50,7 +50,7 @@ final class KeyBar {
         this.activity = activity;
         this.keys = keys;
         float d = activity.getResources().getDisplayMetrics().density;
-        height = (int) (44 * d);
+        height = (int) (56 * d);
 
         LinearLayout row = new LinearLayout(activity);
         for (int i = 0; i < MODIFIERS.length; i++) {
@@ -92,13 +92,15 @@ final class KeyBar {
         key(row, "Home", KeyEvent.KEYCODE_MOVE_HOME, 0);
         key(row, "End", KeyEvent.KEYCODE_MOVE_END, 0);
         key(row, "Esc", KeyEvent.KEYCODE_ESCAPE, 0);
-        button(row, "⌨", new Runnable() {
+        TextView keyboardButton = button(row, "⌨", new Runnable() {
             @Override
             public void run() {
                 toggleKeyboard();
             }
         });
-        button(row, "✕", hide);
+        keyboardButton.setContentDescription(Text.t("Show keyboard"));
+        TextView hideButton = button(row, "✕", hide);
+        hideButton.setContentDescription(Text.t("Hide key bar"));
 
         bar = new HorizontalScrollView(activity);
         bar.setBackgroundColor(0xff2b2b33);
@@ -196,6 +198,7 @@ final class KeyBar {
         view.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14);
         view.setGravity(Gravity.CENTER);
         view.setMinWidth((int) (48 * d));
+        view.setMinHeight((int) (48 * d));
         view.setPadding((int) (10 * d), 0, (int) (10 * d), 0);
         view.setBackground(shape(0xff4b4b55));
         view.setFocusable(false);    // the keys must go to Audacity

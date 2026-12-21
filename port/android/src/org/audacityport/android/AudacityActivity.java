@@ -197,6 +197,9 @@ public class AudacityActivity extends QtActivity {
     /** Read by the native code, so set before it starts. */
     private void setEnvironment() {
         try {
+            // Qt 6.11 can abort while creating the Android OpenGL surface if its
+            // accessibility bridge holds the surface deadlock protector.
+            Os.setenv("QT_ANDROID_DISABLE_ACCESSIBILITY", "1", true);
             // where Nyquist and its plug-ins are
             Os.setenv("AUDACITY_PATH", new File(getFilesDir(), "share/bin").getAbsolutePath(), true);
             setPhoneLanguage();

@@ -1,0 +1,110 @@
+Direct touch	直接タッチ
+Virtual mouse (trackpad)	仮想マウス（トラックパッド）
+Slow	遅い
+Normal	標準
+Fast	速い
+Landscape	横向き
+Rotate with the phone	端末に合わせて回転
+Portrait	縦向き
+Smaller	小さい
+Larger	大きい
+Largest	最大
+Follow the phone	端末の設定に従う
+Stay on	常に点灯
+Off	オフ
+On	オン
+Hidden	非表示
+Shown	表示
+None	なし
+Volume up	音量を上げる
+Volume down	音量を下げる
+Touch	タッチ
+Pointer speed	ポインターの速さ
+Pinch to zoom	ピンチでズーム
+Key bar	キーバー
+Button for the key bar	キーバーのボタン
+Orientation	画面の向き
+Interface size	画面表示のサイズ
+Screen	画面
+Language	言語
+Automatic	自動
+Automatic (the phone's language)	自動（端末の言語）
+Automatic (Android decides)	自動（Androidが決定）
+Sound output	音声出力
+Microphone	マイク
+Share…	共有…
+Share	共有
+Temporary files	一時ファイル
+File access…	ファイルへのアクセス…
+How the virtual mouse works	仮想マウスの使い方
+Exit Audacity	Audacityを終了
+Android options	Androidの設定
+Close	閉じる
+Back	戻る
+Cancel	キャンセル
+Last export: %s	前回の書き出し: %s
+Choose a file…	ファイルを選択…
+Exit Audacity and open it again to see the new size.	新しいサイズを反映するには、Audacityを終了して開き直してください。
+Exit Audacity and open it again to see the new language.	新しい言語を反映するには、Audacityを終了して開き直してください。
+Exit now	今すぐ終了
+Later	後で
+Press the button that should show and hide the key bar, such as a volume key.	キーバーを表示・非表示にするボタン（音量キーなど）を押してください。
+No button	ボタンなし
+While Audacity is open, %s now shows and hides the key bar and no longer does its usual job.	Audacityを開いている間、%sはキーバーの表示・非表示に使われ、通常の機能は働きません。
+How do you want to use the touchscreen?	タッチ画面をどのように使いますか？
+Virtual mouse: your finger moves a pointer, like a laptop trackpad.\nDirect touch: you tap things themselves.\n\nYou can change this with the Android button at the top.	仮想マウス：ノートパソコンのトラックパッドのように、指でポインターを動かします。\n直接タッチ：項目そのものをタップします。\n\n上部のAndroidボタンから変更できます。
+Virtual mouse	仮想マウス
+Delete all temporary files?	一時ファイルをすべて削除しますか？
+%s will be deleted: caches, logs, copies of files imported from cloud apps, and UNSAVED PROJECTS.\n\nWork you have not saved will be lost for good, including the project that is open now. Save it first if you want to keep it.\n\nAudacity will restart with an empty start screen.	%sが削除されます：キャッシュ、ログ、クラウドアプリから読み込んだファイルのコピー、そして未保存のプロジェクト。\n\n保存していない作業は、今開いているプロジェクトも含めて完全に失われます。残したい場合は先に保存してください。\n\nAudacityは空の開始画面で再起動します。
+Delete and restart	削除して再起動
+Move one finger to move the pointer.\nTap to click.\nHold still until it buzzes, then move, to drag or select.\nTap with two fingers to right-click.\nMove two fingers to scroll.\nPinch with two fingers to zoom.\n\nThe Android button always reacts to a direct tap.	指1本を動かすとポインターが動きます。\nタップでクリックします。\n振動するまで押さえたままにしてから動かすと、ドラッグや選択ができます。\n指2本のタップで右クリックします。\n指2本を動かすとスクロールします。\n指2本のピンチでズームします。\n\nAndroidボタンは常に直接タップに反応します。
+Phone speaker	端末のスピーカー
+Phone microphone	端末のマイク
+Wired headphones	有線ヘッドホン
+Wired headset	有線ヘッドセット
+Headset microphone	ヘッドセットのマイク
+▶ Play	▶ 再生
+■ Stop	■ 停止
+● Record	● 録音
+Undo	元に戻す
+Redo	やり直す
+Delete	削除
+Cut	切り取り
+Copy	コピー
+Paste	貼り付け
+All	すべて
+Home	先頭
+End	末尾
+Could not open that file	そのファイルを開けませんでした
+Audacity can only save to this phone's storage or SD card	Audacityが保存できるのは、この端末の本体ストレージかSDカードだけです
+Use "Choose a file" to share that one	そのファイルを共有するには「ファイルを選択」を使ってください
+%d files could not be deleted	%d個のファイルを削除できませんでした
+Output folder	出力フォルダー
+Where should Audacity save your files?	Audacityはファイルをどこに保存しますか？
+Projects and exports will go into the folder you choose, where other apps can see them. Without one they stay in a private folder of Audacity.\n\nYou can change this later in the Android options.	プロジェクトとエクスポートは、選んだフォルダーに保存されます。他のアプリからも見られます。選ばない場合は、Audacity専用の非公開フォルダーに保存されます。\n\nあとからAndroidオプションで変更できます。
+Choose a folder…	フォルダーを選ぶ…
+Audacity will restart now to use the new folder.	新しいフォルダーを使うため、Audacityを今から再起動します。
+Shortcuts	ショートカット
+Use shortcuts	ショートカットを使う
+Add a shortcut…	ショートカットを追加…
+Press the first key of the shortcut: a volume key, for example.	ショートカットの最初のキーを押してください（音量キーなど）。
+Use two keys together?	2つのキーを同時に使いますか？
+Pressing two keys together can also be a shortcut, for example both volume keys.	2つのキーを同時に押すこともショートカットにできます（音量キーの両方など）。
+Add a second key	2つ目のキーを追加
+One key only	1つのキーのみ
+Press the second key.	2つ目のキーを押してください。
+Short press	短押し
+Long press	長押し
+This key shows and hides the key bar. Choose another key.	このキーはキーバーの表示と非表示に使われています。別のキーを選んでください。
+That key cannot be used for a shortcut.	そのキーはショートカットに使えません。
+Press a different key.	別のキーを押してください。
+Change the action	操作を変更
+Delete this shortcut	このショートカットを削除
+Search	検索
+Show or hide the key bar	キーバーの表示／非表示
+Show or hide the on-screen keyboard	画面キーボードの表示／非表示
+Open the Android options	Androidオプションを開く
+Switch between direct touch and the virtual mouse	直接タッチと仮想マウスを切り替える
+Audacity's list of actions is not ready yet. Try again in a moment.	Audacityの操作リストはまだ準備できていません。しばらくしてからもう一度お試しください。
+%s now does: %s	%s の動作: %s
+Android	Android

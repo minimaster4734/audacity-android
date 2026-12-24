@@ -1,0 +1,110 @@
+Direct touch	Direkte berøring
+Virtual mouse (trackpad)	Virtuel mus (pegefelt)
+Slow	Langsom
+Normal	Normal
+Fast	Hurtig
+Landscape	Liggende
+Rotate with the phone	Roter med telefonen
+Portrait	Stående
+Smaller	Mindre
+Larger	Større
+Largest	Størst
+Follow the phone	Følg telefonen
+Stay on	Altid tændt
+Off	Fra
+On	Til
+Hidden	Skjult
+Shown	Vist
+None	Ingen
+Volume up	Lydstyrke op
+Volume down	Lydstyrke ned
+Touch	Berøring
+Pointer speed	Markørens hastighed
+Pinch to zoom	Knib for at zoome
+Key bar	Tastelinje
+Button for the key bar	Knap til tastelinjen
+Orientation	Retning
+Interface size	Brugerfladens størrelse
+Screen	Skærm
+Language	Sprog
+Automatic	Automatisk
+Automatic (the phone's language)	Automatisk (telefonens sprog)
+Automatic (Android decides)	Automatisk (Android bestemmer)
+Sound output	Lydudgang
+Microphone	Mikrofon
+Share…	Del…
+Share	Del
+Temporary files	Midlertidige filer
+File access…	Filadgang…
+How the virtual mouse works	Sådan virker den virtuelle mus
+Exit Audacity	Afslut Audacity
+Android options	Android-indstillinger
+Close	Luk
+Back	Tilbage
+Cancel	Annuller
+Last export: %s	Seneste eksport: %s
+Choose a file…	Vælg en fil…
+Exit Audacity and open it again to see the new size.	Afslut Audacity, og åbn det igen for at se den nye størrelse.
+Exit Audacity and open it again to see the new language.	Afslut Audacity, og åbn det igen for at se det nye sprog.
+Exit now	Afslut nu
+Later	Senere
+Press the button that should show and hide the key bar, such as a volume key.	Tryk på den knap, der skal vise og skjule tastelinjen, f.eks. en lydstyrkeknap.
+No button	Ingen knap
+While Audacity is open, %s now shows and hides the key bar and no longer does its usual job.	Mens Audacity er åbent, viser og skjuler %s nu tastelinjen og udfører ikke længere sin sædvanlige funktion.
+How do you want to use the touchscreen?	Hvordan vil du bruge berøringsskærmen?
+Virtual mouse: your finger moves a pointer, like a laptop trackpad.\nDirect touch: you tap things themselves.\n\nYou can change this with the Android button at the top.	Virtuel mus: din finger flytter en markør, som på en bærbar computers pegefelt.\nDirekte berøring: du trykker på selve tingene.\n\nDu kan ændre dette med Android-knappen øverst.
+Virtual mouse	Virtuel mus
+Delete all temporary files?	Slet alle midlertidige filer?
+%s will be deleted: caches, logs, copies of files imported from cloud apps, and UNSAVED PROJECTS.\n\nWork you have not saved will be lost for good, including the project that is open now. Save it first if you want to keep it.\n\nAudacity will restart with an empty start screen.	%s slettes: cache, logfiler, kopier af filer importeret fra cloud-apps og IKKE-GEMTE PROJEKTER.\n\nArbejde, du ikke har gemt, går tabt for altid, også det projekt, der er åbent nu. Gem det først, hvis du vil beholde det.\n\nAudacity genstarter med en tom startskærm.
+Delete and restart	Slet og genstart
+Move one finger to move the pointer.\nTap to click.\nHold still until it buzzes, then move, to drag or select.\nTap with two fingers to right-click.\nMove two fingers to scroll.\nPinch with two fingers to zoom.\n\nThe Android button always reacts to a direct tap.	Bevæg én finger for at flytte markøren.\nTryk for at klikke.\nHold stille, til det vibrerer, og flyt så, for at trække eller markere.\nTryk med to fingre for at højreklikke.\nBevæg to fingre for at rulle.\nKnib med to fingre for at zoome.\n\nAndroid-knappen reagerer altid på et direkte tryk.
+Phone speaker	Telefonens højttaler
+Phone microphone	Telefonens mikrofon
+Wired headphones	Hovedtelefoner med ledning
+Wired headset	Headset med ledning
+Headset microphone	Headsettets mikrofon
+▶ Play	▶ Afspil
+■ Stop	■ Stop
+● Record	● Optag
+Undo	Fortryd
+Redo	Gentag
+Delete	Slet
+Cut	Klip
+Copy	Kopiér
+Paste	Indsæt
+All	Alt
+Home	Start
+End	Slut
+Could not open that file	Filen kunne ikke åbnes
+Audacity can only save to this phone's storage or SD card	Audacity kan kun gemme på telefonens lager eller SD-kort
+Use "Choose a file" to share that one	Brug »Vælg en fil« til at dele den
+%d files could not be deleted	%d filer kunne ikke slettes
+Output folder	Outputmappe
+Where should Audacity save your files?	Hvor skal Audacity gemme dine filer?
+Projects and exports will go into the folder you choose, where other apps can see them. Without one they stay in a private folder of Audacity.\n\nYou can change this later in the Android options.	Projekter og eksporter kommer i den mappe, du vælger, hvor andre apps kan se dem. Uden en mappe bliver de i en privat mappe hos Audacity.\n\nDu kan ændre det senere i Android-indstillingerne.
+Choose a folder…	Vælg en mappe…
+Audacity will restart now to use the new folder.	Audacity genstarter nu for at bruge den nye mappe.
+Shortcuts	Genveje
+Use shortcuts	Brug genveje
+Add a shortcut…	Tilføj en genvej…
+Press the first key of the shortcut: a volume key, for example.	Tryk på genvejens første tast, for eksempel en lydstyrketast.
+Use two keys together?	Bruge to taster sammen?
+Pressing two keys together can also be a shortcut, for example both volume keys.	At trykke på to taster samtidig kan også være en genvej, for eksempel begge lydstyrketaster.
+Add a second key	Tilføj en anden tast
+One key only	Kun én tast
+Press the second key.	Tryk på den anden tast.
+Short press	Kort tryk
+Long press	Langt tryk
+This key shows and hides the key bar. Choose another key.	Denne tast viser og skjuler tastlinjen. Vælg en anden tast.
+That key cannot be used for a shortcut.	Den tast kan ikke bruges til en genvej.
+Press a different key.	Tryk på en anden tast.
+Change the action	Skift handlingen
+Delete this shortcut	Slet denne genvej
+Search	Søg
+Show or hide the key bar	Vis eller skjul tastlinjen
+Show or hide the on-screen keyboard	Vis eller skjul skærmtastaturet
+Open the Android options	Åbn Android-indstillingerne
+Switch between direct touch and the virtual mouse	Skift mellem direkte berøring og virtuel mus
+Audacity's list of actions is not ready yet. Try again in a moment.	Audacitys liste over handlinger er ikke klar endnu. Prøv igen om lidt.
+%s now does: %s	%s gør nu: %s
+Android	Android

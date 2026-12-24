@@ -1,0 +1,110 @@
+Direct touch	Sentuhan langsung
+Virtual mouse (trackpad)	Mouse virtual (trackpad)
+Slow	Lambat
+Normal	Normal
+Fast	Cepat
+Landscape	Lanskap
+Rotate with the phone	Ikut putaran ponsel
+Portrait	Potret
+Smaller	Lebih kecil
+Larger	Lebih besar
+Largest	Terbesar
+Follow the phone	Ikuti ponsel
+Stay on	Tetap menyala
+Off	Mati
+On	Aktif
+Hidden	Tersembunyi
+Shown	Ditampilkan
+None	Tidak ada
+Volume up	Volume naik
+Volume down	Volume turun
+Touch	Sentuh
+Pointer speed	Kecepatan penunjuk
+Pinch to zoom	Cubit untuk zoom
+Key bar	Bilah tombol
+Button for the key bar	Tombol untuk bilah tombol
+Orientation	Orientasi
+Interface size	Ukuran antarmuka
+Screen	Layar
+Language	Bahasa
+Automatic	Otomatis
+Automatic (the phone's language)	Otomatis (bahasa ponsel)
+Automatic (Android decides)	Otomatis (ditentukan Android)
+Sound output	Keluaran suara
+Microphone	Mikrofon
+Share…	Bagikan…
+Share	Bagikan
+Temporary files	File sementara
+File access…	Akses file…
+How the virtual mouse works	Cara kerja mouse virtual
+Exit Audacity	Keluar dari Audacity
+Android options	Opsi Android
+Close	Tutup
+Back	Kembali
+Cancel	Batal
+Last export: %s	Ekspor terakhir: %s
+Choose a file…	Pilih file…
+Exit Audacity and open it again to see the new size.	Keluar dari Audacity lalu buka lagi untuk melihat ukuran baru.
+Exit Audacity and open it again to see the new language.	Keluar dari Audacity lalu buka lagi untuk melihat bahasa baru.
+Exit now	Keluar sekarang
+Later	Nanti
+Press the button that should show and hide the key bar, such as a volume key.	Tekan tombol yang akan menampilkan dan menyembunyikan bilah tombol, misalnya tombol volume.
+No button	Tanpa tombol
+While Audacity is open, %s now shows and hides the key bar and no longer does its usual job.	Selama Audacity terbuka, %s kini menampilkan dan menyembunyikan bilah tombol dan tidak lagi menjalankan fungsi biasanya.
+How do you want to use the touchscreen?	Bagaimana Anda ingin memakai layar sentuh?
+Virtual mouse: your finger moves a pointer, like a laptop trackpad.\nDirect touch: you tap things themselves.\n\nYou can change this with the Android button at the top.	Mouse virtual: jari Anda menggerakkan penunjuk, seperti trackpad laptop.\nSentuhan langsung: Anda mengetuk bendanya langsung.\n\nAnda dapat mengubahnya dengan tombol Android di atas.
+Virtual mouse	Mouse virtual
+Delete all temporary files?	Hapus semua file sementara?
+%s will be deleted: caches, logs, copies of files imported from cloud apps, and UNSAVED PROJECTS.\n\nWork you have not saved will be lost for good, including the project that is open now. Save it first if you want to keep it.\n\nAudacity will restart with an empty start screen.	%s akan dihapus: cache, log, salinan file yang diimpor dari aplikasi cloud, dan PROYEK YANG BELUM DISIMPAN.\n\nPekerjaan yang belum disimpan akan hilang selamanya, termasuk proyek yang sedang terbuka. Simpan dulu jika ingin mempertahankannya.\n\nAudacity akan dimulai ulang dengan layar awal kosong.
+Delete and restart	Hapus dan mulai ulang
+Move one finger to move the pointer.\nTap to click.\nHold still until it buzzes, then move, to drag or select.\nTap with two fingers to right-click.\nMove two fingers to scroll.\nPinch with two fingers to zoom.\n\nThe Android button always reacts to a direct tap.	Gerakkan satu jari untuk menggerakkan penunjuk.\nKetuk untuk klik.\nTahan diam sampai bergetar, lalu gerakkan, untuk menyeret atau memilih.\nKetuk dengan dua jari untuk klik kanan.\nGerakkan dua jari untuk menggulir.\nCubit dengan dua jari untuk zoom.\n\nTombol Android selalu merespons ketukan langsung.
+Phone speaker	Speaker ponsel
+Phone microphone	Mikrofon ponsel
+Wired headphones	Headphone berkabel
+Wired headset	Headset berkabel
+Headset microphone	Mikrofon headset
+▶ Play	▶ Putar
+■ Stop	■ Berhenti
+● Record	● Rekam
+Undo	Urungkan
+Redo	Ulangi
+Delete	Hapus
+Cut	Potong
+Copy	Salin
+Paste	Tempel
+All	Semua
+Home	Awal
+End	Akhir
+Could not open that file	Tidak dapat membuka file itu
+Audacity can only save to this phone's storage or SD card	Audacity hanya dapat menyimpan ke penyimpanan ponsel atau kartu SD
+Use "Choose a file" to share that one	Gunakan "Pilih file" untuk membagikan yang itu
+%d files could not be deleted	%d file tidak dapat dihapus
+Output folder	Folder keluaran
+Where should Audacity save your files?	Di mana Audacity harus menyimpan file Anda?
+Projects and exports will go into the folder you choose, where other apps can see them. Without one they stay in a private folder of Audacity.\n\nYou can change this later in the Android options.	Proyek dan ekspor akan masuk ke folder yang Anda pilih, yang dapat dilihat aplikasi lain. Tanpa folder, hasilnya tetap di folder pribadi Audacity.\n\nAnda dapat mengubahnya nanti di opsi Android.
+Choose a folder…	Pilih folder…
+Audacity will restart now to use the new folder.	Audacity akan dimulai ulang sekarang untuk memakai folder baru.
+Shortcuts	Pintasan
+Use shortcuts	Gunakan pintasan
+Add a shortcut…	Tambah pintasan…
+Press the first key of the shortcut: a volume key, for example.	Tekan tombol pertama pintasan, misalnya tombol volume.
+Use two keys together?	Gunakan dua tombol bersamaan?
+Pressing two keys together can also be a shortcut, for example both volume keys.	Menekan dua tombol sekaligus juga bisa menjadi pintasan, misalnya kedua tombol volume.
+Add a second key	Tambah tombol kedua
+One key only	Satu tombol saja
+Press the second key.	Tekan tombol kedua.
+Short press	Tekan singkat
+Long press	Tekan lama
+This key shows and hides the key bar. Choose another key.	Tombol ini menampilkan dan menyembunyikan bilah tombol. Pilih tombol lain.
+That key cannot be used for a shortcut.	Tombol itu tidak dapat dipakai untuk pintasan.
+Press a different key.	Tekan tombol yang berbeda.
+Change the action	Ubah tindakan
+Delete this shortcut	Hapus pintasan ini
+Search	Cari
+Show or hide the key bar	Tampilkan atau sembunyikan bilah tombol
+Show or hide the on-screen keyboard	Tampilkan atau sembunyikan keyboard di layar
+Open the Android options	Buka opsi Android
+Switch between direct touch and the virtual mouse	Beralih antara sentuhan langsung dan mouse virtual
+Audacity's list of actions is not ready yet. Try again in a moment.	Daftar tindakan Audacity belum siap. Coba lagi sebentar lagi.
+%s now does: %s	%s sekarang melakukan: %s
+Android	Android

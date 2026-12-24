@@ -1,0 +1,216 @@
+diff --git a/src/android/jar/src/org/qtproject/qt/android/ExtractStyle.java b/src/android/jar/src/org/qtproject/qt/android/ExtractStyle.java
+index 0d7f91c5..9bc7a476 100644
+--- a/src/android/jar/src/org/qtproject/qt/android/ExtractStyle.java
++++ b/src/android/jar/src/org/qtproject/qt/android/ExtractStyle.java
+@@ -50,8 +50,6 @@ import java.io.FileOutputStream;
+ import java.io.IOException;
+ import java.io.OutputStreamWriter;
+ import java.lang.reflect.Field;
+-import java.nio.file.Files;
+-import java.nio.file.Paths;
+ import java.util.ArrayList;
+ import java.util.Arrays;
+ import java.util.HashMap;
+@@ -1803,7 +1801,7 @@ class ExtractStyle {
+         private int m_indentLevel = 0;
+ 
+         SimpleJsonWriter(String filePath) throws IOException {
+-            m_writer = new OutputStreamWriter(Files.newOutputStream(Paths.get(filePath)));
++            m_writer = new OutputStreamWriter(new FileOutputStream(filePath));
+         }
+ 
+         void close() throws IOException {
+diff --git a/src/android/jar/src/org/qtproject/qt/android/QtTextureView.java b/src/android/jar/src/org/qtproject/qt/android/QtTextureView.java
+index 60b295a3..94a8ec9b 100644
+--- a/src/android/jar/src/org/qtproject/qt/android/QtTextureView.java
++++ b/src/android/jar/src/org/qtproject/qt/android/QtTextureView.java
+@@ -7,6 +7,7 @@ package org.qtproject.qt.android;
+ import android.annotation.SuppressLint;
+ import android.content.Context;
+ import android.graphics.SurfaceTexture;
++import android.os.Build;
+ import android.view.Surface;
+ import android.view.TextureView;
+ 
+@@ -25,7 +26,14 @@ class QtTextureView extends TextureView implements TextureView.SurfaceTextureLis
+         m_surfaceCallback = surfaceCallback;
+         setSurfaceTextureListener(this);
+         setOpaque(isOpaque);
+-        setSurfaceTexture(new SurfaceTexture(false));
++        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
++            setSurfaceTexture(new SurfaceTexture(false));
++        } else {
++            // TextureView wants a detached texture; no detached constructor before API 26
++            SurfaceTexture texture = new SurfaceTexture(0);
++            texture.detachFromGLContext();
++            setSurfaceTexture(texture);
++        }
+     }
+ 
+     @Override
+diff --git a/src/android/jar/src/org/qtproject/qt/android/QtWindow.java b/src/android/jar/src/org/qtproject/qt/android/QtWindow.java
+index c63cd1a7..fa37f7e4 100644
+--- a/src/android/jar/src/org/qtproject/qt/android/QtWindow.java
++++ b/src/android/jar/src/org/qtproject/qt/android/QtWindow.java
+@@ -9,6 +9,7 @@ import android.app.Activity;
+ import android.content.Context;
+ import android.content.res.TypedArray;
+ import android.graphics.Insets;
++import android.graphics.Rect;
+ 
+ import android.view.DisplayCutout;
+ import android.view.GestureDetector;
+@@ -38,7 +39,8 @@ class QtWindow extends QtLayout implements QtSurfaceInterface {
+     private int m_actionBarHeight = -1;
+ 
+     private static native void setSurface(int windowId, Surface surface);
+-    private static native void safeAreaMarginsChanged(Insets insets, int id);
++    private static native void safeAreaMarginsChanged(int left, int top, int right, int bottom,
++                                                      int id);
+     static native void windowFocusChanged(boolean hasFocus, int id);
+     static native void updateWindows();
+ 
+@@ -150,11 +152,13 @@ class QtWindow extends QtLayout implements QtSurfaceInterface {
+     }
+ 
+     @SuppressWarnings("deprecation")
+-    Insets getSafeInsets(View view, WindowInsets insets)
++    // A Rect, as android.graphics.Insets only exists from API 29
++    Rect getSafeInsets(View view, WindowInsets insets)
+     {
+         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+             int types = WindowInsets.Type.displayCutout() | WindowInsets.Type.systemBars();
+-            return insets.getInsets(types);
++            Insets safe = insets.getInsets(types);
++            return new Rect(safe.left, safe.top, safe.right, safe.bottom);
+         }
+ 
+         // Android R and older
+@@ -165,12 +169,14 @@ class QtWindow extends QtLayout implements QtSurfaceInterface {
+ 
+         // Android 9 and 10 emulators don't seem to be able
+         // to handle this, but let's have the logic here anyway
+-        DisplayCutout cutout = insets.getDisplayCutout();
+-        if (cutout != null) {
+-            left = Math.max(left, cutout.getSafeInsetLeft());
+-            top = Math.max(top, cutout.getSafeInsetTop());
+-            right = Math.max(right, cutout.getSafeInsetRight());
+-            bottom = Math.max(bottom, cutout.getSafeInsetBottom());
++        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
++            DisplayCutout cutout = insets.getDisplayCutout();
++            if (cutout != null) {
++                left = Math.max(left, cutout.getSafeInsetLeft());
++                top = Math.max(top, cutout.getSafeInsetTop());
++                right = Math.max(right, cutout.getSafeInsetRight());
++                bottom = Math.max(bottom, cutout.getSafeInsetBottom());
++            }
+         }
+ 
+         // If a theme supports an action bar, sometimes it even if it's hidden
+@@ -184,7 +190,7 @@ class QtWindow extends QtLayout implements QtSurfaceInterface {
+                 top = topWithoutActionBar;
+         }
+ 
+-        return Insets.of(left, top, right, bottom);
++        return new Rect(left, top, right, bottom);
+     }
+ 
+     private void reportSafeAreaMargins(WindowInsets insets, int id)
+@@ -208,13 +214,13 @@ class QtWindow extends QtLayout implements QtSurfaceInterface {
+         int bottomOffset = (rootY + rootView.getHeight()) - (windowY + getHeight());
+ 
+         // Find the remaining minimum safe margins
+-        Insets safeInsets = getSafeInsets(rootView, insets);
++        Rect safeInsets = getSafeInsets(rootView, insets);
+         int left = Math.max(0, Math.min(safeInsets.left, safeInsets.left - leftOffset));
+         int top = Math.max(0, Math.min(safeInsets.top, safeInsets.top - topOffset));
+         int right = Math.max(0, Math.min(safeInsets.right, safeInsets.right - rightOffset));
+         int bottom = Math.max(0, Math.min(safeInsets.bottom, safeInsets.bottom - bottomOffset));
+ 
+-        safeAreaMarginsChanged(Insets.of(left, top, right, bottom), id);
++        safeAreaMarginsChanged(left, top, right, bottom, id);
+     }
+ 
+     private int actionBarHeight()
+diff --git a/src/corelib/global/qlogging.cpp b/src/corelib/global/qlogging.cpp
+index 8021af7e..3e355a96 100644
+--- a/src/corelib/global/qlogging.cpp
++++ b/src/corelib/global/qlogging.cpp
+@@ -204,11 +204,18 @@ static bool isFatal(QtMsgType msgType)
+     return false;
+ }
+ 
++#if defined(Q_OS_ANDROID) && __ANDROID_API__ < 26
++#include <sys/prctl.h>
++#endif
+ #if defined(Q_OS_LINUX) || defined(Q_OS_DARWIN) || defined(Q_OS_FREEBSD) || defined(Q_OS_NETBSD)
+ static bool qt_append_thread_name_to(QString &message)
+ {
+     std::array<char, 16> name{};
++#if defined(Q_OS_ANDROID) && __ANDROID_API__ < 26
++    if (prctl(PR_GET_NAME, name.data()) == 0) {     // pthread_getname_np is Android 8+
++#else
+     if (pthread_getname_np(pthread_self(), name.data(), name.size()) == 0) {
++#endif
+         QUtf8StringView threadName(name.data());
+         if (!threadName.isEmpty()) {
+             message.append(threadName);
+diff --git a/src/plugins/platforms/android/qandroidplatformwindow.cpp b/src/plugins/platforms/android/qandroidplatformwindow.cpp
+index 7ba82ef7..f4151ae4 100644
+--- a/src/plugins/platforms/android/qandroidplatformwindow.cpp
++++ b/src/plugins/platforms/android/qandroidplatformwindow.cpp
+@@ -389,7 +389,8 @@ void QAndroidPlatformWindow::windowFocusChanged(JNIEnv *env, jobject object,
+ }
+ 
+ void QAndroidPlatformWindow::safeAreaMarginsChanged(JNIEnv *env, jobject object,
+-                                                    QtJniTypes::Insets insets, jint id)
++                                                    jint left, jint top, jint right,
++                                                    jint bottom, jint id)
+ {
+     Q_UNUSED(env)
+     Q_UNUSED(object)
+@@ -397,9 +398,6 @@ void QAndroidPlatformWindow::safeAreaMarginsChanged(JNIEnv *env, jobject object,
+     if (!qGuiApp)
+         return;
+ 
+-    if (!insets.isValid())
+-        return;
+-
+     QAndroidPlatformWindow *pWindow = nullptr;
+     for (QWindow *window : qGuiApp->allWindows()) {
+         if (!window->handle())
+@@ -414,11 +412,7 @@ void QAndroidPlatformWindow::safeAreaMarginsChanged(JNIEnv *env, jobject object,
+     if (!pWindow)
+         return;
+ 
+-    QMargins safeMargins = QMargins(
+-                insets.getField<int>("left"),
+-                insets.getField<int>("top"),
+-                insets.getField<int>("right"),
+-                insets.getField<int>("bottom"));
++    const QMargins safeMargins(left, top, right, bottom);
+ 
+     if (safeMargins != pWindow->safeAreaMargins()) {
+         pWindow->setSafeAreaMargins(safeMargins);
+diff --git a/src/plugins/platforms/android/qandroidplatformwindow.h b/src/plugins/platforms/android/qandroidplatformwindow.h
+index a5c0af76..baa12eba 100644
+--- a/src/plugins/platforms/android/qandroidplatformwindow.h
++++ b/src/plugins/platforms/android/qandroidplatformwindow.h
+@@ -21,7 +21,6 @@ QT_BEGIN_NAMESPACE
+ Q_DECLARE_LOGGING_CATEGORY(lcQpaWindow)
+ Q_DECLARE_JNI_CLASS(QtWindow, "org/qtproject/qt/android/QtWindow")
+ Q_DECLARE_JNI_CLASS(Surface, "android/view/Surface")
+-Q_DECLARE_JNI_CLASS(Insets, "android/graphics/Insets")
+ 
+ class QAndroidPlatformScreen;
+ 
+@@ -110,7 +109,8 @@ private:
+     Q_DECLARE_JNI_NATIVE_METHOD_IN_CURRENT_SCOPE(setSurface)
+     static void windowFocusChanged(JNIEnv *env, jobject object, jboolean focus, jint windowId);
+     Q_DECLARE_JNI_NATIVE_METHOD_IN_CURRENT_SCOPE(windowFocusChanged)
+-    static void safeAreaMarginsChanged(JNIEnv *env, jobject obj, QtJniTypes::Insets insets, jint  id);
++    static void safeAreaMarginsChanged(JNIEnv *env, jobject obj, jint left, jint top,
++                                       jint right, jint bottom, jint id);
+     Q_DECLARE_JNI_NATIVE_METHOD_IN_CURRENT_SCOPE(safeAreaMarginsChanged)
+ 
+     [[nodiscard]] QMutexLocker<QMutex> destructionGuard();

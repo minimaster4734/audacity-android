@@ -1,0 +1,110 @@
+Direct touch	直接触摸
+Virtual mouse (trackpad)	虚拟鼠标（触控板）
+Slow	慢
+Normal	正常
+Fast	快
+Landscape	横屏
+Rotate with the phone	随手机旋转
+Portrait	竖屏
+Smaller	较小
+Larger	较大
+Largest	最大
+Follow the phone	跟随手机
+Stay on	保持常亮
+Off	关闭
+On	开启
+Hidden	隐藏
+Shown	显示
+None	无
+Volume up	音量加
+Volume down	音量减
+Touch	触摸
+Pointer speed	指针速度
+Pinch to zoom	双指缩放
+Key bar	按键栏
+Button for the key bar	按键栏按钮
+Orientation	屏幕方向
+Interface size	界面大小
+Screen	屏幕
+Language	语言
+Automatic	自动
+Automatic (the phone's language)	自动（手机语言）
+Automatic (Android decides)	自动（由 Android 决定）
+Sound output	声音输出
+Microphone	麦克风
+Share…	分享…
+Share	分享
+Temporary files	临时文件
+File access…	文件访问权限…
+How the virtual mouse works	虚拟鼠标使用方法
+Exit Audacity	退出 Audacity
+Android options	Android 选项
+Close	关闭
+Back	返回
+Cancel	取消
+Last export: %s	上次导出：%s
+Choose a file…	选择文件…
+Exit Audacity and open it again to see the new size.	退出 Audacity 后重新打开，即可看到新的大小。
+Exit Audacity and open it again to see the new language.	退出 Audacity 后重新打开，即可看到新的语言。
+Exit now	立即退出
+Later	稍后
+Press the button that should show and hide the key bar, such as a volume key.	请按下用来显示和隐藏按键栏的按钮，例如音量键。
+No button	不使用按钮
+While Audacity is open, %s now shows and hides the key bar and no longer does its usual job.	Audacity 打开期间，%s 用于显示和隐藏按键栏，不再执行原有功能。
+How do you want to use the touchscreen?	您想如何使用触摸屏？
+Virtual mouse: your finger moves a pointer, like a laptop trackpad.\nDirect touch: you tap things themselves.\n\nYou can change this with the Android button at the top.	虚拟鼠标：手指移动指针，就像笔记本电脑的触控板。\n直接触摸：直接点按界面上的内容。\n\n可以用顶部的 Android 按钮更改。
+Virtual mouse	虚拟鼠标
+Delete all temporary files?	删除所有临时文件？
+%s will be deleted: caches, logs, copies of files imported from cloud apps, and UNSAVED PROJECTS.\n\nWork you have not saved will be lost for good, including the project that is open now. Save it first if you want to keep it.\n\nAudacity will restart with an empty start screen.	将删除 %s：缓存、日志、从云应用导入的文件副本，以及未保存的项目。\n\n未保存的工作将永久丢失，包括当前打开的项目。如需保留，请先保存。\n\nAudacity 将以空白的起始界面重新启动。
+Delete and restart	删除并重启
+Move one finger to move the pointer.\nTap to click.\nHold still until it buzzes, then move, to drag or select.\nTap with two fingers to right-click.\nMove two fingers to scroll.\nPinch with two fingers to zoom.\n\nThe Android button always reacts to a direct tap.	移动一根手指来移动指针。\n轻点即单击。\n按住不动直到振动，然后移动，即可拖动或选择。\n双指轻点为右键单击。\n双指移动可滚动。\n双指捏合可缩放。\n\nAndroid 按钮始终响应直接点按。
+Phone speaker	手机扬声器
+Phone microphone	手机麦克风
+Wired headphones	有线耳机
+Wired headset	有线耳麦
+Headset microphone	耳麦麦克风
+▶ Play	▶ 播放
+■ Stop	■ 停止
+● Record	● 录音
+Undo	撤销
+Redo	重做
+Delete	删除
+Cut	剪切
+Copy	复制
+Paste	粘贴
+All	全部
+Home	开头
+End	结尾
+Could not open that file	无法打开该文件
+Audacity can only save to this phone's storage or SD card	Audacity 只能保存到本机存储或 SD 卡
+Use "Choose a file" to share that one	要分享该文件，请使用“选择文件”
+%d files could not be deleted	有 %d 个文件无法删除
+Output folder	输出文件夹
+Where should Audacity save your files?	Audacity 应将您的文件保存到哪里？
+Projects and exports will go into the folder you choose, where other apps can see them. Without one they stay in a private folder of Audacity.\n\nYou can change this later in the Android options.	项目和导出文件将保存到您选择的文件夹，其他应用也能看到。不选择时，它们保存在 Audacity 的私有文件夹中。\n\n您以后可以在 Android 选项中更改。
+Choose a folder…	选择文件夹…
+Audacity will restart now to use the new folder.	Audacity 现在将重新启动以使用新文件夹。
+Shortcuts	快捷键
+Use shortcuts	使用快捷键
+Add a shortcut…	添加快捷键…
+Press the first key of the shortcut: a volume key, for example.	请按下快捷键的第一个按键，例如音量键。
+Use two keys together?	同时使用两个按键？
+Pressing two keys together can also be a shortcut, for example both volume keys.	同时按下两个按键也可以作为快捷键，例如同时按两个音量键。
+Add a second key	添加第二个按键
+One key only	仅一个按键
+Press the second key.	请按下第二个按键。
+Short press	短按
+Long press	长按
+This key shows and hides the key bar. Choose another key.	此按键用于显示和隐藏按键栏。请选择其他按键。
+That key cannot be used for a shortcut.	该按键不能用作快捷键。
+Press a different key.	请按另一个按键。
+Change the action	更改操作
+Delete this shortcut	删除此快捷键
+Search	搜索
+Show or hide the key bar	显示或隐藏按键栏
+Show or hide the on-screen keyboard	显示或隐藏屏幕键盘
+Open the Android options	打开 Android 选项
+Switch between direct touch and the virtual mouse	在直接触摸和虚拟鼠标之间切换
+Audacity's list of actions is not ready yet. Try again in a moment.	Audacity 的操作列表尚未就绪。请稍后再试。
+%s now does: %s	%s 现在执行：%s
+Android	Android

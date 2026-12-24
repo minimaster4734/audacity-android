@@ -1,0 +1,110 @@
+Direct touch	Ուղիղ հպում
+Virtual mouse (trackpad)	Վիրտուալ մկնիկ (հպահարթակ)
+Slow	Դանդաղ
+Normal	Սովորական
+Fast	Արագ
+Landscape	Հորիզոնական
+Rotate with the phone	Պտտել հեռախոսի հետ
+Portrait	Ուղղահայաց
+Smaller	Ավելի փոքր
+Larger	Ավելի մեծ
+Largest	Ամենամեծ
+Follow the phone	Ըստ հեռախոսի
+Stay on	Միշտ միացված
+Off	Անջատված
+On	Միացված
+Hidden	Թաքցված
+Shown	Ցուցադրված
+None	Ոչ մեկը
+Volume up	Ձայնը բարձրացնել
+Volume down	Ձայնը իջեցնել
+Touch	Հպում
+Pointer speed	Ցուցիչի արագություն
+Pinch to zoom	Մասշտաբ՝ կծկելով
+Key bar	Ստեղների վահանակ
+Button for the key bar	Ստեղների վահանակի կոճակ
+Orientation	Կողմնորոշում
+Interface size	Միջերեսի չափ
+Screen	Էկրան
+Language	Լեզու
+Automatic	Ինքնաշխատ
+Automatic (the phone's language)	Ինքնաշխատ (հեռախոսի լեզուն)
+Automatic (Android decides)	Ինքնաշխատ (որոշում է Android-ը)
+Sound output	Ձայնի ելք
+Microphone	Խոսափող
+Share…	Համօգտագործել…
+Share	Համօգտագործել
+Temporary files	Ժամանակավոր ֆայլեր
+File access…	Մուտք դեպի ֆայլեր…
+How the virtual mouse works	Ինչպես է աշխատում վիրտուալ մկնիկը
+Exit Audacity	Դուրս գալ Audacity-ից
+Android options	Android-ի ընտրանքներ
+Close	Փակել
+Back	Հետ
+Cancel	Չեղարկել
+Last export: %s	Վերջին արտահանումը՝ %s
+Choose a file…	Ընտրել ֆայլ…
+Exit Audacity and open it again to see the new size.	Նոր չափը տեսնելու համար փակեք Audacity-ն և նորից բացեք։
+Exit Audacity and open it again to see the new language.	Նոր լեզուն տեսնելու համար փակեք Audacity-ն և նորից բացեք։
+Exit now	Դուրս գալ հիմա
+Later	Ավելի ուշ
+Press the button that should show and hide the key bar, such as a volume key.	Սեղմեք այն կոճակը, որը պետք է ցուցադրի և թաքցնի ստեղների վահանակը, օրինակ՝ ձայնի կոճակը։
+No button	Առանց կոճակի
+While Audacity is open, %s now shows and hides the key bar and no longer does its usual job.	Քանի դեռ Audacity-ն բաց է, %s-ն այժմ ցուցադրում և թաքցնում է ստեղների վահանակը և այլևս չի կատարում իր սովորական գործը։
+How do you want to use the touchscreen?	Ինչպե՞ս եք ուզում օգտագործել հպէկրանը։
+Virtual mouse: your finger moves a pointer, like a laptop trackpad.\nDirect touch: you tap things themselves.\n\nYou can change this with the Android button at the top.	Վիրտուալ մկնիկ՝ մատը շարժում է ցուցիչը, ինչպես նոութբուքի հպահարթակին։\nՈւղիղ հպում՝ հպում եք հենց տարրերին։\n\nԿարող եք փոխել վերևի Android կոճակով։
+Virtual mouse	Վիրտուալ մկնիկ
+Delete all temporary files?	Ջնջե՞լ բոլոր ժամանակավոր ֆայլերը։
+%s will be deleted: caches, logs, copies of files imported from cloud apps, and UNSAVED PROJECTS.\n\nWork you have not saved will be lost for good, including the project that is open now. Save it first if you want to keep it.\n\nAudacity will restart with an empty start screen.	Կջնջվի %s՝ քեշերը, մատյանները, ամպային հավելվածներից ներմուծված ֆայլերի պատճենները և ՉՊԱՀՊԱՆՎԱԾ ՆԱԽԱԳԾԵՐԸ։\n\nՉպահպանված աշխատանքը ընդմիշտ կկորչի, այդ թվում՝ այժմ բաց նախագիծը։ Եթե ուզում եք պահել այն, նախ պահպանեք։\n\nAudacity-ն կվերագործարկվի դատարկ մեկնարկային էկրանով։
+Delete and restart	Ջնջել և վերագործարկել
+Move one finger to move the pointer.\nTap to click.\nHold still until it buzzes, then move, to drag or select.\nTap with two fingers to right-click.\nMove two fingers to scroll.\nPinch with two fingers to zoom.\n\nThe Android button always reacts to a direct tap.	Շարժեք մեկ մատը՝ ցուցիչը տեղափոխելու համար։\nՀպեք՝ սեղմելու համար։\nԱնշարժ պահեք մինչև թրթռա, ապա շարժեք՝ քաշելու կամ ընտրելու համար։\nՀպեք երկու մատով՝ աջ սեղմման համար։\nՇարժեք երկու մատը՝ ոլորելու համար։\nԿծկեք երկու մատով՝ մասշտաբի համար։\n\nAndroid կոճակը միշտ արձագանքում է ուղիղ հպմանը։
+Phone speaker	Հեռախոսի բարձրախոս
+Phone microphone	Հեռախոսի խոսափող
+Wired headphones	Լարով ականջակալներ
+Wired headset	Լարով ականջակալ խոսափողով
+Headset microphone	Ականջակալի խոսափող
+▶ Play	▶ Նվագարկել
+■ Stop	■ Կանգ
+● Record	● Ձայնագրել
+Undo	Հետարկել
+Redo	Վերարկել
+Delete	Ջնջել
+Cut	Կտրել
+Copy	Պատճենել
+Paste	Տեղադրել
+All	Բոլորը
+Home	Սկիզբ
+End	Վերջ
+Could not open that file	Չհաջողվեց բացել այդ ֆայլը
+Audacity can only save to this phone's storage or SD card	Audacity-ն կարող է պահպանել միայն հեռախոսի հիշողության մեջ կամ SD քարտում
+Use "Choose a file" to share that one	Այդ ֆայլը համօգտագործելու համար օգտագործեք «Ընտրել ֆայլ»-ը
+%d files could not be deleted	Չհաջողվեց ջնջել %d ֆայլ
+Output folder	Ելքի թղթապանակ
+Where should Audacity save your files?	Որտե՞ղ պետք է Audacity-ն պահի ձեր ֆայլերը։
+Projects and exports will go into the folder you choose, where other apps can see them. Without one they stay in a private folder of Audacity.\n\nYou can change this later in the Android options.	Նախագծերն ու արտահանումները կլինեն ձեր ընտրած թղթապանակում, որտեղ այլ հավելվածները կարող են տեսնել դրանք։ Առանց թղթապանակի դրանք մնում են Audacity-ի փակ թղթապանակում։\n\nԱյս կարող եք փոխել հետո՝ Android-ի ընտրանքներում։
+Choose a folder…	Ընտրել թղթապանակ…
+Audacity will restart now to use the new folder.	Audacity-ն հիմա կվերագործարկվի՝ նոր թղթապանակն օգտագործելու համար։
+Shortcuts	Դյուրանցումներ
+Use shortcuts	Օգտագործել դյուրանցումները
+Add a shortcut…	Ավելացնել դյուրանցում…
+Press the first key of the shortcut: a volume key, for example.	Սեղմեք դյուրանցման առաջին ստեղնը, օրինակ՝ ձայնի ստեղն։
+Use two keys together?	Օգտագործե՞լ երկու ստեղն միասին։
+Pressing two keys together can also be a shortcut, for example both volume keys.	Երկու ստեղնի միաժամանակ սեղմումն էլ կարող է դյուրանցում լինել, օրինակ՝ ձայնի երկու ստեղները։
+Add a second key	Ավելացնել երկրորդ ստեղն
+One key only	Միայն մեկ ստեղն
+Press the second key.	Սեղմեք երկրորդ ստեղնը։
+Short press	Կարճ սեղմում
+Long press	Երկար սեղմում
+This key shows and hides the key bar. Choose another key.	Այս ստեղնը ցույց է տալիս և թաքցնում է ստեղների գոտին։ Ընտրեք այլ ստեղն։
+That key cannot be used for a shortcut.	Այս ստեղնը չի կարելի օգտագործել դյուրանցման համար։
+Press a different key.	Սեղմեք այլ ստեղն։
+Change the action	Փոխել գործողությունը
+Delete this shortcut	Ջնջել այս դյուրանցումը
+Search	Որոնել
+Show or hide the key bar	Ցույց տալ կամ թաքցնել ստեղների գոտին
+Show or hide the on-screen keyboard	Ցույց տալ կամ թաքցնել էկրանային ստեղնաշարը
+Open the Android options	Բացել Android-ի ընտրանքները
+Switch between direct touch and the virtual mouse	Փոխարկել ուղիղ հպումը և վիրտուալ մկնիկը
+Audacity's list of actions is not ready yet. Try again in a moment.	Audacity-ի գործողությունների ցանկը դեռ պատրաստ չէ։ Փորձեք նորից մի պահ անց։
+%s now does: %s	%s-ն այժմ անում է՝ %s
+Android	Android

@@ -1,0 +1,110 @@
+Direct touch	Suora kosketus
+Virtual mouse (trackpad)	Virtuaalihiiri (kosketuslevy)
+Slow	Hidas
+Normal	Normaali
+Fast	Nopea
+Landscape	Vaaka
+Rotate with the phone	Kierrä puhelimen mukana
+Portrait	Pysty
+Smaller	Pienempi
+Larger	Suurempi
+Largest	Suurin
+Follow the phone	Puhelimen mukaan
+Stay on	Aina päällä
+Off	Pois
+On	Päällä
+Hidden	Piilotettu
+Shown	Näkyvissä
+None	Ei mitään
+Volume up	Äänenvoimakkuus ylös
+Volume down	Äänenvoimakkuus alas
+Touch	Kosketus
+Pointer speed	Osoittimen nopeus
+Pinch to zoom	Zoomaa nipistämällä
+Key bar	Näppäinpalkki
+Button for the key bar	Näppäinpalkin painike
+Orientation	Suunta
+Interface size	Käyttöliittymän koko
+Screen	Näyttö
+Language	Kieli
+Automatic	Automaattinen
+Automatic (the phone's language)	Automaattinen (puhelimen kieli)
+Automatic (Android decides)	Automaattinen (Android päättää)
+Sound output	Äänen ulostulo
+Microphone	Mikrofoni
+Share…	Jaa…
+Share	Jaa
+Temporary files	Väliaikaiset tiedostot
+File access…	Tiedostojen käyttöoikeus…
+How the virtual mouse works	Näin virtuaalihiiri toimii
+Exit Audacity	Sulje Audacity
+Android options	Android-asetukset
+Close	Sulje
+Back	Takaisin
+Cancel	Peruuta
+Last export: %s	Viimeisin vienti: %s
+Choose a file…	Valitse tiedosto…
+Exit Audacity and open it again to see the new size.	Sulje Audacity ja avaa se uudelleen nähdäksesi uuden koon.
+Exit Audacity and open it again to see the new language.	Sulje Audacity ja avaa se uudelleen nähdäksesi uuden kielen.
+Exit now	Sulje nyt
+Later	Myöhemmin
+Press the button that should show and hide the key bar, such as a volume key.	Paina painiketta, jonka haluat näyttävän ja piilottavan näppäinpalkin, esimerkiksi äänenvoimakkuuspainiketta.
+No button	Ei painiketta
+While Audacity is open, %s now shows and hides the key bar and no longer does its usual job.	Kun Audacity on auki, %s näyttää ja piilottaa nyt näppäinpalkin eikä enää tee tavallista tehtäväänsä.
+How do you want to use the touchscreen?	Miten haluat käyttää kosketusnäyttöä?
+Virtual mouse: your finger moves a pointer, like a laptop trackpad.\nDirect touch: you tap things themselves.\n\nYou can change this with the Android button at the top.	Virtuaalihiiri: sormesi liikuttaa osoitinta kuten kannettavan kosketuslevyllä.\nSuora kosketus: napautat itse kohteita.\n\nVoit vaihtaa tätä ylhäällä olevalla Android-painikkeella.
+Virtual mouse	Virtuaalihiiri
+Delete all temporary files?	Poistetaanko kaikki väliaikaiset tiedostot?
+%s will be deleted: caches, logs, copies of files imported from cloud apps, and UNSAVED PROJECTS.\n\nWork you have not saved will be lost for good, including the project that is open now. Save it first if you want to keep it.\n\nAudacity will restart with an empty start screen.	%s poistetaan: välimuistit, lokit, pilvisovelluksista tuotujen tiedostojen kopiot ja TALLENTAMATTOMAT PROJEKTIT.\n\nTallentamaton työ menetetään lopullisesti, myös nyt avoinna oleva projekti. Tallenna se ensin, jos haluat säilyttää sen.\n\nAudacity käynnistyy uudelleen tyhjään aloitusnäyttöön.
+Delete and restart	Poista ja käynnistä uudelleen
+Move one finger to move the pointer.\nTap to click.\nHold still until it buzzes, then move, to drag or select.\nTap with two fingers to right-click.\nMove two fingers to scroll.\nPinch with two fingers to zoom.\n\nThe Android button always reacts to a direct tap.	Liikuta osoitinta liikuttamalla yhtä sormea.\nNapsauta napauttamalla.\nPidä paikallaan, kunnes puhelin värähtää, ja liikuta sitten vetääksesi tai valitaksesi.\nNapsauta oikealla napauttamalla kahdella sormella.\nVieritä liikuttamalla kahta sormea.\nZoomaa nipistämällä kahdella sormella.\n\nAndroid-painike reagoi aina suoraan napautukseen.
+Phone speaker	Puhelimen kaiutin
+Phone microphone	Puhelimen mikrofoni
+Wired headphones	Langalliset kuulokkeet
+Wired headset	Langalliset kuulokemikrofonit
+Headset microphone	Kuulokkeiden mikrofoni
+▶ Play	▶ Toista
+■ Stop	■ Pysäytä
+● Record	● Äänitä
+Undo	Kumoa
+Redo	Tee uudelleen
+Delete	Poista
+Cut	Leikkaa
+Copy	Kopioi
+Paste	Liitä
+All	Kaikki
+Home	Alku
+End	Loppu
+Could not open that file	Tiedostoa ei voitu avata
+Audacity can only save to this phone's storage or SD card	Audacity voi tallentaa vain puhelimen muistiin tai SD-kortille
+Use "Choose a file" to share that one	Jaa se valitsemalla ”Valitse tiedosto”
+%d files could not be deleted	%d tiedostoa ei voitu poistaa
+Output folder	Tulostekansio
+Where should Audacity save your files?	Mihin Audacityn pitäisi tallentaa tiedostosi?
+Projects and exports will go into the folder you choose, where other apps can see them. Without one they stay in a private folder of Audacity.\n\nYou can change this later in the Android options.	Projektit ja viennit tallennetaan valitsemaasi kansioon, jonka muutkin sovellukset näkevät. Ilman kansiota ne jäävät Audacityn yksityiseen kansioon.\n\nVoit muuttaa tämän myöhemmin Androidin asetuksissa.
+Choose a folder…	Valitse kansio…
+Audacity will restart now to use the new folder.	Audacity käynnistyy nyt uudelleen käyttääkseen uutta kansiota.
+Shortcuts	Pikanäppäimet
+Use shortcuts	Käytä pikanäppäimiä
+Add a shortcut…	Lisää pikanäppäin…
+Press the first key of the shortcut: a volume key, for example.	Paina pikanäppäimen ensimmäistä näppäintä, esimerkiksi äänenvoimakkuusnäppäintä.
+Use two keys together?	Käytetäänkö kahta näppäintä yhdessä?
+Pressing two keys together can also be a shortcut, for example both volume keys.	Pikanäppäin voi olla myös kahden näppäimen painaminen yhtä aikaa, esimerkiksi molemmat äänenvoimakkuusnäppäimet.
+Add a second key	Lisää toinen näppäin
+One key only	Vain yksi näppäin
+Press the second key.	Paina toista näppäintä.
+Short press	Lyhyt painallus
+Long press	Pitkä painallus
+This key shows and hides the key bar. Choose another key.	Tämä näppäin näyttää ja piilottaa näppäinpalkin. Valitse toinen näppäin.
+That key cannot be used for a shortcut.	Tätä näppäintä ei voi käyttää pikanäppäimenä.
+Press a different key.	Paina toista näppäintä.
+Change the action	Muuta toimintoa
+Delete this shortcut	Poista tämä pikanäppäin
+Search	Haku
+Show or hide the key bar	Näytä tai piilota näppäinpalkki
+Show or hide the on-screen keyboard	Näytä tai piilota näytön näppäimistö
+Open the Android options	Avaa Androidin asetukset
+Switch between direct touch and the virtual mouse	Vaihda suoran kosketuksen ja virtuaalihiiren välillä
+Audacity's list of actions is not ready yet. Try again in a moment.	Audacityn toimintoluettelo ei ole vielä valmis. Yritä hetken kuluttua uudelleen.
+%s now does: %s	%s tekee nyt: %s
+Android	Android

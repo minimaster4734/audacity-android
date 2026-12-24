@@ -7,7 +7,7 @@ directly on the phone, and is far smaller than running Audacity on Linux inside
 Android.
 
 > Status: runs on 64-bit ARM phones (arm64), tested on Android 13. A 32-bit
-> experimental build is also available.
+> experimental build (ARMv7) is also available.
 
 ## What you can do
 

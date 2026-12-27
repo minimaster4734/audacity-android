@@ -1,0 +1,204 @@
+name: Experiment - Audacity 3 on old Android (wxQt)
+# A feasibility check, not an app. Start it by hand (Actions > this name > Run workflow).
+# Question: can wxWidgets (the toolkit Audacity 3 is written with) be built for 32-bit
+# Android 5+ through its Qt port, using Qt 5.15 (which still supports those versions),
+# and how much of Audacity 3's own code compiles against it?
+# Read the "Results" at the bottom of the run's summary page, or download the logs.
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    defaults:
+      run: { shell: bash }
+    env:
+      QT_VERSION: "5.15.2"
+      NDK_VERSION: "21.4.7075529"     # r21e, the NDK Qt 5.15 was made for
+      WX_VERSION: v3.2.6
+      AUDACITY_TAG: Audacity-3.7.9
+      API: "21"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+
+      - name: Android NDK r21
+        run: |
+          mkdir -p "$RUNNER_TEMP/logs"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$NDK_VERSION" "platforms;android-30"
+          sudo apt-get update
+          sudo apt-get install -y ninja-build libgl1 libxkbcommon-x11-0 libglib2.0-0
+
+      - name: Qt 5.15 for Android
+        id: qt
+        continue-on-error: true
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          host: linux
+          target: android
+          arch: android
+          dir: ${{ runner.temp }}
+
+      - name: wxWidgets, Qt port, for 32-bit ARM
+        id: wx
+        continue-on-error: true
+        run: |
+          exec > >(tee "$RUNNER_TEMP/logs/wx.log") 2>&1
+          NDK="$ANDROID_HOME/ndk/$NDK_VERSION"
+          QT="$RUNNER_TEMP/Qt/$QT_VERSION/android"
+          ls "$QT" "$QT/lib/cmake" | head -40
+          # Android 5 to 8 lack a few C library functions that wxWidgets and the C++
+          # library use (they arrived in Android 7, 8 and 9). Small stand-ins, written
+          # once here, instead of raising the lowest Android version.
+          SHIM="$RUNNER_TEMP/android_compat.h"
+          cat > "$SHIM" <<'EOF'
+          #pragma once
+          #include <stdio.h>
+          #include <stdlib.h>
+          #include <wchar.h>
+          #include <locale.h>
+          #include <langinfo.h>
+          #include <netdb.h>
+          #include <errno.h>
+          #include <sys/types.h>
+          #include <sys/socket.h>
+          #ifdef __cplusplus
+          #define AC_INLINE static inline
+          #else
+          #define AC_INLINE static inline
+          #endif
+          #if __ANDROID_API__ < 24 && defined(_FILE_OFFSET_BITS) && _FILE_OFFSET_BITS == 64
+          AC_INLINE int fseeko(FILE *f, off_t off, int whence) { return fseek(f, (long)off, whence); }
+          AC_INLINE off_t ftello(FILE *f) { return (off_t)ftell(f); }
+          #endif
+          #if __ANDROID_API__ < 26
+          #ifndef CODESET
+          #define CODESET 1
+          #define D_T_FMT 2
+          #define D_FMT 3
+          #define T_FMT 4
+          #endif
+          AC_INLINE char *nl_langinfo(nl_item item) {
+            if (item == CODESET) return (char *)"UTF-8";
+            if (item == D_T_FMT) return (char *)"%a %b %e %H:%M:%S %Y";
+            if (item == D_FMT) return (char *)"%m/%d/%y";
+            if (item == T_FMT) return (char *)"%H:%M:%S";
+            return (char *)"";
+          }
+          AC_INLINE char *nl_langinfo_l(nl_item item, locale_t) { return nl_langinfo(item); }
+          AC_INLINE unsigned long strtoul_l(const char *s, char **e, int b, locale_t) { return strtoul(s, e, b); }
+          AC_INLINE long wcstol_l(const wchar_t *s, wchar_t **e, int b, locale_t) { return wcstol(s, e, b); }
+          AC_INLINE unsigned long wcstoul_l(const wchar_t *s, wchar_t **e, int b, locale_t) { return wcstoul(s, e, b); }
+          AC_INLINE double wcstod_l(const wchar_t *s, wchar_t **e, locale_t) { return wcstod(s, e); }
+          #endif
+          #if defined(__cplusplus)
+          AC_INLINE int gethostbyaddr_r(const void *, socklen_t, int, struct hostent *, char *, size_t,
+                                        struct hostent **result, int *herr) {
+            if (result) *result = 0;
+            if (herr) *herr = NO_RECOVERY;
+            return ENOSYS;
+          }
+          #endif
+          EOF
+          git clone -q --depth 1 --branch "$WX_VERSION" --recurse-submodules --shallow-submodules \
+            https://github.com/wxWidgets/wxWidgets.git "$RUNNER_TEMP/wx"
+          cmake -S "$RUNNER_TEMP/wx" -B "$RUNNER_TEMP/wx-build" -G Ninja \
+            -DCMAKE_TOOLCHAIN_FILE="$NDK/build/cmake/android.toolchain.cmake" \
+            -DANDROID_ABI=armeabi-v7a -DANDROID_PLATFORM=android-$API -DANDROID_STL=c++_shared \
+            -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$QT" \
+            -DCMAKE_CXX_FLAGS="-include $SHIM" -DCMAKE_C_FLAGS="-D__WXQT__" \
+            -DwxUSE_LIBICONV=OFF \
+            -DCMAKE_FIND_ROOT_PATH_MODE_PACKAGE=BOTH -DCMAKE_FIND_ROOT_PATH_MODE_LIBRARY=BOTH \
+            -DCMAKE_FIND_ROOT_PATH_MODE_INCLUDE=BOTH \
+            -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/wx-out" \
+            -DwxBUILD_TOOLKIT=qt -DwxBUILD_SHARED=OFF \
+            -DwxBUILD_SAMPLES=OFF -DwxBUILD_DEMOS=OFF -DwxBUILD_TESTS=OFF \
+            -DwxUSE_OPENGL=OFF -DwxUSE_WEBVIEW=OFF -DwxUSE_MEDIACTRL=OFF -DwxUSE_STC=OFF \
+            -DwxUSE_RIBBON=OFF -DwxUSE_PROPGRID=OFF -DwxUSE_LIBSDL=OFF -DwxUSE_GUI=ON \
+            -DwxUSE_LIBJPEG=builtin -DwxUSE_LIBPNG=builtin -DwxUSE_LIBTIFF=builtin \
+            -DwxUSE_ZLIB=builtin -DwxUSE_EXPAT=builtin -DwxUSE_REGEX=builtin
+          cmake --build "$RUNNER_TEMP/wx-build" -j"$(nproc)" -- -k 0
+          cmake --install "$RUNNER_TEMP/wx-build"
+
+      - name: A small program with wx on top (does it link?)
+        id: hello
+        if: steps.wx.outcome == 'success'
+        continue-on-error: true
+        run: |
+          exec > >(tee "$RUNNER_TEMP/logs/hello.log") 2>&1
+          NDK="$ANDROID_HOME/ndk/$NDK_VERSION"
+          QT="$RUNNER_TEMP/Qt/$QT_VERSION/android"
+          cat > "$RUNNER_TEMP/hello.cpp" <<'EOF'
+          #include <wx/wx.h>
+          #include <wx/filename.h>
+          #include <wx/aui/aui.h>
+          wxString Hello() { return wxFileName(wxT("/a/b.wav")).GetName() + wxString::Format(wxT(" %d"), 1); }
+          EOF
+          "$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/armv7a-linux-androideabi$API-clang++" \
+            -std=c++17 -fPIC -include "$RUNNER_TEMP/android_compat.h" -c "$RUNNER_TEMP/hello.cpp" -o "$RUNNER_TEMP/hello.o" \
+            -D__WXQT__ -D_FILE_OFFSET_BITS=64 \
+            -I"$RUNNER_TEMP/wx-out/include/wx-3.2" -I"$RUNNER_TEMP/wx-out/lib/wx/include/qt-unicode-static-3.2" \
+            -I"$QT/include" -I"$QT/include/QtCore" -I"$QT/include/QtGui" -I"$QT/include/QtWidgets"
+          ls -l "$RUNNER_TEMP/hello.o"
+
+      - name: Audacity 3 sources compiled against it (syntax only)
+        id: audacity
+        if: steps.wx.outcome == 'success'
+        continue-on-error: true
+        run: |
+          exec > >(tee "$RUNNER_TEMP/logs/audacity.log") 2>&1
+          NDK="$ANDROID_HOME/ndk/$NDK_VERSION"
+          QT="$RUNNER_TEMP/Qt/$QT_VERSION/android"
+          CXX="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/armv7a-linux-androideabi$API-clang++"
+          git clone -q --depth 1 --branch "$AUDACITY_TAG" https://github.com/audacity/audacity.git "$RUNNER_TEMP/au"
+          cd "$RUNNER_TEMP/au"
+          INC="-I$RUNNER_TEMP/wx-out/include/wx-3.2 -I$RUNNER_TEMP/wx-out/lib/wx/include/qt-unicode-static-3.2 -I$QT/include -I$QT/include/QtCore -I$QT/include/QtGui -I$QT/include/QtWidgets -Ilibraries -Isrc"
+          for d in libraries/*/; do INC="$INC -I$d"; done
+          mkdir -p "$RUNNER_TEMP/probe"
+          export CXX INC RUNNER_TEMP
+          probe() {
+            f=$1; out="$RUNNER_TEMP/probe/$(echo "$f" | tr / _).txt"
+            if timeout 120 "$CXX" -std=c++17 -fsyntax-only -fPIC -include $RUNNER_TEMP/android_compat.h -D_FILE_OFFSET_BITS=64 -D__WXQT__ -DHAVE_CONFIG_H=0 -DNOMINMAX $INC "$f" >"$out" 2>&1; then
+              echo "ok $f"; rm -f "$out"
+            else
+              echo "FAIL $f"
+            fi
+          }
+          export -f probe
+          find libraries -name '*.cpp' | sort > "$RUNNER_TEMP/probe/files.txt"
+          wc -l < "$RUNNER_TEMP/probe/files.txt"
+          timeout 100m xargs -a "$RUNNER_TEMP/probe/files.txt" -P"$(nproc)" -I{} bash -c 'probe {}' | tee "$RUNNER_TEMP/probe/result.txt" | tail -n 3
+          true
+
+      - name: Results
+        if: always()
+        run: |
+          {
+            echo "## Results"
+            echo "- Qt 5.15 for Android: ${{ steps.qt.outcome }}"
+            echo "- wxWidgets (Qt port) for 32-bit ARM: ${{ steps.wx.outcome }}"
+            echo "- Small program using wx: ${{ steps.hello.outcome }}"
+            echo "- Audacity 3 sources probe: ${{ steps.audacity.outcome }}"
+            if [ -f "$RUNNER_TEMP/probe/result.txt" ]; then
+              echo; echo "Audacity 3 library sources that compile: $(grep -c '^ok ' "$RUNNER_TEMP/probe/result.txt") of $(wc -l < "$RUNNER_TEMP/probe/result.txt")"
+              echo; echo "Most common first errors in the ones that do not:"; echo '```'
+              for f in "$RUNNER_TEMP"/probe/*_*.txt; do grep -m1 'error' "$f"; done 2>/dev/null \
+                | sed -E 's/^[^ ]+: //' | sort | uniq -c | sort -rn | head -25
+              echo '```'
+            fi
+            echo; echo "Last lines of the wxWidgets build:"; echo '```'
+            tail -n 25 "$RUNNER_TEMP/logs/wx.log" 2>/dev/null
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: experiment-logs
+          path: |
+            ${{ runner.temp }}/logs
+            ${{ runner.temp }}/probe

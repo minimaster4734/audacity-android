@@ -6,8 +6,7 @@ virtual desktop, no background service. It opens, edits and saves your files
 directly on the phone, and is far smaller than running Audacity on Linux inside
 Android.
 
-> Status: runs on 64-bit ARM phones (arm64), tested on Android 13. A 32-bit
-> experimental build (ARMv7) is also available.
+> Status: runs on 64-bit ARM phones (arm64), tested on Android 13. A 32-bit experimental build (ARMv7) is also available.
 
 ## What you can do
 
